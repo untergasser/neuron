@@ -9,14 +9,16 @@ Planned address: https://untergasser.github.io/neuron/
 
 - Drawing, devices, control box, legal notice and privacy policy are done.
 - The simulation is built in four steps: 1. calculation, stimulus and voltage colors
-  (done), 2. synapses, 3. oscilloscopes, 4. myelin sheath and tuning, then `about/`.
+  (done), 2. synapses (done), 3. oscilloscopes, 4. myelin sheath and tuning, then update
+  `about/` (it still describes the plan before steps 1 and 2, see below).
 - On GitHub the repository last contained only `LICENSE`; GitHub Pages was not set up yet.
 
 | Works | Still missing |
 |---|---|
 | Controls of all devices (steps with − and +) | Effect of the oscilloscope controls |
-| Clock with play, pause, stop and slow motion | Synapses: EPSP, IPSP, transmission (step 2) |
-| Action potentials on the model points (Hodgkin-Huxley) | Measured traces, flat so far (step 3) |
+| Clock with play, pause, stop and slow motion | Measured traces, flat so far (step 3) |
+| Action potentials on the model points (Hodgkin-Huxley) | |
+| Synapses: EPSP, IPSP, summation, transmission to the right | |
 | Single pulse and pulse train stimulate what a needle touches | Running pulse traces (step 3) |
 | Key F colors the cells by their voltage | Myelin sheath acting on conduction (step 4) |
 | Checkboxes "Labels" and "Myelin sheath" (drawing only) | |
@@ -36,6 +38,8 @@ Planned address: https://untergasser.github.io/neuron/
   sources), one file per language, linked as "Background" in the footer
 - `tools/build_model.py`: calculates the group `model` in `neuron.svg` from the drawn
   shapes (Python 3 with numpy and scipy)
+- `tools/test_simulation.js`: tests the calculation without a browser
+  (`node tools/test_simulation.js`)
 
 There is no build step. The SVG is edited directly; only the group `model` is generated.
 
@@ -85,7 +89,7 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
   the ground. All needles can be moved freely in the picture; their tilt stays the same.
 - The control box is not a device: no fill, only a thin frame. Play, pause, stop at the
   bottom right, followed after a small gap by "Reset". Time in the format `h:mm:ss ms`.
-  Slow motion up to 10000×. Below it the language choice DE EN ES FR 中文, then the
+  Slow motion up to 10000×, 1000× at the start. Below it the language choice DE EN ES FR 中文, then the
   checkboxes "Labels" (all of them) and "Myelin sheath", without headings.
 - "Reset" asks inside the picture (group `confirm`, not `confirm()`: Chrome blocks that
   under `file://`) and then sets everything back to the start; only the language stays.
@@ -159,10 +163,12 @@ ID patterns (n = device number, k = generator 1 or 2):
 - `needles`: all needles with `x`, `y` (tip) and `angle`, always up to date.
   `touchedPoint(needle)` gives the model point it touches, -1 in the medium.
 - `buildModel()` returns the points (`x`, `y`, `kind`, `shape`; the cell body also
-  `radius`) and the links (`a`, `b`, `diameter`). `POINT_DISTANCE` sets the spacing.
-- `createCell(model)` prepares the calculation, `stepCell(cell)` calculates one `STEP`
-  (0.05 ms) with the currents in `cell.current`. The engine section uses no DOM; it can be
-  tested in Node.
+  `radius`) and the links (`a`, `b`, `diameter`, `kind`). `POINT_DISTANCE` sets the
+  spacing.
+- `createCell(model)` prepares the calculation (membrane per kind: `MEMBRANE`; synapses:
+  `findSynapses()`), `stepCell(cell)` calculates one `STEP` (0.05 ms) with the currents in
+  `cell.current`; `needleCurrent()` gives the current of a needle. The section
+  "Simulation: the membrane voltage" uses no DOM: `tools/test_simulation.js` runs it.
 - Output texts that the script creates via `translate('English text')`.
 
 ## Geometry for the animation
@@ -223,28 +229,43 @@ cable shape from it and keeps it in the same proportion when the needle is moved
 ## Simulation, as decided by the user
 
 - Didactic, not precise: Hodgkin-Huxley (1952) as the basis, values chosen so that the
-  effects show. Voltages 5 mV lower than in the paper: rest −70 mV, rates of 6.3 °C.
+  effects show.
 - Fibers are chains of points, the cell body is a single point (same voltage everywhere).
   Dendrites are passive; an EPSP becomes weaker with distance.
 - A needle acts if its tip lies in a drawn neuron or at most 3 units from it (`TOUCH`),
   then on the nearest point of that shape. In the medium a generator has no effect and an
   oscilloscope shows 0 mV.
-- The needle current grows with the voltage setting and the thickness of what it touches,
-  so that the threshold is similar everywhere (1 ms: about 30 to 45 mV, 70 mV is enough).
+- Synapses form where an axon ends close to another cell; `axon_inhibitory` inhibits.
 - Key F colors the cells by voltage, hidden at the start: grey rest, yellow threshold,
   orange action potential, blue below rest.
 - The checkbox "Myelin sheath" will change the conduction (step 4); off at the start.
 - Oscilloscopes run freely; resting potential −70 mV two divisions above the bottom edge;
   the pulses as thin strips at the bottom.
 
+## Simulation: values found by trying, keep these effects when changing anything
+
+`node tools/test_simulation.js` checks part of it; the rest was tested by hand.
+
+- Membrane after HH with resting potential −70 mV, rates for 12 °C, channels shifted so
+  that they are almost closed at rest (only then do EPSPs add up). Action potential about
+  +35 mV, 1 ms wide; about 140 units/ms. The axon hillock has more sodium channels: the
+  action potential starts there.
+- Needle current scaled with the input conductance of the touched point (pulses of 1 ms),
+  so that one setting acts alike everywhere: threshold for 1 ms about 20 to 26 mV.
+- Cell body: a cylinder of the drawn diameter, 48 units long. Dendrites: half the drawn
+  membrane, 40 times the drawn conductance along them; one EPSP: about 12 mV at the
+  synapse, 5 mV at the cell body. Fiber ends at the edge of the picture lead to a resting
+  cell body outside.
+- Generator 1 (turquoise axon, 3 synapses) alone: 17 mV, no action potential. Together
+  with generator 2 (green), or as a pulse train with a gap of 2 or 5 ms: action potential.
+  A needle of generator 1 on the inhibitory axon in addition: no action potential.
+
 ## Still open: clarify with the user
 
 1. **Color of the salmon axon:** yellow or light blue, so that red clearly means
    inhibition?
 2. **Microseconds in the clock?** At 10000× the millisecond only changes every 10 seconds.
-3. **Slow motion at the start** is 1×: an action potential (about 2 ms) is then too fast
-   to see.
-4. A single pulse fired while the clock stands starts as soon as the clock runs.
+3. A single pulse fired while the clock stands starts as soon as the clock runs.
 
 Obvious learning goals: threshold and all-or-nothing, spatial and temporal summation,
 integration of EPSP and IPSP, refractory period, saltatory conduction (travel time
@@ -257,6 +278,7 @@ postsynaptic cell. Back numbers with sources; never guess them.
 xmllint --noout neuron.svg    # without xmllint: python3 -c "import xml.dom.minidom as m; m.parse('neuron.svg')"
 npx html-validate@9 --preset standard index.html legal/*.html about/*.html
 LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' neuron.svg
+node tools/test_simulation.js
 ```
 
 The line length counts bytes: a Chinese character counts three times.

@@ -1833,7 +1833,7 @@
     <text class="field-name" x="18" y="182">Slow motion</text>
     <g id="slow_motion" role="radiogroup" aria-label="Slow motion">
       <g class="option" role="radio" tabindex="0"
-         data-factor="1" aria-checked="true">
+         data-factor="1" aria-checked="false">
         <rect x="18" y="196" width="62" height="46" />
         <text x="49" y="226">1×</text>
       </g>
@@ -1848,7 +1848,7 @@
         <text x="191" y="226">100×</text>
       </g>
       <g class="option" role="radio" tabindex="0"
-         data-factor="1000" aria-checked="false">
+         data-factor="1000" aria-checked="true">
         <rect x="232" y="196" width="96" height="46" />
         <text x="280" y="226">1000×</text>
       </g>
@@ -2485,7 +2485,8 @@
       // ----- Control box: time, slow motion and playback -----
 
       let time = 0;                   // experiment time in milliseconds
-      let slowMotion = 1;             // 1000 = a thousand times slower than real time
+      let slowMotion = 1;             // 1000 = a thousand times slower than real time;
+                                      // at the start as marked in the drawing
       let state = 'stop';             // 'play', 'pause' or 'stop'
       let lastFrame = null;           // clock time of the previous frame
       let nextFrame = null;           // id of the requested frame
@@ -2857,7 +2858,7 @@
       /** Points and links of the model, built from the center lines in the group "model". */
       function buildModel() {
         const points = [];            // { x, y, kind, shape }; the cell body also has a radius
-        const links = [];             // { a, b, diameter }: two point numbers, fiber diameter
+        const links = [];             // { a, b, diameter, kind }: point numbers, fiber
         const atPosition = new Map(); // "x y": point number, so that branches meet in one point
 
         function addPoint(x, y, kind, shape) {
@@ -2890,11 +2891,11 @@
           const along = pointsAlong(corners, Math.max(1, Math.round(length / POINT_DISTANCE)));
           const numbers = along.map((point) => addPoint(point.x, point.y, kind, shape));
           for (let i = 1; i < numbers.length; i++) {
-            links.push({ a: numbers[i - 1], b: numbers[i], diameter });
+            links.push({ a: numbers[i - 1], b: numbers[i], diameter, kind });
           }
           const last = along.length - 1;
-          if (atSoma(along[0])) links.push({ a: numbers[0], b: somaPoint, diameter });
-          if (atSoma(along[last])) links.push({ a: numbers[last], b: somaPoint, diameter });
+          if (atSoma(along[0])) links.push({ a: numbers[0], b: somaPoint, diameter, kind });
+          if (atSoma(along[last])) links.push({ a: numbers[last], b: somaPoint, diameter, kind });
         });
         return { points, links };
       }
@@ -2935,25 +2936,35 @@
 
       // ----- Simulation: the membrane voltage at every point of the model -----
 
-      // Membrane after Hodgkin and Huxley (1952). All voltages are 5 mV lower than in the
-      // paper, so that the resting potential is -70 mV as in school books.
+      // Membrane after Hodgkin and Huxley (1952), changed towards a neuron of a mammal:
+      // the resting potential is -70 mV instead of -65 mV and the reversal potentials move
+      // along, but the channels open only 6 mV further above rest than in the paper, so
+      // that they are almost closed at rest. They switch as fast as at 12 °C (Q10 = 3).
       const REST = -70;               // mV
-      const SHIFT = -5;               // mV from the paper (rest at -65 mV) to here
-      const SODIUM_REVERSAL = 50 + SHIFT;       // mV
-      const POTASSIUM_REVERSAL = -77 + SHIFT;   // mV
+      const SODIUM_REVERSAL = 45;     // mV (paper: 50 mV at a resting potential of -65 mV)
+      const POTASSIUM_REVERSAL = -82; // mV (paper: -77 mV)
+      const GATE_OFFSET = 1;          // mV: a gate behaves as in the paper this much lower
+      const RATE_FACTOR = 3 ** ((12 - 6.3) / 10);     // the paper measured at 6.3 °C
       const CAPACITY = 1;             // µF/cm² of membrane
-      const LEAK = 0.3;               // mS/cm²; its reversal is set so that every point rests
-      const CHANNELS = {              // mS/cm² of sodium and potassium channels
-        soma: { sodium: 120, potassium: 36 },
-        hillock: { sodium: 120, potassium: 36 },
-        axon: { sodium: 120, potassium: 36 },
-        myelinated: { sodium: 120, potassium: 36 },   // the myelin sheath does not act yet
-        node: { sodium: 120, potassium: 36 },
-        dendrite: { sodium: 0, potassium: 0 },        // passive: no action potentials
+      const MEMBRANE = {              // per kind: sodium, potassium and leak in mS/cm² (the
+                                      // leak reversal is set so that every point rests), and
+                                      // factors for the membrane area and the conductance
+                                      // along the fiber, compared with the drawing
+        soma: { sodium: 120, potassium: 36, leak: 0.1, area: 1, axial: 1 },
+        hillock: { sodium: 200, potassium: 36, leak: 0.1, area: 1, axial: 1 },
+        axon: { sodium: 120, potassium: 36, leak: 0.1, area: 1, axial: 1 },
+        myelinated: { sodium: 120, potassium: 36, leak: 0.1, area: 1, axial: 1 },
+        node: { sodium: 120, potassium: 36, leak: 0.1, area: 1, axial: 1 },
+        dendrite: { sodium: 0, potassium: 0, leak: 0.05, area: 0.5, axial: 40 },   // passive
       };
       const STEP = 0.05;              // ms of experiment time per calculation step
-      const AXIAL = 1000;             // conductance along the fibers: sets the speed
-      const PULSE_CURRENT = 3;        // µA/cm² per mV that is set at the pulse generator
+      const AXIAL = 625;              // conductance along the fibers: sets the speed
+      const SOMA_LENGTH = 48;         // units: the cell body counts as a cylinder this long
+      const EDGE_ZONE = 20;           // units: fiber ends this close to the outermost points
+                                      // leave the picture and lead to a cell body outside
+      const PULSE_STRENGTH = 0.6;     // a pulse of PULSE_TIME moves the voltage where the
+                                      // needle is by about this share of the set voltage
+      const PULSE_TIME = 1;           // ms
 
       /** x / (1 - e^(-x / scale)), also for x = 0. */
       function softRamp(x, scale) {
@@ -2962,7 +2973,7 @@
       }
 
       // Rates per ms at which the gates m, h (sodium) and n (potassium) open and close,
-      // for the voltage u of the paper, as measured at 6.3 °C
+      // for the voltage u of the paper, at 6.3 °C
       const GATES = {
         m: {
           opening: (u) => 0.1 * softRamp(u + 40, 10),
@@ -2989,9 +3000,9 @@
         const target = new Float64Array(TABLE_SIZE);
         const remaining = new Float64Array(TABLE_SIZE);
         for (let i = 0; i < TABLE_SIZE; i++) {
-          const u = TABLE_START + i * TABLE_RESOLUTION - SHIFT;
-          const opening = gate.opening(u);
-          const closing = gate.closing(u);
+          const u = TABLE_START + i * TABLE_RESOLUTION - GATE_OFFSET;
+          const opening = gate.opening(u) * RATE_FACTOR;
+          const closing = gate.closing(u) * RATE_FACTOR;
           target[i] = opening / (opening + closing);
           remaining[i] = Math.exp(-STEP * (opening + closing));
         }
@@ -3025,9 +3036,62 @@
         return table.target[i] + (table.target[i + 1] - table.target[i]) * share;
       }
 
+      // Synapses form where the end of an axon lies close to another cell. An action
+      // potential in this terminal opens channels in the other cell after a short delay;
+      // they close again slowly.
+      const SYNAPSE_REACH = 40;       // units from the end of an axon to the other cell
+      const SYNAPSE_DELAY = 0.5;      // ms from the action potential to the opening
+      const RELEASE_LEVEL = 0;        // mV: an action potential passes this level upwards
+      const INHIBITORY_SHAPES = ['axon_inhibitory'];
+      // Per kind: reversal potential in mV, rise and decay of the opening in ms, and the
+      // conductance when fully open (in the units of the calculation, as AXIAL)
+      const SYNAPSE_KINDS = {
+        excitatory: { reversal: 0, rise: 1, decay: 12, conductance: 1800 },
+        inhibitory: { reversal: -80, rise: 1, decay: 15, conductance: 10800 },
+      };
+
+      // Per kind: the share of its two exponentials left after a step, and the height of
+      // their difference at its peak (the opening is scaled to 1 there)
+      Object.values(SYNAPSE_KINDS).forEach((kind) => {
+        const peakTime = Math.log(kind.decay / kind.rise) * kind.rise * kind.decay
+          / (kind.decay - kind.rise);
+        kind.peak = Math.exp(-peakTime / kind.decay) - Math.exp(-peakTime / kind.rise);
+        kind.fastRemaining = Math.exp(-STEP / kind.rise);
+        kind.slowRemaining = Math.exp(-STEP / kind.decay);
+      });
+
+      /** Synapses: each end of an axon (a terminal) with the nearest point of another cell,
+          if that lies within SYNAPSE_REACH. */
+      function findSynapses(model) {
+        const { points, links } = model;
+        const linkCount = new Array(points.length).fill(0);
+        links.forEach(({ a, b }) => {
+          linkCount[a] += 1;
+          linkCount[b] += 1;
+        });
+        const synapses = [];
+        points.forEach((terminal, from) => {
+          if (terminal.kind !== 'axon' || linkCount[from] !== 1) return;
+          let to = -1;
+          let nearest = SYNAPSE_REACH;
+          points.forEach((point, i) => {
+            if (point.shape === terminal.shape) return;
+            const distance = Math.hypot(point.x - terminal.x, point.y - terminal.y);
+            if (distance < nearest) {
+              nearest = distance;
+              to = i;
+            }
+          });
+          if (to < 0) return;
+          const inhibitory = INHIBITORY_SHAPES.includes(terminal.shape);
+          synapses.push({ from, to, kind: inhibitory ? 'inhibitory' : 'excitatory' });
+        });
+        return synapses;
+      }
+
       /** Everything the calculation needs about the cell, built from the model. Fibers are
-          cylinders, the cell body is a sphere. All amounts are per point, so they contain
-          its membrane area (units²). */
+          cylinders, the cell body is a short cylinder of its drawn diameter. All amounts are
+          per point, so they contain its membrane area (units²). */
       function createCell(model) {
         const points = model.points;
         const count = points.length;
@@ -3041,13 +3105,17 @@
           h: new Float64Array(count),
           n: new Float64Array(count),
           area: new Float64Array(count),
-          needleArea: new Float64Array(count),  // membrane a needle reaches, see below
+          inputConductance: null,               // what a needle meets at rest, see below
           capacity: new Float64Array(count),
           sodiumChannels: new Float64Array(count),     // conductance when all are open
           potassiumChannels: new Float64Array(count),
           leak: new Float64Array(count),
           leakReversal: new Float64Array(count),
+          outside: new Float64Array(count),     // conductance to a cell body outside the picture
           current: new Float64Array(count),     // from the needles in the coming step
+          synapses: findSynapses(model),        // { from, to, kind } and their state
+          synapseConductance: new Float64Array(count),
+          synapseDrive: new Float64Array(count),       // conductance times reversal
           active: null,                         // points with channels, see below
           order: [],                            // every point after its parent
           parent: new Int32Array(count).fill(-1),
@@ -3061,28 +3129,22 @@
         // have no membrane of their own; the body counts as a whole.
         const isSoma = (i) => points[i].kind === 'soma';
         const neighbors = points.map(() => []);
-        model.links.forEach(({ a, b, diameter }) => {
+        model.links.forEach(({ a, b, diameter, kind }) => {
           if (a === b) return;
           let length = Math.hypot(points[a].x - points[b].x, points[a].y - points[b].y);
           if (isSoma(a) || isSoma(b)) {
             length = POINT_DISTANCE / 2;        // no resistance inside the cell body
           } else {
-            cell.area[a] += Math.PI * diameter * length / 2;
-            cell.area[b] += Math.PI * diameter * length / 2;
+            const half = Math.PI * diameter * length / 2 * MEMBRANE[kind].area;
+            cell.area[a] += half;
+            cell.area[b] += half;
           }
-          const conductance = AXIAL * diameter * diameter / length;
-          // The current of a needle grows with the thickness of what it touches, so that
-          // the threshold is similar everywhere and independent of the point distance
-          const reach = Math.PI * diameter * POINT_DISTANCE;
-          cell.needleArea[a] = Math.max(cell.needleArea[a], reach);
-          cell.needleArea[b] = Math.max(cell.needleArea[b], reach);
+          const conductance = AXIAL * MEMBRANE[kind].axial * diameter * diameter / length;
           neighbors[a].push({ point: b, conductance });
           neighbors[b].push({ point: a, conductance });
         });
         points.forEach((point, i) => {
-          if (!isSoma(i)) return;
-          cell.area[i] = 4 * Math.PI * point.radius * point.radius;
-          cell.needleArea[i] = Math.PI * 2 * point.radius * POINT_DISTANCE;
+          if (isSoma(i)) cell.area[i] = Math.PI * 2 * point.radius * SOMA_LENGTH;
         });
 
         // Order for solving: a tree from a root in each connected part
@@ -3112,19 +3174,97 @@
         const n = steadyGate(TABLES.n, REST);
         points.forEach((point, i) => {
           const area = cell.area[i];
-          const channels = CHANNELS[point.kind];
+          const membrane = MEMBRANE[point.kind];
           cell.capacity[i] = CAPACITY * area;
-          cell.sodiumChannels[i] = channels.sodium * area;
-          cell.potassiumChannels[i] = channels.potassium * area;
-          cell.leak[i] = LEAK * area;
-          if (channels.sodium > 0 || channels.potassium > 0) active.push(i);
-          const sodium = channels.sodium * m * m * m * h * (REST - SODIUM_REVERSAL);
-          const potassium = channels.potassium * n * n * n * n * (REST - POTASSIUM_REVERSAL);
-          cell.leakReversal[i] = REST + (sodium + potassium) / LEAK;
+          cell.sodiumChannels[i] = membrane.sodium * area;
+          cell.potassiumChannels[i] = membrane.potassium * area;
+          cell.leak[i] = membrane.leak * area;
+          if (membrane.sodium > 0 || membrane.potassium > 0) active.push(i);
+          const sodium = membrane.sodium * m * m * m * h * (REST - SODIUM_REVERSAL);
+          const potassium = membrane.potassium * n * n * n * n * (REST - POTASSIUM_REVERSAL);
+          cell.leakReversal[i] = REST + (sodium + potassium) / membrane.leak;
         });
         cell.active = Int32Array.from(active);
+
+        // Fibers that leave the picture end in a cell body outside it, at rest. There it
+        // takes up current like the cell body here.
+        const soma = points.findIndex((point) => point.kind === 'soma');
+        const somaAtRest = cell.sodiumChannels[soma] * m * m * m * h
+          + cell.potassiumChannels[soma] * n * n * n * n + cell.leak[soma];
+        const xs = points.map((point) => point.x);
+        const left = Math.min(...xs);
+        const right = Math.max(...xs);
+        const linkCount = new Array(count).fill(0);
+        model.links.forEach(({ a, b }) => {
+          linkCount[a] += 1;
+          linkCount[b] += 1;
+        });
+        points.forEach((point, i) => {
+          const atEdge = point.x - left < EDGE_ZONE || right - point.x < EDGE_ZONE;
+          if (linkCount[i] === 1 && atEdge) cell.outside[i] = somaAtRest;
+        });
+        cell.inputConductance = inputConductances(cell);
         restCell(cell);
         return cell;
+      }
+
+      /** Solves the equations of one step along the tree: for each point
+          diagonal x - (conductance to each neighbor) x of the neighbor = right.
+          diagonal and right are used up; result may hold the old values. */
+      function solveTree(cell, diagonal, right, result) {
+        const { count, order, parent, toParent } = cell;
+
+        // From the leaves to the roots: remove each point from the equation of its parent
+        for (let k = count - 1; k > 0; k--) {
+          const i = order[k];
+          const p = parent[i];
+          if (p < 0) continue;
+          diagonal[p] -= toParent[i] * toParent[i] / diagonal[i];
+          right[p] += toParent[i] * right[i] / diagonal[i];
+        }
+
+        // From the roots to the leaves: each value from that of its parent
+        for (let k = 0; k < count; k++) {
+          const i = order[k];
+          const p = parent[i];
+          let total = right[i];
+          if (p >= 0) total += toParent[i] * result[p];
+          result[i] = total / diagonal[i];
+        }
+      }
+
+      /** Per point: the conductance a needle meets there at rest for a pulse of about
+          PULSE_TIME, that is the current per mV of change; the membrane capacity counts as
+          a conductance. The needle current is scaled with it, so that the same setting
+          acts about equally strongly everywhere. */
+      function inputConductances(cell) {
+        const { count } = cell;
+        const m = steadyGate(TABLES.m, REST);
+        const h = steadyGate(TABLES.h, REST);
+        const n = steadyGate(TABLES.n, REST);
+        const resting = new Float64Array(count);
+        for (let i = 0; i < count; i++) {
+          resting[i] = cell.sodiumChannels[i] * m * m * m * h
+            + cell.potassiumChannels[i] * n * n * n * n + cell.leak[i] + cell.linked[i]
+            + cell.outside[i] + cell.capacity[i] / PULSE_TIME;
+        }
+        const diagonal = new Float64Array(count);
+        const right = new Float64Array(count);
+        const change = new Float64Array(count);
+        const result = new Float64Array(count);
+        for (let j = 0; j < count; j++) {
+          diagonal.set(resting);
+          right.fill(0);
+          right[j] = 1;
+          solveTree(cell, diagonal, right, change);
+          result[j] = 1 / change[j];
+        }
+        return result;
+      }
+
+      /** Current of a needle at a point, for the voltage set at the generator. */
+      function needleCurrent(cell, point, voltage) {
+        return PULSE_STRENGTH * voltage * cell.inputConductance[point];
       }
 
       /** Back to rest: voltage and gates as after a long time without stimulus. */
@@ -3137,16 +3277,45 @@
         cell.h.fill(steadyGate(TABLES.h, REST));
         cell.n.fill(steadyGate(TABLES.n, REST));
         cell.current.fill(0);
+        cell.synapses.forEach((synapse) => {
+          synapse.fast = 0;             // the opening is the difference of slow and fast
+          synapse.slow = 0;
+          synapse.before = REST;        // voltage of the terminal one step earlier
+          synapse.releases = [];        // steps at which the channels open
+        });
       }
 
       /** One calculation step with the currents in cell.current (µA, positive = into the
           cell). Gates: exponential step; voltage: implicit step, solved along the tree
           (Hines 1984). */
       function stepCell(cell) {
-        const { count, voltage, previous, m, h, n, active, order, parent, toParent } = cell;
+        const { count, voltage, previous, m, h, n, active } = cell;
         const { sodiumChannels, potassiumChannels, capacity, leak, leakReversal } = cell;
-        const { linked, current, diagonal, right } = cell;
+        const { linked, current, diagonal, right, synapseConductance, synapseDrive } = cell;
+        const { outside } = cell;
         const { m: mTable, h: hTable, n: nTable } = TABLES;
+
+        // Synapses: an action potential in the terminal opens the channels after the delay
+        synapseConductance.fill(0);
+        synapseDrive.fill(0);
+        cell.synapses.forEach((synapse) => {
+          const kind = SYNAPSE_KINDS[synapse.kind];
+          const terminal = voltage[synapse.from];
+          if (synapse.before < RELEASE_LEVEL && terminal >= RELEASE_LEVEL) {
+            synapse.releases.push(cell.steps + Math.round(SYNAPSE_DELAY / STEP));
+          }
+          synapse.before = terminal;
+          while (synapse.releases.length > 0 && synapse.releases[0] <= cell.steps) {
+            synapse.releases.shift();
+            synapse.fast += 1;
+            synapse.slow += 1;
+          }
+          synapse.fast *= kind.fastRemaining;
+          synapse.slow *= kind.slowRemaining;
+          const conductance = kind.conductance * (synapse.slow - synapse.fast) / kind.peak;
+          synapseConductance[synapse.to] += conductance;
+          synapseDrive[synapse.to] += conductance * kind.reversal;
+        });
 
         for (let k = 0; k < active.length; k++) {
           const i = active[k];
@@ -3162,30 +3331,15 @@
           const sodium = sodiumChannels[i] * m[i] * m[i] * m[i] * h[i];
           const potassium = potassiumChannels[i] * n[i] * n[i] * n[i] * n[i];
           const charge = capacity[i] / STEP;
-          diagonal[i] = charge + sodium + potassium + leak[i] + linked[i];
+          diagonal[i] = charge + sodium + potassium + leak[i] + linked[i]
+            + synapseConductance[i] + outside[i];
           right[i] = charge * voltage[i] + current[i]
             + sodium * SODIUM_REVERSAL + potassium * POTASSIUM_REVERSAL
-            + leak[i] * leakReversal[i];
+            + leak[i] * leakReversal[i] + synapseDrive[i] + outside[i] * REST;
         }
 
-        // From the leaves to the roots: remove each point from the equation of its parent
-        for (let k = count - 1; k > 0; k--) {
-          const i = order[k];
-          const p = parent[i];
-          if (p < 0) continue;
-          diagonal[p] -= toParent[i] * toParent[i] / diagonal[i];
-          right[p] += toParent[i] * right[i] / diagonal[i];
-        }
-
-        // From the roots to the leaves: each voltage from that of its parent
         previous.set(voltage);
-        for (let k = 0; k < count; k++) {
-          const i = order[k];
-          const p = parent[i];
-          let total = right[i];
-          if (p >= 0) total += toParent[i] * voltage[p];
-          voltage[i] = total / diagonal[i];
-        }
+        solveTree(cell, diagonal, right, voltage);
         cell.steps += 1;
         cell.time = cell.steps * STEP;
       }
@@ -3314,7 +3468,7 @@
             const share = pulseShare(generator, settings[k], cell.time);
             if (share === 0) return;
             points.forEach((point) => {
-              cell.current[point] += PULSE_CURRENT * voltage * cell.needleArea[point] * share;
+              cell.current[point] += needleCurrent(cell, point, voltage) * share;
             });
           });
           stepCell(cell);
@@ -3934,6 +4088,7 @@
       // ----- Initial state -----
 
       chooseLanguage(preferredLanguage());   // this also sets up all controls
+      chooseSlowMotion(initial.slowMotion);
       showTime(time);
     }
   ]]></script>
