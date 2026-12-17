@@ -1,49 +1,49 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nervenzelle</title>
-  <meta name="description" content="Interaktive Nervenzelle mit Impulsgeneratoren und Oszilloskopen.">
+  <title>Neuron</title>
+  <meta name="description" content="Interactive neuron with pulse generators and oscilloscopes.">
   <link rel="stylesheet" href="base.css">
 </head>
 
 <body class="simulation">
 
   <header>
-    <h1 id="titel">Nervenzelle</h1>
-    <p class="autor">A. Untergasser</p>
+    <h1 id="page_title">Neuron</h1>
+    <p class="author">A. Untergasser</p>
   </header>
 
-  <!-- Die ganze Simulation samt Skript steckt in nervenzelle.svg -->
+  <!-- The whole simulation including its script lives in neuron.svg -->
   <main>
-    <object id="svgFrame" data="nervenzelle.svg" type="image/svg+xml">
-      Ihr Browser kann die SVG-Datei nicht anzeigen.
+    <object id="svgFrame" data="neuron.svg" type="image/svg+xml">
+      Your browser cannot display the SVG file.
     </object>
   </main>
 
   <footer>
     &copy; 2026 A. Untergasser
-    &middot; <a id="link_impressum" href="legal/impressum.html">Impressum</a>
-    &middot; <a id="link_datenschutz" href="legal/privacy.html">Datenschutz</a>
+    &middot; <a id="link_legal_notice" href="legal/impressum.html">Legal notice</a>
+    &middot; <a id="link_privacy" href="legal/privacy.html">Privacy</a>
   </footer>
 
-  <!-- Titel und Fußzeile in der Sprache, die die Zeichnung meldet.
-       Impressum und Datenschutz selbst bleiben deutsch. -->
+  <!-- Title and footer in the language that the drawing reports.
+       The legal notice and privacy pages themselves stay German. -->
   <script>
-    window.addEventListener('message', (ereignis) => {
-      // Nur von der eingebetteten Zeichnung. Bei file:// liefert Firefox
-      // für <object> kein contentWindow, window.frames[0] geht überall.
-      if (ereignis.source !== window.frames[0]) {
+    window.addEventListener('message', (event) => {
+      // Only from the embedded drawing. Under file:// Firefox gives no
+      // contentWindow for <object>; window.frames[0] works everywhere.
+      if (event.source !== window.frames[0]) {
         return;
       }
-      const texte = ereignis.data;
-      document.documentElement.lang = texte.lang;
-      document.title = texte.titel;
-      document.getElementById('titel').textContent = texte.titel;
-      document.getElementById('link_impressum').textContent = texte.impressum;
-      document.getElementById('link_datenschutz').textContent = texte.datenschutz;
+      const texts = event.data;
+      document.documentElement.lang = texts.lang;
+      document.title = texts.title;
+      document.getElementById('page_title').textContent = texts.title;
+      document.getElementById('link_legal_notice').textContent = texts.legalNotice;
+      document.getElementById('link_privacy').textContent = texts.privacy;
     });
   </script>
 

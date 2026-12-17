@@ -1,5 +1,5 @@
 /* ==================================================================
-   Gemeinsames Aussehen aller Seiten
+   Shared look of all pages
    ================================================================== */
 * {
   box-sizing: border-box;
@@ -14,14 +14,15 @@ body {
 
 
 /* ==================================================================
-   Simulation (index.html): alles weiß wie der Hintergrund der Zeichnung,
-   Farben aus nervenzelle.svg
+   Simulation (index.html): all white like the background of the
+   drawing, colors taken from neuron.svg
    ================================================================== */
 .simulation {
-  /* Breite der Zeichnung: so groß wie möglich, aber samt Titel und
-     Fußzeile im Fenster. Unter 900px wäre die Schrift unlesbar. */
-  --bildbreite: max(900px, min(100%, calc((100vh - 140px) * 2236 / 1596)));
-  background: #ffffff;            /* wie die Gruppe "hintergrund" */
+  /* Width of the drawing: as large as possible, but fitting into the
+     window together with title and footer. Below 900px the text would
+     be unreadable. */
+  --drawing-width: max(900px, min(100%, calc((100vh - 140px) * 2236 / 1596)));
+  background: #ffffff;            /* like the group "background" */
   color: #3a4750;
   text-align: center;
 }
@@ -37,7 +38,7 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* Farbstreifen wie unter den Gerätenamen, in der Farbe des Zellkörpers */
+/* Color stripe as below the device names, in the color of the cell body */
 .simulation h1::after {
   content: "";
   display: block;
@@ -47,7 +48,7 @@ body {
   border-radius: 2px;
 }
 
-.simulation .autor {
+.simulation .author {
   margin: 4px 0 0;
   color: #55636b;
   font-size: 15px;
@@ -61,14 +62,14 @@ body {
 
 #svgFrame {
   display: block;
-  width: var(--bildbreite);
+  width: var(--drawing-width);
   aspect-ratio: 2236 / 1596;
   margin: 0 auto;
 }
 
-/* Trennlinie so breit wie die Zeichnung */
+/* Dividing line as wide as the drawing */
 .simulation footer {
-  max-width: var(--bildbreite);
+  max-width: var(--drawing-width);
   margin: 8px auto 0;
   padding-top: 6px;
   border-top: 1px solid #d3dee5;
@@ -89,7 +90,7 @@ body {
 
 
 /* ==================================================================
-   Impressum und Datenschutz
+   Legal notice and privacy policy
    ================================================================== */
 .text {
   background: #ffffff;
@@ -131,15 +132,15 @@ body {
 
 
 /* ==================================================================
-   Druck
+   Print
    ================================================================== */
 @media print {
   @page {
     margin: 12mm;
   }
 
-  /* Zeichnung und Fußzeile so breit wie die Seite */
+  /* Drawing and footer as wide as the page */
   .simulation {
-    --bildbreite: 100%;
+    --drawing-width: 100%;
   }
 }

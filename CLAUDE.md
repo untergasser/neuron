@@ -1,213 +1,234 @@
-# Neuron: interaktive Nervenzelle für den Unterricht
+# Neuron: interactive neuron for teaching
 
-Simulation einer Nervenzelle im Browser, reines SVG + JavaScript, ohne Bibliotheken.
-Vorbild für Aufbau und Aussehen: https://github.com/untergasser/eudiometer
-Ziel-Repository: https://github.com/untergasser/neuron (GPL-3.0)
-Geplante Adresse: https://untergasser.github.io/neuron/
+Simulation of a neuron in the browser, pure SVG + JavaScript, without libraries.
+Model for structure and look: https://github.com/untergasser/eudiometer
+Target repository: https://github.com/untergasser/neuron (GPL-3.0)
+Planned address: https://untergasser.github.io/neuron/
 
-## Stand (17.12.2026)
+## Status (2026-12-17)
 
-- Zeichnung, Geräte, Steuerbox, Impressum und Datenschutz sind fertig.
-- **Die eigentliche Simulation fehlt noch.** Sie ist der nächste Schritt.
-- Im Repository lag zuletzt nur `LICENSE`, GitHub Pages war noch nicht eingerichtet.
+- Drawing, devices, control box, legal notice and privacy policy are done.
+- **The actual simulation is still missing.** It is the next step.
+- On GitHub the repository last contained only `LICENSE`; GitHub Pages was not set up yet.
 
-| Funktioniert | Fehlt noch |
+| Works | Still missing |
 |---|---|
-| Regler aller Geräte (Stufen mit − und +) | Einfluss der Regler auf die Zelle |
-| Uhr mit Play, Pause, Stop und Zeitlupe | Aktionspotenziale, EPSP, IPSP, Animation |
-| Knöpfe „Impuls 1/2“: Standbild der Impulse | Impulse laufend, zur Versuchszeit passend |
-| Einzelimpuls: nur Impulsbild leuchtet auf | Reiz auslösen |
-| Haken „Beschriftung“ und „Myelinscheide“ | Messkurven (bisher Nulllinie) |
-| Nadeln verschiebbar (Maus, Finger, Pfeiltasten), Kabel folgen | Erkennen, was eine Nadelspitze berührt |
-| Fünf Sprachen, Vorauswahl nach Browser | Übersetzungen von Muttersprachlern prüfen lassen |
+| Controls of all devices (steps with − and +) | Effect of the controls on the cell |
+| Clock with play, pause, stop and slow motion | Action potentials, EPSP, IPSP, animation |
+| Buttons "Pulse 1/2": still picture of the pulses | Running pulses that match the experiment time |
+| Single pulse: button (200 ms) and pulse icon light up | Triggering a stimulus |
+| Checkboxes "Labels" and "Myelin sheath" | Measured traces (flat line so far) |
+| Needles movable (mouse, finger, arrow keys), cables follow | Detecting what a needle tip touches |
+| Five languages, preselected from the browser | Have native speakers check the translations |
 
-## Dateien
+## Files
 
-- `index.html`: Titel, Fußzeile, lädt `nervenzelle.svg` mit `<object>`, übernimmt die
-  Sprache der Zeichnung für Titel und Fußzeile
-- `nervenzelle.svg`: **einzige Quelle** für Zeichnung, Geräte, Stile und Skript
-- `base.css`: Aussehen aller HTML-Seiten
-- `legal/impressum.html`, `legal/privacy.html`: Link-Text der zweiten ist „Datenschutz“
+- `index.html`: title, footer, loads `neuron.svg` with `<object>`, shows title and
+  footer in the language of the drawing
+- `neuron.svg`: **single source** for drawing, devices, styles, script and translations
+- `base.css`: look of all HTML pages
+- `legal/impressum.html`, `legal/privacy.html`: legal notice and privacy policy, in German
 
-Es gibt keinen Build-Schritt. Die SVG wird direkt bearbeitet.
+There is no build step. The SVG is edited directly.
 
-## Feste Regeln
+## Fixed rules
 
-1. **Das Skript bleibt in der SVG.** Nur so läuft die Seite auch per Doppelklick
-   (`file://`). Ein Skript in `index.html` käme dort nicht an die SVG heran, daran
-   scheitert das Eudiometer. Einzige Ausnahme: `index.html` empfängt per `postMessage`
-   Sprache, Titel und Linktexte. Absender mit `window.frames[0]` prüfen, denn
-   `contentWindow` des `<object>` ist bei `file://` in Firefox `null`.
-2. **Nichts von fremden Servern laden, keine Cookies, kein localStorage.** Das
-   verspricht `legal/privacy.html`. Wer das ändert, muss den Text dort anpassen.
-3. **Die SVG muss auch in Inkscape und LibreOffice stimmen.** Deshalb in der SVG
-   keine CSS-Variablen, kein `<foreignObject>`, kein `href` zwischen Verläufen.
-4. **Gültiges XML:** Skript in `<![CDATA[ ... ]]>`, in Kommentaren kein `--`.
-5. **Lesbar im Texteditor:** 2 Leerzeichen je Ebene, keine Tabs, höchstens 100 Zeichen
-   pro Zeile, Attribute langer Tags untereinander, Kurvendaten in Spalten. Keinen
-   automatischen Formatierer über die SVG laufen lassen.
-6. **Deutsch:** Kommentare, IDs und Funktionsnamen. IDs ohne Umlaute.
-7. Vorhandene IDs nicht umbenennen, das Skript hängt daran.
-8. **Fünf Sprachen:** Texte stehen deutsch in der SVG, Englisch, Spanisch, Französisch
-   und Chinesisch in `UEBERSETZUNG` (Schlüssel = deutscher Text). Jeder neue sichtbare
-   Text und jedes neue `aria-label` braucht dort einen Eintrag in allen vier Sprachen.
-   Texte mit wenig Platz bekommen `data-breite`, dann setzt das Skript sie kleiner.
+1. **The script stays in the SVG.** Only then does the page also work on double-click
+   (`file://`). A script in `index.html` could not reach the SVG there; that is where
+   the eudiometer fails. Only exception: `index.html` receives language, title and link
+   texts via `postMessage`. Check the sender with `window.frames[0]`, because the
+   `contentWindow` of the `<object>` is `null` in Firefox under `file://`.
+2. **Load nothing from other servers, no cookies, no localStorage.** That is what
+   `legal/privacy.html` promises. Whoever changes this must adapt the text there.
+3. **The SVG must also look right in Inkscape and LibreOffice.** Therefore no CSS
+   variables, no `<foreignObject>` and no `href` between gradients in the SVG.
+4. **Valid XML:** script inside `<![CDATA[ ... ]]>`, no `--` inside comments.
+5. **Readable in a text editor:** 2 spaces per level, no tabs, at most 100 characters per
+   line, attributes of long tags one below the other, curve data in columns. Never run an
+   automatic formatter over the SVG.
+6. **English in the code:** HTML, CSS, JavaScript, SVG markup, IDs, classes, `data-`
+   attributes, variables, functions, comments, file names and these notes are English.
+   Only user-facing texts (labels, buttons, `aria-label`, description) exist in five
+   languages. Exception: legal notice and privacy policy stay German, the legally
+   binding version.
+7. Do not rename existing IDs without need; the script depends on them.
+8. **Five languages:** texts are English in `neuron.svg` and `index.html`; German,
+   Spanish, French and Chinese are in `TRANSLATIONS` (key = English text). Every new
+   visible text and every new `aria-label` needs an entry there in all four languages.
+   Texts with little space get `data-max-width`; the script then sets them smaller.
 
-## Gestaltung, so vom Nutzer festgelegt
+## Design, as decided by the user
 
-- Ganze Seite samt Titel und Fußzeile in der Hintergrundfarbe der Zeichnung, ohne Kästen.
-- Synapsen sitzen **seitlich an den Ästen**, nie an den Spitzen der Dendriten.
-- Dendriten rechts: schlank, gegabelt wie bei der mittleren Zelle, nicht wie Wurzeln.
-- Hemmendes Axon rötlich, am linken Dendriten **genau gegenüber** der Synapse des
-  lachsfarbenen, erregenden Axons.
-- Nur eine Synapse ist beschriftet. „Axone vorgeschalteter Nervenzellen“ steht unten.
-- Medium sehr hellblau, von innen nach außen `#f9fdff`, `#f2fafe`, `#e4f3fc`.
-- Schale von oben gesehen. Die Gerätereihe darüber ist etwa 2/3 so hoch wie die Schale.
-- Anschlüsse bei allen Geräten gleich: Minus links, Plus rechts. Minus geht an die
-  gemeinsame Masse, Plus an die Nadeln. In der Anfangslage kreuzen sich keine Kabel;
-  verschiebt der Nutzer Nadeln, dürfen sie sich kreuzen.
-- Jeder Impulsgenerator hat drei Nadeln, zwei davon stecken anfangs im Medium nahe der
-  Masse. Alle Nadeln sind frei im Bild verschiebbar, ihre Neigung bleibt dabei gleich.
-- Steuerbox ist kein Gerät: keine Füllung, nur dünner Rahmen. Play, Pause, Stop unten
-  rechts. Zeit im Format `h:mm:ss ms`. Zeitlupe bis 10000×. Darunter die Sprachwahl
-  DE EN ES FR 中文, dann die Haken „Beschriftung“ (alle) und „Myelinscheide“, ohne
-  Überschriften.
-- Sprache vorab nach dem Browser, sonst Englisch. Impressum und Datenschutz bleiben
-  deutsch, nur ihre Linktexte und der Titel werden übersetzt.
-- Die Myelinscheide nimmt beim Ausblenden ihre Beschriftung mit. Das Axon liegt
-  durchgehend darunter.
+- Whole page including title and footer in the background color of the drawing, no boxes.
+- Synapses sit **on the sides of the branches**, never at the tips of the dendrites.
+- Dendrites on the right: slender, forked like those of the main cell, not like roots.
+- Inhibitory axon reddish, on the left dendrite **exactly opposite** the synapse of the
+  salmon-colored excitatory axon.
+- Only one synapse is labeled. "Axons of presynaptic neurons" is at the bottom.
+- Medium very light blue, from the inside out `#f9fdff`, `#f2fafe`, `#e4f3fc`.
+- Dish seen from above. The row of devices above it is about 2/3 as high as the dish.
+- Terminals the same on all devices: minus left, plus right. Minus goes to the common
+  ground, plus to the needles. In the initial position no cables cross; when the user
+  moves needles, they may cross.
+- Each pulse generator has three needles; two of them are initially in the medium near
+  the ground. All needles can be moved freely in the picture; their tilt stays the same.
+- The control box is not a device: no fill, only a thin frame. Play, pause, stop at the
+  bottom right, followed after a small gap by "Reset". Time in the format `h:mm:ss ms`.
+  Slow motion up to 10000×. Below it the language choice DE EN ES FR 中文, then the
+  checkboxes "Labels" (all of them) and "Myelin sheath", without headings.
+- "Reset" asks inside the picture (group `confirm`, not `confirm()`: Chrome blocks that
+  under `file://`) and then sets everything back to the start; only the language stays.
+- Generator: bottom left the single pulse (lightning, blue for 200 ms when fired), on the
+  right on/off for the pulse train (blue when on, off at the start). While the generator
+  is on, the pulse icon at the top lights up (CSS `:has()`).
+- The word "Ground" belongs to the labels; the circuit symbol always stays.
+- Language preselected from the browser, otherwise English. Legal notice and privacy
+  policy stay German; only their link texts and the title are translated.
+- At the start, labels and myelin sheath are off: checkboxes `false`, the three groups
+  in the SVG with `display="none"`. The script switches via this attribute.
+- The myelin sheath takes its labels along when it is hidden. The axon runs
+  continuously underneath.
 
-## Bedeutung der Einstellungen
+## Meaning of the settings
 
-- **Impulsabstand** = Pause vom Ende eines Impulses bis zum Beginn des nächsten.
-  0 = keine Serie, nur Einzelimpulse.
-- **Impulslänge** 0 = gar kein Impuls, „Einzelimpuls“ ist dann gesperrt.
-- **Zeitlupe** 1000 = Versuchszeit läuft tausendmal langsamer als die echte Zeit.
-- **Div** = ein Kästchen. Bildschirm: 10 × 7 Kästchen zu je 26 Einheiten.
+- **Voltage** on the pulse generator = height of the pulses, −200 to +200 mV in steps of
+  5 mV, start 70 mV. 0 = no stimulus, negative = reversed polarity.
+- **Gap between pulses** = pause from the end of one pulse to the start of the next.
+  0 = no train, single pulses only.
+- **Pulse duration** 0 = no pulse at all; "single pulse" is then disabled.
+- **Slow motion** 1000 = the experiment time runs a thousand times slower than real time.
+- **Div** = one division. Screen: 10 × 7 divisions of 26 units each.
 
-## Aufbau der SVG
+## Structure of the SVG
 
-Koordinaten: x 0 bis 2236, y −620 bis 976. Die Schale beginnt bei y = 0, Geräte liegen
-darüber. Innerhalb eines Geräts zählt ab dessen linker oberer Ecke.
+Coordinates: x 0 to 2236, y −620 to 976. The dish starts at y = 0, the devices are above
+it. Inside a device, coordinates count from its top left corner.
 
-Hauptgruppen von hinten nach vorn: `hintergrund`, `schale`, `medium`, `masse`,
-`nervenzellen`, `myelinscheide`, `beschriftung_myelinscheide`, `beschriftung_allgemein`,
-`geraete`, `steuerbox`, `nadeln`, `kabel`. Übersicht im Kopfkommentar der Datei.
+Main groups from back to front: `background`, `dish`, `medium`, `ground`, `neurons`,
+`myelin_sheath`, `labels_myelin`, `labels_general`, `devices`, `control_box`, `needles`,
+`cables`, `confirm`. Overview in the header comment of the file.
 
-Muster der IDs (n = Gerätenummer, k = Generator 1 oder 2):
+ID patterns (n = device number, k = generator 1 or 2):
 
-- `generator_n_impulslaenge`, `generator_n_impulsabstand`, `generator_n_einzelimpuls`
-- `oszilloskop_n_spannung`, `oszilloskop_n_zeit`, `oszilloskop_n_impuls_k`
-- `oszilloskop_n_spur` (Messkurve), `oszilloskop_n_spur_impuls_k` (Impulsspur)
-- `nadel_generator_n`, `nadel_generator_n_b`, `nadel_generator_n_c`,
-  `nadel_oszilloskop_n`; das Kabel heißt jeweils `kabel_` statt `nadel_`
-- `schalter_beschriftung` (alle Beschriftungen), `schalter_myelinscheide`, `sprachwahl`
+- `generator_n_voltage` (control kind `pulse_voltage`), `generator_n_pulse_duration`,
+  `generator_n_pulse_gap`, `generator_n_single_pulse`, `generator_n_power`
+- `oscilloscope_n_voltage`, `oscilloscope_n_time`, `oscilloscope_n_pulse_k`
+- `oscilloscope_n_trace` (measured trace), `oscilloscope_n_trace_pulse_k` (pulse trace)
+- `needle_generator_n`, `needle_generator_n_b`, `needle_generator_n_c`,
+  `needle_oscilloscope_n`; each cable is named `cable_` instead of `needle_`
+- `label_...`: one group per label, holding all of its lines
+- `toggle_labels` (all labels), `toggle_myelin_sheath`, `language_choice`, `reset`,
+  `confirm` with `confirm_yes` and `confirm_no`
 
-### Skript
+### Script
 
-- Aktueller Wert eines Reglers: `wertVon('generator_1_impulslaenge')` (steht in
-  `data-wert`). Stufen und Einheiten: Konstante `REGLER`.
-- `bildZeichnen(jetzt)` läuft bei jedem Bild, solange Play aktiv ist. **Hier kommt die
-  Simulation hinein.** `zeit` ist die Versuchszeit in ms, `zeitlupe` der Faktor.
-- Pro Bild rückt die echte Zeit höchstens 100 ms vor (Schutz bei Hintergrund-Tabs).
-- `wiedergabe('stop')` setzt `zeit` auf 0. Dort muss später auch die Zelle zurück in Ruhe.
-- `impulslinie()` ist nur eine Vorschau: Der erste Impuls beginnt immer nach einem
-  Kästchen. Später durch die echten Impulse ersetzen.
-- `nadeln`: alle Nadeln mit `x`, `y` (Spitze) und `winkel`, laufend aktuell.
-- Texte, die das Skript erzeugt, über `uebersetzt('deutscher Text')` ausgeben.
+- Current value of a control: `controlValue('generator_1_pulse_duration')` (stored in
+  `data-value`). Steps and units: constant `CONTROLS`.
+- `drawFrame(now)` runs on every frame while play is active. **This is where the
+  simulation goes.** `time` is the experiment time in ms, `slowMotion` the factor.
+- Per frame, the real time advances by at most 100 ms (protection for background tabs).
+- `playback('stop')` sets `time` to 0. That is also where the cell must later return to
+  rest.
+- `resetAll()` uses the initial state from the SVG (`initial`). Add new controls there.
+- On/off of the generators is the `aria-pressed` of `generator_n_power`, so far without
+  effect on pulses and cell.
+- `pulseLine()` is only a preview: the first pulse always starts after one division.
+  Replace it with the real pulses later.
+- `needles`: all needles with `x`, `y` (tip) and `angle`, always up to date.
+- Output texts that the script creates via `translate('English text')`.
 
-## Geometrie für die Animation
+## Geometry for the animation
 
-Alle Linien sind geprüft: Sie verlaufen innerhalb der gezeichneten Form. Punkte als x y.
+All lines are checked: they run inside the drawn shape. Points as x y.
 
-**Mittellinien, in Richtung der Erregung:**
+**Center lines, in the direction of excitation:**
 
-| Weg | Pfad |
+| Path | Line |
 |---|---|
-| `axon_oben` (grün) | `M 110 266 C 185 284, 255 228, 335 230 C 395 232, 483 228, 504 293` |
-| `axon_mitte` (lachs) | `M 110 390 C 185 414, 245 356, 315 352 C 383 348, 485 354, 517 446` |
-| `axon_hemmend` (rot) | `M 110 538 C 185 526, 265 574, 385 579 C 443 582, 508 584, 514 525` |
-| `axon_unten` (türkis), Stamm | `M 110 768 C 185 794, 255 742, 335 728` |
-| türkis, Ast 1 | `M 335 728 C 385 716, 385 592, 523 607` |
-| türkis, Ast 2 | `M 335 728 C 385 720, 455 716, 527 689` |
-| türkis, Ast 3 | `M 335 728 C 395 742, 571 858, 584 738` |
-| Hauptaxon ab Axonhügel | `M 763 498 C 885 514, 1005 572, 1165 552 C 1325 532, 1415 472, 1587 492` |
-| Gabel oben / unten | `M 1587 492 C 1617 495, 1631 464, 1651 436` / `M 1587 492 C 1619 498, 1637 518, 1657 548` |
-| zu Endknöpfchen 1 / 2 | `M 1651 436 C 1671 402, 1677 348, 1717 308` / `M 1651 436 C 1677 400, 1729 424, 1773 398` |
-| zu Endknöpfchen 3 / 4 | `M 1657 548 C 1687 574, 1729 504, 1787 508` / `M 1657 548 C 1679 574, 1727 572, 1765 618` |
-| zu Endknöpfchen 5 | `M 1657 548 C 1669 588, 1655 632, 1681 688` |
+| `axon_top` (green) | `M 110 266 C 185 284, 255 228, 335 230 C 395 232, 483 228, 504 293` |
+| `axon_middle` (salmon) | `M 110 390 C 185 414, 245 356, 315 352 C 383 348, 485 354, 517 446` |
+| `axon_inhibitory` (red) | `M 110 538 C 185 526, 265 574, 385 579 C 443 582, 508 584, 514 525` |
+| `axon_bottom` (turquoise), trunk | `M 110 768 C 185 794, 255 742, 335 728` |
+| turquoise, branch 1 | `M 335 728 C 385 716, 385 592, 523 607` |
+| turquoise, branch 2 | `M 335 728 C 385 720, 455 716, 527 689` |
+| turquoise, branch 3 | `M 335 728 C 395 742, 571 858, 584 738` |
+| main axon from the axon hillock | `M 763 498 C 885 514, 1005 572, 1165 552 C 1325 532, 1415 472, 1587 492` |
+| fork top / bottom | `M 1587 492 C 1617 495, 1631 464, 1651 436` / `M 1587 492 C 1619 498, 1637 518, 1657 548` |
+| to terminal 1 / 2 | `M 1651 436 C 1671 402, 1677 348, 1717 308` / `M 1651 436 C 1677 400, 1729 424, 1773 398` |
+| to terminal 3 / 4 | `M 1657 548 C 1687 574, 1729 504, 1787 508` / `M 1657 548 C 1679 574, 1727 572, 1765 618` |
+| to terminal 5 | `M 1657 548 C 1669 588, 1655 632, 1681 688` |
 
-**Synaptische Spalte links:** grün 493 304, lachs 510 459, hemmend 510 512,
-türkis 530 621, 538 700 und 569 736.
+**Synaptic clefts on the left:** green 493 304, salmon 510 459, inhibitory 510 512,
+turquoise 530 621, 538 700 and 569 736.
 
-**Endknöpfchen rechts (Mitte):** 1: 1729 296, 2: 1788 390, 3: 1804 509, 4: 1776 632,
-5: 1688 704. Knöpfchen 1 und 2 liegen an `dendrit_oben`, 3 bis 5 an `dendrit_unten`.
+**Terminals on the right (center):** 1: 1729 296, 2: 1788 390, 3: 1804 509, 4: 1776 632,
+5: 1688 704. Terminals 1 and 2 touch `dendrite_top`, 3 to 5 touch `dendrite_bottom`.
 
-**Ranviersche Schnürringe:** 1072 556, 1240 539, 1405 500.
+**Nodes of Ranvier:** 1072 556, 1240 539, 1405 500.
 
-**Dendriten rechts (Linienzüge von der Synapse zum Rand):**
+**Dendrites on the right (polylines from the synapse to the edge):**
 
-- oben, von Knöpfchen 1: 1685 259, 1811 277, 1917 296, 2031 278, 2129 260
-- oben, von Knöpfchen 2: 1749 356, 1859 362, 1917 296, dann weiter wie oben
-- unten, von Knöpfchen 3: 1761 533, 1871 549, 1975 614, 2057 636, 2129 656
-- unten, von Knöpfchen 4: 1735 654, 1873 681, 1975 614, dann weiter
-- unten, von Knöpfchen 5: 1647 742, 1779 717, 1873 681, dann weiter
+- top, from terminal 1: 1685 259, 1811 277, 1917 296, 2031 278, 2129 260
+- top, from terminal 2: 1749 356, 1859 362, 1917 296, then on as above
+- bottom, from terminal 3: 1761 533, 1871 549, 1975 614, 2057 636, 2129 656
+- bottom, from terminal 4: 1735 654, 1873 681, 1975 614, then on
+- bottom, from terminal 5: 1647 742, 1779 717, 1873 681, then on
 
-**Nadelspitzen in der Anfangslage:**
+**Needle tips in the initial position:**
 
-| Gerät | Spitze | Ort |
+| Device | Tip | Place |
 |---|---|---|
-| Impulsgenerator 1 | 205 768 | türkises Axon (drei Synapsen) |
-| Impulsgenerator 1, Nadel b und c | 225 140, 280 160 | Medium nahe der Masse |
-| Impulsgenerator 2 | 350 230 | grünes Axon |
-| Impulsgenerator 2, Nadel b und c | 480 145, 528 160 | Medium nahe der Masse |
-| Oszilloskop 1 | 684 436 | Zellkörper |
-| Oszilloskop 2 | 1072 556 | 1. Schnürring |
-| Oszilloskop 3 | 1405 499 | 3. Schnürring |
-| Oszilloskop 4 | 1880 290 | `dendrit_oben` der Folgezelle |
+| Pulse generator 1 | 205 768 | turquoise axon (three synapses) |
+| Pulse generator 1, needles b and c | 225 140, 280 160 | medium near the ground |
+| Pulse generator 2 | 350 230 | green axon |
+| Pulse generator 2, needles b and c | 480 145, 528 160 | medium near the ground |
+| Oscilloscope 1 | 684 436 | cell body |
+| Oscilloscope 2 | 1072 556 | 1st node of Ranvier |
+| Oscilloscope 3 | 1405 499 | 3rd node of Ranvier |
+| Oscilloscope 4 | 1880 290 | `dendrite_top` of the postsynaptic cell |
 
-Nadel versetzen: `translate(x y)` ist die Spitze, `rotate()` die Neigung, die Nadel ist
-140 Einheiten lang. Das Kabel muss die Form `M Buchse C Punkt 1, Punkt 2, Griffende`
-behalten: Punkt 1 senkrecht unter der Buchse, Punkt 2 in Verlängerung der Nadel. Das
-Skript liest daraus die Kabelform und behält sie beim Verschieben im selben Verhältnis.
+Moving a needle: `translate(x y)` is the tip, `rotate()` the tilt; the needle is 140
+units long. The cable must keep the form `M socket C point 1, point 2, handle end`:
+point 1 straight below the socket, point 2 in line with the needle. The script reads the
+cable shape from it and keeps it in the same proportion when the needle is moved.
 
-## Offene Entscheidungen: vor der Simulation beim Nutzer klären
+## Open decisions: clarify with the user before the simulation
 
-1. **Wann reizt oder misst eine Nadel?** Welche Axone gereizt werden, entscheidet der
-   Nutzer durch Einstechen. Die Simulation muss aus der Lage der Spitze ableiten, was
-   sie berührt, etwa über den Abstand zu den Mittellinien unten. Offen: Grenzabstand,
-   und was eine Nadel bewirkt, die nur im Medium steckt.
-2. **Art der Simulation:** anschaulich mit typischen Kurvenformen (empfohlen) oder
-   berechnet, zum Beispiel nach Hodgkin-Huxley?
-3. **Farbe des lachsfarbenen Axons:** gelb oder hellblau, damit Rot eindeutig Hemmung ist?
-4. **Mikrosekunden in der Zeitanzeige?** Bei 10000× springt die Millisekunde nur alle
-   10 Sekunden.
+1. **When does a needle stimulate or measure?** The user decides which axons are
+   stimulated by placing the needles. The simulation must derive from the position of
+   the tip what it touches, for example via the distance to the center lines above.
+   Open: the threshold distance, and what a needle does that only sits in the medium.
+2. **Kind of simulation:** illustrative with typical curve shapes (recommended) or
+   computed, for example with Hodgkin-Huxley?
+3. **Color of the salmon axon:** yellow or light blue, so that red clearly means
+   inhibition?
+4. **Microseconds in the clock?** At 10000× the millisecond only changes every 10 seconds.
 
-Naheliegende Lernziele: Schwelle und Alles-oder-nichts, räumliche und zeitliche
-Summation, Verrechnung von EPSP und IPSP, Refraktärzeit, saltatorische Leitung
-(Laufzeit zwischen Oszilloskop 2 und 3, mit und ohne Myelinscheide), Signal in der
-Folgezelle. Zahlenwerte fachlich belegen und nicht raten.
+Obvious learning goals: threshold and all-or-nothing, spatial and temporal summation,
+integration of EPSP and IPSP, refractory period, saltatory conduction (travel time
+between oscilloscopes 2 and 3, with and without myelin sheath), signal in the
+postsynaptic cell. Back numbers with sources; never guess them.
 
-## Prüfen nach jeder Änderung
+## Checks after every change
 
 ```bash
-xmllint --noout nervenzelle.svg    # fehlt xmllint: python3 -c "import xml.dom.minidom as m; m.parse('nervenzelle.svg')"
+xmllint --noout neuron.svg    # without xmllint: python3 -c "import xml.dom.minidom as m; m.parse('neuron.svg')"
 npx html-validate@9 --preset standard index.html legal/*.html
-LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' nervenzelle.svg
+LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' neuron.svg
 ```
 
-Die Zeilenlänge zählt in Bytes: Ein chinesisches Zeichen zählt dreifach.
+The line length counts bytes: a Chinese character counts three times.
 
-Danach im Browser testen, **per Doppelklick und über einen Webserver**
-(`python3 -m http.server`): Regler, Einzelimpuls, Impulsknöpfe, Play/Pause/Stop,
-Zeitlupe, beide Haken, Nadeln ziehen (auch mit Pfeiltasten), alle fünf Sprachen samt
-Titel und Fußzeile, Bedienung mit Tab und Leertaste, Druckansicht. In der Konsole darf
-kein Fehler stehen.
+Then test in the browser, **by double-click and via a web server**
+(`python3 -m http.server`): controls, single pulse, on/off, pulse buttons,
+play/pause/stop, reset with confirmation (also Escape), slow motion, both checkboxes,
+dragging needles (also with arrow keys), all five languages including title and footer,
+keyboard use with Tab and space, print view. No errors may appear in the console.
 
-## Zusammenarbeit
+## Working together
 
-- Kurz und präzise auf Deutsch antworten.
-- Fehlen Angaben, nachfragen statt raten. Unsicherheit offen sagen.
-- Widersprechen, wenn eine Annahme nicht stimmt.
-- Fakten mit Quelle und Link, Rechtliches mit Paragraph und Link.
-- Schulbezug ist immer Hessen.
+- Answer briefly and precisely in German.
+- If information is missing, ask instead of guessing. State uncertainty openly.
+- Disagree when an assumption is wrong.
+- Facts with source and link, legal matters with section and link.
+- The school context is always Hesse (Germany).

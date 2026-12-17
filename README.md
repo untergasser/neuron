@@ -21,9 +21,9 @@ Files
 -----
 
 - `index.html` - page with title and footer, loads the SVG
-- `nervenzelle.svg` - drawing, devices, control box and script
+- `neuron.svg` - drawing, devices, control box, script and translations
 - `base.css` - style of all pages
-- `legal/` - Impressum and Datenschutz
+- `legal/` - legal notice (Impressum) and privacy policy, in German
 - `CLAUDE.md` - project notes for Claude Code
 
 License
