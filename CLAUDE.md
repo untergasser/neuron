@@ -46,6 +46,7 @@ Es gibt keinen Build-Schritt. Die SVG wird direkt bearbeitet.
 
 ## Gestaltung, so vom Nutzer festgelegt
 
+- Ganze Seite samt Titel und Fußzeile in der Hintergrundfarbe der Zeichnung, ohne Kästen.
 - Synapsen sitzen **seitlich an den Ästen**, nie an den Spitzen der Dendriten.
 - Dendriten rechts: schlank, gegabelt wie bei der mittleren Zelle, nicht wie Wurzeln.
 - Hemmendes Axon rötlich, am linken Dendriten **genau gegenüber** der Synapse des

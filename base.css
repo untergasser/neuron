@@ -14,49 +14,77 @@ body {
 
 
 /* ==================================================================
-   Simulation (index.html): grauer Grund wie beim Eudiometer
+   Simulation (index.html): alles weiß wie der Hintergrund der Zeichnung,
+   Farben aus nervenzelle.svg
    ================================================================== */
 .simulation {
-  background: #d9d9d9;
+  /* Breite der Zeichnung: so groß wie möglich, aber samt Titel und
+     Fußzeile im Fenster. Unter 900px wäre die Schrift unlesbar. */
+  --bildbreite: max(900px, min(100%, calc((100vh - 140px) * 2236 / 1596)));
+  background: #ffffff;            /* wie die Gruppe "hintergrund" */
+  color: #3a4750;
   text-align: center;
 }
 
+.simulation header {
+  margin: 4px 0 8px;
+}
+
 .simulation h1 {
-  margin: 4px 0 0;
-  font-size: 26px;
+  margin: 0;
+  font-size: 30px;
   line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+/* Farbstreifen wie unter den Gerätenamen, in der Farbe des Zellkörpers */
+.simulation h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  margin: 5px auto 0;
+  border-top: 4px solid #f3b95c;
+  border-radius: 2px;
 }
 
 .simulation .autor {
-  margin: 0 0 8px;
-  font-style: italic;
+  margin: 4px 0 0;
+  color: #55636b;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
 }
 
 .simulation main {
   overflow-x: auto;
 }
 
-/* So groß wie möglich, aber samt Titel und Fußzeile im Fenster */
 #svgFrame {
   display: block;
-  width: min(100%, calc((100vh - 140px) * 2236 / 1596));
-  min-width: 900px;               /* darunter wäre die Schrift unlesbar */
+  width: var(--bildbreite);
   aspect-ratio: 2236 / 1596;
   margin: 0 auto;
 }
 
+/* Trennlinie so breit wie die Zeichnung */
 .simulation footer {
-  margin-top: 8px;
-  padding: 8px;
-  border: 1px solid #000000;
-  background: #ffffff;
+  max-width: var(--bildbreite);
+  margin: 8px auto 0;
+  padding-top: 6px;
+  border-top: 1px solid #d3dee5;
+  color: #55636b;
   font-size: 14px;
 }
 
-@media (max-width: 900px) {
-  #svgFrame {
-    width: 900px;
-  }
+.simulation footer a {
+  color: #2f6690;
+  text-decoration-color: #a9bcc7;
+  text-underline-offset: 3px;
+}
+
+.simulation footer a:hover,
+.simulation footer a:focus-visible {
+  text-decoration-color: currentColor;
 }
 
 
@@ -110,12 +138,8 @@ body {
     margin: 12mm;
   }
 
+  /* Zeichnung und Fußzeile so breit wie die Seite */
   .simulation {
-    background: #ffffff;
-  }
-
-  #svgFrame {
-    width: 100%;
-    min-width: 0;
+    --bildbreite: 100%;
   }
 }
