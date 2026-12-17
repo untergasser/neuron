@@ -24,8 +24,11 @@
     beschriftung_allgemein         text_dendriten, text_zellkern, ...
     geraete                        generator_1, generator_2,
                                    oszilloskop_1 bis oszilloskop_4
-    steuerbox                      zeitanzeige, zeitlupe, schalter_..., wiedergabe
-    nadeln                         nadel_generator_1, nadel_oszilloskop_1, ...
+    steuerbox                      zeitanzeige, zeitlupe, sprachwahl,
+                                   schalter_beschriftung, schalter_myelinscheide,
+                                   wiedergabe
+    nadeln                         nadel_generator_1, nadel_generator_1_b,
+                                   nadel_generator_1_c, ..., nadel_oszilloskop_4
     kabel                          kabel_masse, kabel_nadeln, stecker
 
   KOORDINATEN
@@ -34,10 +37,20 @@
     Innerhalb eines Geräts zählen die Koordinaten ab seiner linken oberen Ecke.
     Was weiter unten im Code steht, liegt im Bild weiter vorn.
 
-  NADEL VERSETZEN
-    Bei der Nadel translate(x y) ändern: Das ist die Position ihrer Spitze.
-    rotate(...) ist die Neigung, 0 bedeutet senkrecht von oben. Danach das
-    Kabelende in "kabel_nadeln" anpassen (letztes Zahlenpaar).
+  NADELN UND KABEL
+    Im Browser lassen sich die Nadeln mit Maus, Finger oder Pfeiltasten
+    verschieben, das Skript zeichnet dabei das Kabel neu. Hier steht die
+    Anfangslage: translate(x y) ist die Position der Spitze, rotate(...) die
+    Neigung (0 bedeutet senkrecht von oben).
+    Jedes Kabel ist eine Kurve "M Buchse C Punkt 1, Punkt 2, Griffende".
+    Punkt 1 liegt senkrecht unter der Buchse, Punkt 2 in Verlängerung der
+    Nadel. Wer eine Nadel versetzt, passt ihr Kabel in dieser Form an. Die
+    beiden Abstände übernimmt das Skript beim Verschieben.
+
+  SPRACHEN
+    Alle Texte stehen hier auf Deutsch. Im Browser tauscht das Skript sie
+    gegen Englisch, Spanisch, Französisch oder Chinesisch (UEBERSETZUNG).
+    Texte mit data-breite werden bei langen Übersetzungen kleiner gesetzt.
 
   AUSBLENDEN
     Im Texteditor bei der Gruppe display="none" ergänzen, zum Beispiel
@@ -70,8 +83,10 @@
     Rechts liegen zwei Dendriten nachgeschalteter Nervenzellen an den
     Endknöpfchen.
     Über der Schale stehen zwei Impulsgeneratoren und vier Oszilloskope. Jedes
-    Gerät ist mit der gemeinsamen Masse im Medium und mit einer Nadel verbunden.
-    Rechts daneben steht die Steuerbox.
+    Gerät ist mit der gemeinsamen Masse im Medium verbunden und über Kabel mit
+    Nadeln, die sich verschieben lassen. Jeder Impulsgenerator hat drei Nadeln,
+    zwei davon liegen anfangs im Medium nahe der Masse. Rechts daneben steht
+    die Steuerbox.
   </desc>
 
 
@@ -285,9 +300,6 @@
     .haken[aria-checked="false"] .zeichen {
       display: none;
     }
-    .haken[aria-disabled="true"] {
-      opacity: 0.4;
-    }
     .taste,
     .einzelimpuls,
     .impulsknopf,
@@ -331,6 +343,24 @@
     .griff {
       stroke: #3b2f2a;
       stroke-width: 1.6;
+    }
+    .greifflaeche {                   /* unsichtbar, macht die Nadel leichter greifbar */
+      pointer-events: all;
+    }
+    .nadel {
+      cursor: grab;
+      touch-action: none;             /* Finger verschiebt die Nadel, nicht die Seite */
+      outline: none;
+    }
+    .nadel.gehalten {
+      cursor: grabbing;
+    }
+    .nadel:focus-visible {
+      outline: 3px solid #2f6690;
+      outline-offset: 2px;
+    }
+    #kabel {
+      pointer-events: none;           /* Kabel verdecken keine Nadel */
     }
 
   </style>
@@ -1161,7 +1191,8 @@
     <g id="text_soma">
       <line class="linie" x1="872" y1="394" x2="749" y2="476" />
       <circle class="punkt" cx="749" cy="476" r="3.6" />
-      <text text-anchor="start" x="880" y="400">Zellkörper (Soma)</text>
+      <!-- data-breite: endet vor dem Kabel von Oszilloskop 2 -->
+      <text text-anchor="start" x="880" y="400" data-breite="215">Zellkörper (Soma)</text>
     </g>
 
     <g id="text_nucleolus">
@@ -1233,15 +1264,15 @@
 
     <g id="generator_1" transform="translate(16 -604)">
       <rect class="gehaeuse" width="215" height="464" rx="14" />
-      <text class="geraetename" x="107" y="32">Impulsgenerator 1</text>
+      <text class="geraetename" x="107" y="32" data-breite="191">Impulsgenerator 1</text>
       <path class="farbstreifen" d="M 16 46 H 199" stroke="#d64545" />
       <path class="impulsbild" d="M 24 100 H 52 V 68 H 72 V 100 H 122 V 68 H 142 V 100 H 191" />
 
       <g id="generator_1_impulslaenge" class="regler"
          data-regler="impulslaenge" data-wert="1">
-        <text class="feldname" x="16" y="146">Impulslänge</text>
+        <text class="feldname" x="16" y="146" data-breite="183">Impulslänge</text>
         <rect class="anzeige" x="56" y="156" width="103" height="44" />
-        <text class="wert" x="107.5" y="185">1 ms</text>
+        <text class="wert" x="107.5" y="185" data-breite="91">1 ms</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Impulslänge verringern">
           <rect x="16" y="156" width="44" height="44" rx="6" />
@@ -1256,9 +1287,9 @@
 
       <g id="generator_1_impulsabstand" class="regler"
          data-regler="impulsabstand" data-wert="20">
-        <text class="feldname" x="16" y="246">Impulsabstand</text>
+        <text class="feldname" x="16" y="246" data-breite="183">Impulsabstand</text>
         <rect class="anzeige" x="56" y="256" width="103" height="44" />
-        <text class="wert" x="107.5" y="285">20 ms</text>
+        <text class="wert" x="107.5" y="285" data-breite="91">20 ms</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Impulsabstand verringern">
           <rect x="16" y="256" width="44" height="44" rx="6" />
@@ -1273,7 +1304,7 @@
 
       <g id="generator_1_einzelimpuls" class="einzelimpuls" role="button" tabindex="0">
         <rect x="16" y="324" width="183" height="44" rx="6" />
-        <text x="107.5" y="353">Einzelimpuls</text>
+        <text x="107.5" y="353" data-breite="171">Einzelimpuls</text>
       </g>
 
       <g class="anschluesse">
@@ -1286,15 +1317,15 @@
 
     <g id="generator_2" transform="translate(251 -604)">
       <rect class="gehaeuse" width="215" height="464" rx="14" />
-      <text class="geraetename" x="107" y="32">Impulsgenerator 2</text>
+      <text class="geraetename" x="107" y="32" data-breite="191">Impulsgenerator 2</text>
       <path class="farbstreifen" d="M 16 46 H 199" stroke="#c2419b" />
       <path class="impulsbild" d="M 24 100 H 52 V 68 H 72 V 100 H 122 V 68 H 142 V 100 H 191" />
 
       <g id="generator_2_impulslaenge" class="regler"
          data-regler="impulslaenge" data-wert="1">
-        <text class="feldname" x="16" y="146">Impulslänge</text>
+        <text class="feldname" x="16" y="146" data-breite="183">Impulslänge</text>
         <rect class="anzeige" x="56" y="156" width="103" height="44" />
-        <text class="wert" x="107.5" y="185">1 ms</text>
+        <text class="wert" x="107.5" y="185" data-breite="91">1 ms</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Impulslänge verringern">
           <rect x="16" y="156" width="44" height="44" rx="6" />
@@ -1309,9 +1340,9 @@
 
       <g id="generator_2_impulsabstand" class="regler"
          data-regler="impulsabstand" data-wert="20">
-        <text class="feldname" x="16" y="246">Impulsabstand</text>
+        <text class="feldname" x="16" y="246" data-breite="183">Impulsabstand</text>
         <rect class="anzeige" x="56" y="256" width="103" height="44" />
-        <text class="wert" x="107.5" y="285">20 ms</text>
+        <text class="wert" x="107.5" y="285" data-breite="91">20 ms</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Impulsabstand verringern">
           <rect x="16" y="256" width="44" height="44" rx="6" />
@@ -1326,7 +1357,7 @@
 
       <g id="generator_2_einzelimpuls" class="einzelimpuls" role="button" tabindex="0">
         <rect x="16" y="324" width="183" height="44" rx="6" />
-        <text x="107.5" y="353">Einzelimpuls</text>
+        <text x="107.5" y="353" data-breite="171">Einzelimpuls</text>
       </g>
 
       <g class="anschluesse">
@@ -1339,7 +1370,7 @@
 
     <g id="oszilloskop_1" transform="translate(486 -604)">
       <rect class="gehaeuse" width="300" height="464" rx="14" />
-      <text class="geraetename" x="150" y="32">Oszilloskop 1</text>
+      <text class="geraetename" x="150" y="32" data-breite="276">Oszilloskop 1</text>
       <path class="farbstreifen" d="M 16 46 H 284" stroke="#2e9e6b" />
 
       <!-- Bildschirm: 10 x 7 Kästchen zu je 26 Einheiten -->
@@ -1358,19 +1389,19 @@
       <g id="oszilloskop_1_impuls_1" class="impulsknopf impuls_1" role="button" tabindex="0"
          data-generator="1" aria-pressed="false">
         <rect x="20" y="248" width="126" height="36" rx="6" />
-        <text x="83" y="273">Impuls 1</text>
+        <text x="83" y="273" data-breite="116">Impuls 1</text>
       </g>
       <g id="oszilloskop_1_impuls_2" class="impulsknopf impuls_2" role="button" tabindex="0"
          data-generator="2" aria-pressed="false">
         <rect x="154" y="248" width="126" height="36" rx="6" />
-        <text x="217" y="273">Impuls 2</text>
+        <text x="217" y="273" data-breite="116">Impuls 2</text>
       </g>
 
       <g id="oszilloskop_1_spannung" class="regler"
          data-regler="spannung" data-wert="20">
-        <text class="feldname" x="20" y="321">Spannung</text>
+        <text class="feldname" x="20" y="321" data-breite="88">Spannung</text>
         <rect class="anzeige" x="142" y="296" width="106" height="38" />
-        <text class="wert" x="195" y="322">20 mV/Div</text>
+        <text class="wert" x="195" y="322" data-breite="94">20 mV/Div</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Spannung verringern">
           <rect x="110" y="296" width="36" height="38" rx="6" />
@@ -1385,9 +1416,9 @@
 
       <g id="oszilloskop_1_zeit" class="regler"
          data-regler="zeit" data-wert="2">
-        <text class="feldname" x="20" y="367">Zeit</text>
+        <text class="feldname" x="20" y="367" data-breite="88">Zeit</text>
         <rect class="anzeige" x="142" y="342" width="106" height="38" />
-        <text class="wert" x="195" y="368">2 ms/Div</text>
+        <text class="wert" x="195" y="368" data-breite="94">2 ms/Div</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Zeit verringern">
           <rect x="110" y="342" width="36" height="38" rx="6" />
@@ -1410,7 +1441,7 @@
 
     <g id="oszilloskop_2" transform="translate(806 -604)">
       <rect class="gehaeuse" width="300" height="464" rx="14" />
-      <text class="geraetename" x="150" y="32">Oszilloskop 2</text>
+      <text class="geraetename" x="150" y="32" data-breite="276">Oszilloskop 2</text>
       <path class="farbstreifen" d="M 16 46 H 284" stroke="#2f7fd1" />
 
       <!-- Bildschirm: 10 x 7 Kästchen zu je 26 Einheiten -->
@@ -1429,19 +1460,19 @@
       <g id="oszilloskop_2_impuls_1" class="impulsknopf impuls_1" role="button" tabindex="0"
          data-generator="1" aria-pressed="false">
         <rect x="20" y="248" width="126" height="36" rx="6" />
-        <text x="83" y="273">Impuls 1</text>
+        <text x="83" y="273" data-breite="116">Impuls 1</text>
       </g>
       <g id="oszilloskop_2_impuls_2" class="impulsknopf impuls_2" role="button" tabindex="0"
          data-generator="2" aria-pressed="false">
         <rect x="154" y="248" width="126" height="36" rx="6" />
-        <text x="217" y="273">Impuls 2</text>
+        <text x="217" y="273" data-breite="116">Impuls 2</text>
       </g>
 
       <g id="oszilloskop_2_spannung" class="regler"
          data-regler="spannung" data-wert="20">
-        <text class="feldname" x="20" y="321">Spannung</text>
+        <text class="feldname" x="20" y="321" data-breite="88">Spannung</text>
         <rect class="anzeige" x="142" y="296" width="106" height="38" />
-        <text class="wert" x="195" y="322">20 mV/Div</text>
+        <text class="wert" x="195" y="322" data-breite="94">20 mV/Div</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Spannung verringern">
           <rect x="110" y="296" width="36" height="38" rx="6" />
@@ -1456,9 +1487,9 @@
 
       <g id="oszilloskop_2_zeit" class="regler"
          data-regler="zeit" data-wert="2">
-        <text class="feldname" x="20" y="367">Zeit</text>
+        <text class="feldname" x="20" y="367" data-breite="88">Zeit</text>
         <rect class="anzeige" x="142" y="342" width="106" height="38" />
-        <text class="wert" x="195" y="368">2 ms/Div</text>
+        <text class="wert" x="195" y="368" data-breite="94">2 ms/Div</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Zeit verringern">
           <rect x="110" y="342" width="36" height="38" rx="6" />
@@ -1481,7 +1512,7 @@
 
     <g id="oszilloskop_3" transform="translate(1126 -604)">
       <rect class="gehaeuse" width="300" height="464" rx="14" />
-      <text class="geraetename" x="150" y="32">Oszilloskop 3</text>
+      <text class="geraetename" x="150" y="32" data-breite="276">Oszilloskop 3</text>
       <path class="farbstreifen" d="M 16 46 H 284" stroke="#9158cf" />
 
       <!-- Bildschirm: 10 x 7 Kästchen zu je 26 Einheiten -->
@@ -1500,19 +1531,19 @@
       <g id="oszilloskop_3_impuls_1" class="impulsknopf impuls_1" role="button" tabindex="0"
          data-generator="1" aria-pressed="false">
         <rect x="20" y="248" width="126" height="36" rx="6" />
-        <text x="83" y="273">Impuls 1</text>
+        <text x="83" y="273" data-breite="116">Impuls 1</text>
       </g>
       <g id="oszilloskop_3_impuls_2" class="impulsknopf impuls_2" role="button" tabindex="0"
          data-generator="2" aria-pressed="false">
         <rect x="154" y="248" width="126" height="36" rx="6" />
-        <text x="217" y="273">Impuls 2</text>
+        <text x="217" y="273" data-breite="116">Impuls 2</text>
       </g>
 
       <g id="oszilloskop_3_spannung" class="regler"
          data-regler="spannung" data-wert="20">
-        <text class="feldname" x="20" y="321">Spannung</text>
+        <text class="feldname" x="20" y="321" data-breite="88">Spannung</text>
         <rect class="anzeige" x="142" y="296" width="106" height="38" />
-        <text class="wert" x="195" y="322">20 mV/Div</text>
+        <text class="wert" x="195" y="322" data-breite="94">20 mV/Div</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Spannung verringern">
           <rect x="110" y="296" width="36" height="38" rx="6" />
@@ -1527,9 +1558,9 @@
 
       <g id="oszilloskop_3_zeit" class="regler"
          data-regler="zeit" data-wert="2">
-        <text class="feldname" x="20" y="367">Zeit</text>
+        <text class="feldname" x="20" y="367" data-breite="88">Zeit</text>
         <rect class="anzeige" x="142" y="342" width="106" height="38" />
-        <text class="wert" x="195" y="368">2 ms/Div</text>
+        <text class="wert" x="195" y="368" data-breite="94">2 ms/Div</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Zeit verringern">
           <rect x="110" y="342" width="36" height="38" rx="6" />
@@ -1552,7 +1583,7 @@
 
     <g id="oszilloskop_4" transform="translate(1446 -604)">
       <rect class="gehaeuse" width="300" height="464" rx="14" />
-      <text class="geraetename" x="150" y="32">Oszilloskop 4</text>
+      <text class="geraetename" x="150" y="32" data-breite="276">Oszilloskop 4</text>
       <path class="farbstreifen" d="M 16 46 H 284" stroke="#dd8418" />
 
       <!-- Bildschirm: 10 x 7 Kästchen zu je 26 Einheiten -->
@@ -1571,19 +1602,19 @@
       <g id="oszilloskop_4_impuls_1" class="impulsknopf impuls_1" role="button" tabindex="0"
          data-generator="1" aria-pressed="false">
         <rect x="20" y="248" width="126" height="36" rx="6" />
-        <text x="83" y="273">Impuls 1</text>
+        <text x="83" y="273" data-breite="116">Impuls 1</text>
       </g>
       <g id="oszilloskop_4_impuls_2" class="impulsknopf impuls_2" role="button" tabindex="0"
          data-generator="2" aria-pressed="false">
         <rect x="154" y="248" width="126" height="36" rx="6" />
-        <text x="217" y="273">Impuls 2</text>
+        <text x="217" y="273" data-breite="116">Impuls 2</text>
       </g>
 
       <g id="oszilloskop_4_spannung" class="regler"
          data-regler="spannung" data-wert="20">
-        <text class="feldname" x="20" y="321">Spannung</text>
+        <text class="feldname" x="20" y="321" data-breite="88">Spannung</text>
         <rect class="anzeige" x="142" y="296" width="106" height="38" />
-        <text class="wert" x="195" y="322">20 mV/Div</text>
+        <text class="wert" x="195" y="322" data-breite="94">20 mV/Div</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Spannung verringern">
           <rect x="110" y="296" width="36" height="38" rx="6" />
@@ -1598,9 +1629,9 @@
 
       <g id="oszilloskop_4_zeit" class="regler"
          data-regler="zeit" data-wert="2">
-        <text class="feldname" x="20" y="367">Zeit</text>
+        <text class="feldname" x="20" y="367" data-breite="88">Zeit</text>
         <rect class="anzeige" x="142" y="342" width="106" height="38" />
-        <text class="wert" x="195" y="368">2 ms/Div</text>
+        <text class="wert" x="195" y="368" data-breite="94">2 ms/Div</text>
         <g class="taste" role="button" tabindex="0" data-schritt="-1"
            aria-label="Zeit verringern">
           <rect x="110" y="342" width="36" height="38" rx="6" />
@@ -1666,31 +1697,51 @@
       </g>
     </g>
 
-    <!-- Beschriftung ein- und ausblenden -->
-    <text class="feldname" x="18" y="298">Beschriftung</text>
-    <g id="schalter_beschriftung_allgemein" class="haken"
-       role="checkbox" tabindex="0" aria-checked="true">
-      <rect class="flaeche" x="18" y="310" width="418" height="38" />
-      <rect class="kasten" x="22" y="316" width="26" height="26" rx="5" />
-      <path class="zeichen" d="M 28 329 l 6 7 l 10 -13" />
-      <text x="60" y="336">Nervenzellen</text>
+    <!-- Sprache: Vorauswahl nach den Einstellungen des Browsers -->
+    <g id="sprachwahl" role="radiogroup" aria-label="Sprache">
+      <g class="stufe" role="radio" tabindex="0" lang="de"
+         data-sprache="de" aria-label="Deutsch" aria-checked="true">
+        <rect x="18" y="272" width="84" height="46" />
+        <text x="60" y="302">DE</text>
+      </g>
+      <g class="stufe" role="radio" tabindex="0" lang="en"
+         data-sprache="en" aria-label="English" aria-checked="false">
+        <rect x="102" y="272" width="84" height="46" />
+        <text x="144" y="302">EN</text>
+      </g>
+      <g class="stufe" role="radio" tabindex="0" lang="es"
+         data-sprache="es" aria-label="Español" aria-checked="false">
+        <rect x="186" y="272" width="84" height="46" />
+        <text x="228" y="302">ES</text>
+      </g>
+      <g class="stufe" role="radio" tabindex="0" lang="fr"
+         data-sprache="fr" aria-label="Français" aria-checked="false">
+        <rect x="270" y="272" width="84" height="46" />
+        <text x="312" y="302">FR</text>
+      </g>
+      <g class="stufe" role="radio" tabindex="0" lang="zh-Hans"
+         data-sprache="zh" aria-label="中文" aria-checked="false">
+        <rect x="354" y="272" width="82" height="46" />
+        <text x="395" y="302">中文</text>
+      </g>
     </g>
-    <g id="schalter_beschriftung_myelinscheide" class="haken"
+
+    <!-- Alle Beschriftungen ein- und ausblenden -->
+    <g id="schalter_beschriftung" class="haken"
        role="checkbox" tabindex="0" aria-checked="true">
-      <rect class="flaeche" x="18" y="350" width="418" height="38" />
-      <rect class="kasten" x="22" y="356" width="26" height="26" rx="5" />
-      <path class="zeichen" d="M 28 369 l 6 7 l 10 -13" />
-      <text x="60" y="376">Myelinscheide</text>
+      <rect class="flaeche" x="18" y="344" width="418" height="38" />
+      <rect class="kasten" x="22" y="350" width="26" height="26" rx="5" />
+      <path class="zeichen" d="M 28 363 l 6 7 l 10 -13" />
+      <text x="60" y="370">Beschriftung</text>
     </g>
 
     <!-- Myelinscheide ein- und ausblenden (nimmt ihre Beschriftung mit) -->
-    <text class="feldname" x="18" y="438">Darstellung</text>
     <g id="schalter_myelinscheide" class="haken"
        role="checkbox" tabindex="0" aria-checked="true">
-      <rect class="flaeche" x="18" y="450" width="200" height="38" />
-      <rect class="kasten" x="22" y="456" width="26" height="26" rx="5" />
-      <path class="zeichen" d="M 28 469 l 6 7 l 10 -13" />
-      <text x="60" y="476">Myelinscheide</text>
+      <rect class="flaeche" x="18" y="384" width="418" height="38" />
+      <rect class="kasten" x="22" y="390" width="26" height="26" rx="5" />
+      <path class="zeichen" d="M 28 403 l 6 7 l 10 -13" />
+      <text x="60" y="410">Myelinscheide</text>
     </g>
 
     <!-- Wiedergabe: genau ein Zustand ist aktiv -->
@@ -1715,46 +1766,92 @@
   </g>
 
 
-  <!-- ===== Nadeln: translate = Position der Spitze, rotate = Neigung ===== -->
+  <!-- ===== Nadeln: translate = Position der Spitze, rotate = Neigung =====
+       Das ist die Anfangslage, im Browser lassen sich alle Nadeln verschieben.
+       Vom Ende des Griffs bis zur Spitze sind es 140 Einheiten. -->
   <g id="nadeln" inkscape:groupmode="layer" inkscape:label="Nadeln">
 
     <!-- Impulsgenerator 1: unteres Axon (drei Synapsen) -->
-    <g id="nadel_generator_1" transform="translate(205 768) rotate(-25)">
+    <g id="nadel_generator_1" class="nadel" transform="translate(205 768) rotate(-25)"
+       tabindex="0" aria-label="Nadel 1: Impulsgenerator 1">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
+      <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
+      <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
+            fill="#d64545" />
+    </g>
+
+    <!-- Impulsgenerator 1: zwei weitere Nadeln im Medium nahe der Masse -->
+    <g id="nadel_generator_1_b" class="nadel" transform="translate(225 140) rotate(-10)"
+       tabindex="0" aria-label="Nadel 2: Impulsgenerator 1">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
+      <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
+      <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
+            fill="#d64545" />
+    </g>
+    <g id="nadel_generator_1_c" class="nadel" transform="translate(280 160) rotate(-10)"
+       tabindex="0" aria-label="Nadel 3: Impulsgenerator 1">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
             fill="#d64545" />
     </g>
 
     <!-- Impulsgenerator 2: oberes Axon -->
-    <g id="nadel_generator_2" transform="translate(350 230) rotate(25)">
+    <g id="nadel_generator_2" class="nadel" transform="translate(350 230) rotate(25)"
+       tabindex="0" aria-label="Nadel 1: Impulsgenerator 2">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
+      <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
+      <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
+            fill="#c2419b" />
+    </g>
+
+    <!-- Impulsgenerator 2: zwei weitere Nadeln im Medium nahe der Masse -->
+    <g id="nadel_generator_2_b" class="nadel" transform="translate(480 145) rotate(-10)"
+       tabindex="0" aria-label="Nadel 2: Impulsgenerator 2">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
+      <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
+      <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
+            fill="#c2419b" />
+    </g>
+    <g id="nadel_generator_2_c" class="nadel" transform="translate(528 160) rotate(-10)"
+       tabindex="0" aria-label="Nadel 3: Impulsgenerator 2">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
             fill="#c2419b" />
     </g>
 
     <!-- Oszilloskop 1: Zellkörper -->
-    <g id="nadel_oszilloskop_1" transform="translate(684 436) rotate(3)">
+    <g id="nadel_oszilloskop_1" class="nadel" transform="translate(684 436) rotate(3)"
+       tabindex="0" aria-label="Nadel: Oszilloskop 1">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
             fill="#2e9e6b" />
     </g>
 
     <!-- Oszilloskop 2: erster Schnürring -->
-    <g id="nadel_oszilloskop_2" transform="translate(1072 556) rotate(15)">
+    <g id="nadel_oszilloskop_2" class="nadel" transform="translate(1072 556) rotate(15)"
+       tabindex="0" aria-label="Nadel: Oszilloskop 2">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
             fill="#2f7fd1" />
     </g>
 
     <!-- Oszilloskop 3: dritter Schnürring -->
-    <g id="nadel_oszilloskop_3" transform="translate(1405 499) rotate(-5)">
+    <g id="nadel_oszilloskop_3" class="nadel" transform="translate(1405 499) rotate(-5)"
+       tabindex="0" aria-label="Nadel: Oszilloskop 3">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
             fill="#9158cf" />
     </g>
 
     <!-- Oszilloskop 4: nachgeschalteter Dendrit -->
-    <g id="nadel_oszilloskop_4" transform="translate(1880 290) rotate(-10)">
+    <g id="nadel_oszilloskop_4" class="nadel" transform="translate(1880 290) rotate(-10)"
+       tabindex="0" aria-label="Nadel: Oszilloskop 4">
+      <rect class="greifflaeche" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="schaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="griff" x="-8" y="-140" width="16" height="52" rx="5"
             fill="#dd8418" />
@@ -1777,12 +1874,19 @@
       <path d="M 1546 -178 C 1546 -58, 1546 -50, 1546 81" />
     </g>
 
-    <!-- Plus: je eine Nadel -->
+    <!-- Plus: je ein Kabel zu jeder Nadel, Form siehe Kopf der Datei -->
     <g id="kabel_nadeln">
-      <path id="kabel_generator_1" d="M 166 -178 C 166 -60, 176 60, 156 130
-             S 106 210, 106 290 V 480 C 106 530, 116 578, 146 641"
+      <path id="kabel_generator_1" d="M 166 -178 C 166 622, 19 369.2, 145.8 641.1"
+            stroke="#d64545" />
+      <path id="kabel_generator_1_b" d="M 166 -178 C 166 -88, 190.3 -57, 200.7 2.1"
+            stroke="#d64545" />
+      <path id="kabel_generator_1_c" d="M 166 -178 C 166 -88, 245.3 -37, 255.7 22.1"
             stroke="#d64545" />
       <path id="kabel_generator_2" d="M 401 -178 C 401 -8, 435 49, 409 103"
+            stroke="#c2419b" />
+      <path id="kabel_generator_2_b" d="M 401 -178 C 401 -88, 445.3 -52, 455.7 7.1"
+            stroke="#c2419b" />
+      <path id="kabel_generator_2_c" d="M 401 -178 C 401 -88, 493.3 -37, 503.7 22.1"
             stroke="#c2419b" />
       <path id="kabel_oszilloskop_1" d="M 686 -178 C 686 -8, 697 186, 691 296"
             stroke="#2e9e6b" />
@@ -1853,9 +1957,12 @@
         const neu = Math.min(Math.max(alt + schritt, 0), stufen.length - 1);
 
         regler.dataset.wert = stufen[neu];
-        regler.querySelector('.wert').textContent = stufen[neu] === 0
-          ? '0 (aus)'
-          : stufen[neu].toLocaleString('de-DE', { useGrouping: false }) + ' ' + einheit;
+        const wert = regler.querySelector('.wert');
+        wert.textContent = stufen[neu] === 0
+          ? '0 (' + uebersetzt('aus') + ')'
+          : stufen[neu].toLocaleString(SPRACHEN[sprache].zahlen, { useGrouping: false })
+            + ' ' + einheit;
+        einpassen(wert);
 
         // Am Ende der Reihe wird die jeweilige Taste blass
         regler.querySelectorAll('.taste').forEach((taste) => {
@@ -1998,24 +2105,23 @@
 
       const istAn = (haken) => haken.getAttribute('aria-checked') === 'true';
 
-      /** Setzt einen Haken und zeigt oder versteckt die Gruppe mit dieser id. */
-      function hakenSetzen(gruppe, an) {
-        finde('schalter_' + gruppe).setAttribute('aria-checked', an ? 'true' : 'false');
-        finde(gruppe).style.display = an ? '' : 'none';
+      /** Zeigt die Gruppe mit dieser id oder versteckt sie. */
+      function gruppeZeigen(id, an) {
+        finde(id).style.display = an ? '' : 'none';
       }
 
       function hakenUmschalten(haken) {
-        if (haken.getAttribute('aria-disabled') === 'true') return;
-        const gruppe = haken.id.replace('schalter_', '');
-        const an = !istAn(haken);
-        hakenSetzen(gruppe, an);
+        haken.setAttribute('aria-checked', istAn(haken) ? 'false' : 'true');
 
+        const beschriftung = istAn(finde('schalter_beschriftung'));
+        const myelinscheide = istAn(finde('schalter_myelinscheide'));
+        gruppeZeigen('beschriftung_allgemein', beschriftung);
+        gruppeZeigen('myelinscheide', myelinscheide);
         // Die Myelinscheide nimmt ihre Beschriftung mit
-        if (gruppe === 'myelinscheide') {
-          hakenSetzen('beschriftung_myelinscheide', an);
-          finde('schalter_beschriftung_myelinscheide')
-            .setAttribute('aria-disabled', an ? 'false' : 'true');
-        }
+        gruppeZeigen('beschriftung_myelinscheide', beschriftung && myelinscheide);
+
+        // Versteckte Texte lassen sich nicht messen, darum jetzt einpassen
+        document.querySelectorAll('[data-breite]').forEach(einpassen);
       }
 
 
@@ -2038,14 +2144,511 @@
       });
       bedienbar('.einzelimpuls', einzelimpulsAusloesen);
       bedienbar('.impulsknopf', impulsknopfUmschalten);
-      bedienbar('.stufe', zeitlupeWaehlen);
+      bedienbar('#zeitlupe .stufe', zeitlupeWaehlen);
+      bedienbar('#sprachwahl .stufe', (stufe) => spracheWaehlen(stufe.dataset.sprache));
       bedienbar('.symbol', (symbol) => wiedergabe(symbol.dataset.zustand));
       bedienbar('.haken', hakenUmschalten);
 
 
+      // ----- Nadeln: mit Maus, Finger oder Pfeiltasten verschieben -----
+
+      const NADEL_LAENGE = 140;       // von der Spitze bis zum Ende des Griffs
+      const SCHRITT = 10;             // je Druck auf eine Pfeiltaste
+      const PFEILE = {
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1],
+      };
+
+      const aufZehntel = (zahl) => Math.round(zahl * 10) / 10;
+
+      /** Alle Zahlen in einem Attribut, zum Beispiel in transform oder d. */
+      function zahlenIn(element, attribut) {
+        return element.getAttribute(attribut).match(/-?\d+(\.\d+)?/g).map(Number);
+      }
+
+      /** Ende des Griffs: Dort steckt das Kabel. */
+      function griffende(nadel) {
+        const winkel = nadel.winkel * Math.PI / 180;
+        return {
+          x: nadel.x + NADEL_LAENGE * Math.sin(winkel),
+          y: nadel.y - NADEL_LAENGE * Math.cos(winkel),
+        };
+      }
+
+      /** Liest Lage, Kabel und Form des Kabels einer Nadel aus der Zeichnung. */
+      function nadelLesen(element) {
+        const [x, y, winkel] = zahlenIn(element, 'transform');
+        const kabel = finde(element.id.replace('nadel_', 'kabel_'));
+        const nadel = { element, kabel, x, y, winkel };
+
+        // Kabel: "M Buchse C Punkt 1, Punkt 2, Griffende", siehe Kopf der Datei
+        const [buchseX, buchseY, , punkt1Y, punkt2X, punkt2Y] = zahlenIn(kabel, 'd');
+        nadel.buchse = { x: buchseX, y: buchseY };
+
+        // Die Form bleibt beim Verschieben im selben Verhältnis zur Lage der Nadel
+        const ende = griffende(nadel);
+        const hoehe = ende.y - buchseY;
+        const abstand = Math.hypot(ende.x - buchseX, ende.y - buchseY);
+        nadel.senkrechtAnteil = (punkt1Y - buchseY) / hoehe;
+        nadel.verlaengerungAnteil = Math.hypot(ende.x - punkt2X, ende.y - punkt2Y) / abstand;
+        return nadel;
+      }
+
+      /** Zeichnet das Kabel: senkrecht aus der Buchse, am Ende in Richtung der Nadel. */
+      function kabelZeichnen(nadel) {
+        const winkel = nadel.winkel * Math.PI / 180;
+        const buchse = nadel.buchse;
+        const ende = griffende(nadel);
+        const hoehe = Math.max(ende.y - buchse.y, 0);
+        const abstand = Math.hypot(ende.x - buchse.x, ende.y - buchse.y);
+
+        const punkt1Y = buchse.y + nadel.senkrechtAnteil * hoehe;
+        const verlaengerung = nadel.verlaengerungAnteil * abstand;
+        const punkt2X = ende.x + verlaengerung * Math.sin(winkel);
+        const punkt2Y = ende.y - verlaengerung * Math.cos(winkel);
+
+        nadel.kabel.setAttribute('d',
+          `M ${buchse.x} ${buchse.y}` +
+          ` C ${buchse.x} ${aufZehntel(punkt1Y)},` +
+          ` ${aufZehntel(punkt2X)} ${aufZehntel(punkt2Y)},` +
+          ` ${aufZehntel(ende.x)} ${aufZehntel(ende.y)}`);
+      }
+
+      /** Setzt die Spitze auf x, y. Die ganze Nadel bleibt dabei im Bild. */
+      function nadelSetzen(nadel, x, y) {
+        const bild = document.documentElement.viewBox.baseVal;
+        const winkel = nadel.winkel * Math.PI / 180;
+        const griffRechts = NADEL_LAENGE * Math.sin(winkel);   // links davon: negativ
+        const griffOben = NADEL_LAENGE * Math.cos(winkel);
+        const rand = 10;
+
+        const links = bild.x + rand + Math.max(-griffRechts, 0);
+        const rechts = bild.x + bild.width - rand - Math.max(griffRechts, 0);
+        const oben = bild.y + rand + griffOben;
+        const unten = bild.y + bild.height - rand;
+        nadel.x = Math.min(Math.max(x, links), rechts);
+        nadel.y = Math.min(Math.max(y, oben), unten);
+
+        nadel.element.setAttribute('transform',
+          `translate(${aufZehntel(nadel.x)} ${aufZehntel(nadel.y)}) rotate(${nadel.winkel})`);
+        kabelZeichnen(nadel);
+      }
+
+      /** Lage des Zeigers in Koordinaten der Zeichnung. */
+      function punktImBild(ereignis) {
+        const umrechnung = document.documentElement.getScreenCTM().inverse();
+        return new DOMPoint(ereignis.clientX, ereignis.clientY).matrixTransform(umrechnung);
+      }
+
+      function verschiebbar(nadel) {
+        const element = nadel.element;
+        let versatz = null;           // vom Zeiger zur Spitze, solange die Nadel gehalten wird
+
+        element.addEventListener('pointerdown', (ereignis) => {
+          if (ereignis.button !== 0) return;
+          ereignis.preventDefault();  // keine Textauswahl beim Ziehen
+          element.setPointerCapture(ereignis.pointerId);
+          const zeiger = punktImBild(ereignis);
+          versatz = { x: nadel.x - zeiger.x, y: nadel.y - zeiger.y };
+          element.classList.add('gehalten');
+        });
+        element.addEventListener('pointermove', (ereignis) => {
+          if (versatz === null) return;
+          const zeiger = punktImBild(ereignis);
+          nadelSetzen(nadel, zeiger.x + versatz.x, zeiger.y + versatz.y);
+        });
+
+        const loslassen = () => {
+          versatz = null;
+          element.classList.remove('gehalten');
+        };
+        element.addEventListener('pointerup', loslassen);
+        element.addEventListener('pointercancel', loslassen);
+        element.addEventListener('lostpointercapture', loslassen);
+
+        element.addEventListener('keydown', (ereignis) => {
+          const richtung = PFEILE[ereignis.key];
+          if (!richtung) return;
+          ereignis.preventDefault();  // die Seite nicht rollen
+          nadelSetzen(nadel, nadel.x + richtung[0] * SCHRITT, nadel.y + richtung[1] * SCHRITT);
+        });
+      }
+
+      const nadeln = Array.from(document.querySelectorAll('.nadel'), nadelLesen);
+      nadeln.forEach(verschiebbar);
+
+
+      // ----- Sprachen: Deutsch steht in der Zeichnung, die anderen hier -----
+
+      const SPRACHEN = {              // lang: für Vorlesen und Schriftwahl, zahlen: Komma
+        de: { lang: 'de', zahlen: 'de-DE' },
+        en: { lang: 'en', zahlen: 'en-GB' },
+        es: { lang: 'es', zahlen: 'es-ES' },
+        fr: { lang: 'fr', zahlen: 'fr-FR' },
+        zh: { lang: 'zh-Hans', zahlen: 'zh-CN' },
+      };
+      const ERSATZSPRACHE = 'en';     // wenn der Browser keine dieser Sprachen nennt
+
+      /* Schlüssel ist der deutsche Text. Bei Beschriftungen mit mehreren Zeilen
+         trennt \n die Zeilen; eine leere Zeile bleibt im Bild frei. Texte wie
+         "Oszilloskop 3" oder "Nadel 2: Impulsgenerator 1" setzt das Skript aus
+         den Teilen zusammen. */
+      const UEBERSETZUNG = {
+        en: {
+          // Webseite und Zeichnung als Ganzes
+          'Nervenzelle': 'Neuron',
+          'Impressum': 'Legal notice',
+          'Datenschutz': 'Privacy',
+          'Versuchsaufbau mit Nervenzelle': 'Experimental setup with a neuron',
+          // Geräte
+          'Impulsgenerator': 'Pulse generator',
+          'Impulslänge': 'Pulse duration',
+          'Impulsabstand': 'Gap between pulses',
+          'Einzelimpuls': 'Single pulse',
+          'Oszilloskop': 'Oscilloscope',
+          'Impuls': 'Pulse',
+          'Spannung': 'Voltage',
+          'Zeit': 'Time',
+          'aus': 'off',
+          'Impulslänge verringern': 'Decrease pulse duration',
+          'Impulslänge erhöhen': 'Increase pulse duration',
+          'Impulsabstand verringern': 'Decrease gap between pulses',
+          'Impulsabstand erhöhen': 'Increase gap between pulses',
+          'Spannung verringern': 'Decrease voltage',
+          'Spannung erhöhen': 'Increase voltage',
+          'Zeit verringern': 'Decrease time',
+          'Zeit erhöhen': 'Increase time',
+          'Nadel': 'Electrode',
+          // Steuerbox
+          'Zeitlupe': 'Slow motion',
+          'Sprache': 'Language',
+          'Beschriftung': 'Labels',
+          'Myelinscheide': 'Myelin sheath',
+          'Wiedergabe': 'Playback',
+          'Start': 'Start',
+          'Pause': 'Pause',
+          'Stop, zurück auf null': 'Stop, reset to zero',
+          // Beschriftung der Zeichnung
+          'Dendriten': 'Dendrites',
+          'Zellkern': 'Nucleus',
+          'Zellkörper (Soma)': 'Cell body (soma)',
+          'Nucleolus': 'Nucleolus',
+          'Axonhügel': 'Axon hillock',
+          'Axon (Neurit)': 'Axon (neurite)',
+          'synaptisches\nEndknöpfchen': 'synaptic\nterminal',
+          'Synapse': 'Synapse',
+          'Axone vorgeschalteter\nNervenzellen': 'Axons of presynaptic\nneurons',
+          'hemmendes\nAxon': 'inhibitory\naxon',
+          'Dendriten\nnachgeschalteter\nNervenzellen':
+            'Dendrites of\npostsynaptic\nneurons',
+          'Myelinscheide\n(Schwann’sche Zelle)': 'Myelin sheath\n(Schwann cell)',
+          'Ranvier’scher\nSchnürring': 'Node of\nRanvier',
+          'Zellkern der\nSchwann’schen Zelle': 'Nucleus of the\nSchwann cell',
+          'Masse': 'Ground',
+        },
+        es: {
+          'Nervenzelle': 'Neurona',
+          'Impressum': 'Aviso legal',
+          'Datenschutz': 'Privacidad',
+          'Versuchsaufbau mit Nervenzelle': 'Montaje experimental con una neurona',
+          'Impulsgenerator': 'Estimulador',
+          'Impulslänge': 'Duración del pulso',
+          'Impulsabstand': 'Pausa entre pulsos',
+          'Einzelimpuls': 'Pulso único',
+          'Oszilloskop': 'Osciloscopio',
+          'Impuls': 'Pulso',
+          'Spannung': 'Tensión',
+          'Zeit': 'Tiempo',
+          'aus': 'apagado',
+          'Impulslänge verringern': 'Reducir la duración del pulso',
+          'Impulslänge erhöhen': 'Aumentar la duración del pulso',
+          'Impulsabstand verringern': 'Reducir la pausa entre pulsos',
+          'Impulsabstand erhöhen': 'Aumentar la pausa entre pulsos',
+          'Spannung verringern': 'Reducir la tensión',
+          'Spannung erhöhen': 'Aumentar la tensión',
+          'Zeit verringern': 'Reducir el tiempo',
+          'Zeit erhöhen': 'Aumentar el tiempo',
+          'Nadel': 'Electrodo',
+          'Zeitlupe': 'Cámara lenta',
+          'Sprache': 'Idioma',
+          'Beschriftung': 'Etiquetas',
+          'Myelinscheide': 'Vaina de mielina',
+          'Wiedergabe': 'Reproducción',
+          'Start': 'Iniciar',
+          'Pause': 'Pausa',
+          'Stop, zurück auf null': 'Detener y volver a cero',
+          'Dendriten': 'Dendritas',
+          'Zellkern': 'Núcleo',
+          'Zellkörper (Soma)': 'Cuerpo celular (soma)',
+          'Nucleolus': 'Nucléolo',
+          'Axonhügel': 'Cono axónico',
+          'Axon (Neurit)': 'Axón (neurita)',
+          'synaptisches\nEndknöpfchen': 'botón\nsináptico',
+          'Synapse': 'Sinapsis',
+          'Axone vorgeschalteter\nNervenzellen': 'Axones de neuronas\npresinápticas',
+          'hemmendes\nAxon': 'axón\ninhibidor',
+          'Dendriten\nnachgeschalteter\nNervenzellen':
+            'Dendritas de\nneuronas\npostsinápticas',
+          'Myelinscheide\n(Schwann’sche Zelle)': 'Vaina de mielina\n(célula de Schwann)',
+          'Ranvier’scher\nSchnürring': 'Nodo de\nRanvier',
+          'Zellkern der\nSchwann’schen Zelle': 'Núcleo de la\ncélula de Schwann',
+          'Masse': 'Tierra',
+        },
+        fr: {
+          'Nervenzelle': 'Neurone',
+          'Impressum': 'Mentions légales',
+          'Datenschutz': 'Confidentialité',
+          'Versuchsaufbau mit Nervenzelle': 'Dispositif expérimental avec un neurone',
+          'Impulsgenerator': 'Stimulateur',
+          'Impulslänge': 'Durée d’impulsion',
+          'Impulsabstand': 'Pause entre impulsions',
+          'Einzelimpuls': 'Impulsion unique',
+          'Oszilloskop': 'Oscilloscope',
+          'Impuls': 'Impulsion',
+          'Spannung': 'Tension',
+          'Zeit': 'Temps',
+          'aus': 'arrêt',
+          'Impulslänge verringern': 'Diminuer la durée d’impulsion',
+          'Impulslänge erhöhen': 'Augmenter la durée d’impulsion',
+          'Impulsabstand verringern': 'Diminuer la pause entre impulsions',
+          'Impulsabstand erhöhen': 'Augmenter la pause entre impulsions',
+          'Spannung verringern': 'Diminuer la tension',
+          'Spannung erhöhen': 'Augmenter la tension',
+          'Zeit verringern': 'Diminuer le temps',
+          'Zeit erhöhen': 'Augmenter le temps',
+          'Nadel': 'Électrode',
+          'Zeitlupe': 'Ralenti',
+          'Sprache': 'Langue',
+          'Beschriftung': 'Légendes',
+          'Myelinscheide': 'Gaine de myéline',
+          'Wiedergabe': 'Lecture',
+          'Start': 'Démarrer',
+          'Pause': 'Pause',
+          'Stop, zurück auf null': 'Arrêter et remettre à zéro',
+          'Dendriten': 'Dendrites',
+          'Zellkern': 'Noyau',
+          'Zellkörper (Soma)': 'Corps cellulaire (soma)',
+          'Nucleolus': 'Nucléole',
+          'Axonhügel': 'Cône axonique',
+          'Axon (Neurit)': 'Axone (neurite)',
+          'synaptisches\nEndknöpfchen': 'bouton\nsynaptique',
+          'Synapse': 'Synapse',
+          'Axone vorgeschalteter\nNervenzellen': 'Axones de neurones\nprésynaptiques',
+          'hemmendes\nAxon': 'axone\ninhibiteur',
+          'Dendriten\nnachgeschalteter\nNervenzellen':
+            'Dendrites de\nneurones\npostsynaptiques',
+          'Myelinscheide\n(Schwann’sche Zelle)': 'Gaine de myéline\n(cellule de Schwann)',
+          'Ranvier’scher\nSchnürring': 'Nœud de\nRanvier',
+          'Zellkern der\nSchwann’schen Zelle': 'Noyau de la\ncellule de Schwann',
+          'Masse': 'Masse',
+        },
+        zh: {
+          'Nervenzelle': '神经元',
+          'Impressum': '法律信息',
+          'Datenschutz': '隐私政策',
+          'Versuchsaufbau mit Nervenzelle': '神经元实验装置',
+          'Impulsgenerator': '脉冲发生器',
+          'Impulslänge': '脉冲宽度',
+          'Impulsabstand': '脉冲间隔',
+          'Einzelimpuls': '单个脉冲',
+          'Oszilloskop': '示波器',
+          'Impuls': '脉冲',
+          'Spannung': '电压',
+          'Zeit': '时间',
+          'aus': '关',
+          'Impulslänge verringern': '减小脉冲宽度',
+          'Impulslänge erhöhen': '增大脉冲宽度',
+          'Impulsabstand verringern': '减小脉冲间隔',
+          'Impulsabstand erhöhen': '增大脉冲间隔',
+          'Spannung verringern': '减小电压',
+          'Spannung erhöhen': '增大电压',
+          'Zeit verringern': '减小时间',
+          'Zeit erhöhen': '增大时间',
+          'Nadel': '电极',
+          'Zeitlupe': '慢放',
+          'Sprache': '语言',
+          'Beschriftung': '标注',
+          'Myelinscheide': '髓鞘',
+          'Wiedergabe': '播放',
+          'Start': '开始',
+          'Pause': '暂停',
+          'Stop, zurück auf null': '停止并归零',
+          'Dendriten': '树突',
+          'Zellkern': '细胞核',
+          'Zellkörper (Soma)': '细胞体（胞体）',
+          'Nucleolus': '核仁',
+          'Axonhügel': '轴丘',
+          'Axon (Neurit)': '轴突（神经突）',
+          'synaptisches\nEndknöpfchen': '\n突触小体',
+          'Synapse': '突触',
+          'Axone vorgeschalteter\nNervenzellen': '突触前神经元\n的轴突',
+          'hemmendes\nAxon': '抑制性\n轴突',
+          'Dendriten\nnachgeschalteter\nNervenzellen': '突触后\n神经元的\n树突',
+          'Myelinscheide\n(Schwann’sche Zelle)': '髓鞘\n（施万细胞）',
+          'Ranvier’scher\nSchnürring': '\n郎飞结',
+          'Zellkern der\nSchwann’schen Zelle': '\n施万细胞核',
+          'Masse': '接地',
+        },
+      };
+
+      // Beschreibung der Zeichnung für Screenreader (desc)
+      const BESCHREIBUNG = {
+        en: 'Schematic neuron in a dissection dish seen from above, filled with a light '
+          + 'blue medium. On the left, the cell body with nucleus and dendrites; to its '
+          + 'right, the axon hillock and the myelinated axon with nodes of Ranvier and '
+          + 'synaptic terminals. From the left, three axons of presynaptic neurons end at '
+          + 'the dendrites, the lowest one with three synapses. A fourth, inhibitory axon '
+          + 'ends at the left dendrite, opposite an excitatory synapse. On the right, two '
+          + 'dendrites of postsynaptic neurons touch the synaptic terminals. Above the '
+          + 'dish stand two pulse generators and four oscilloscopes. Each device is '
+          + 'connected to the common ground in the medium and by cables to needle '
+          + 'electrodes that can be moved. Each pulse generator has three electrodes; two '
+          + 'of them initially lie in the medium near the ground. To the right is the '
+          + 'control box.',
+        es: 'Neurona esquemática en una placa de disección vista desde arriba, con un '
+          + 'medio azul claro. A la izquierda, el cuerpo celular con el núcleo y las '
+          + 'dendritas; a su derecha, el cono axónico y el axón mielinizado con nodos de '
+          + 'Ranvier y botones sinápticos. Desde la izquierda, tres axones de neuronas '
+          + 'presinápticas terminan en las dendritas; el inferior, con tres sinapsis. Un '
+          + 'cuarto axón, inhibidor, termina en la dendrita izquierda, frente a una '
+          + 'sinapsis excitadora. A la derecha, dos dendritas de neuronas postsinápticas '
+          + 'están en contacto con los botones sinápticos. Sobre la placa hay dos '
+          + 'estimuladores y cuatro osciloscopios. Cada aparato está conectado a la '
+          + 'tierra común del medio y, mediante cables, a electrodos de aguja que se '
+          + 'pueden mover. Cada estimulador tiene tres electrodos; al principio, dos de '
+          + 'ellos están en el medio, cerca de la tierra. A la derecha está el panel de '
+          + 'control.',
+        fr: 'Neurone schématique dans une boîte de dissection vue de dessus, remplie d’un '
+          + 'milieu bleu clair. À gauche, le corps cellulaire avec le noyau et les '
+          + 'dendrites ; à sa droite, le cône axonique et l’axone myélinisé avec les nœuds '
+          + 'de Ranvier et les boutons synaptiques. Depuis la gauche, trois axones de '
+          + 'neurones présynaptiques se terminent sur les dendrites, le plus bas avec '
+          + 'trois synapses. Un quatrième axone, inhibiteur, se termine sur la dendrite '
+          + 'gauche, en face d’une synapse excitatrice. À droite, deux dendrites de '
+          + 'neurones postsynaptiques sont au contact des boutons synaptiques. Au-dessus '
+          + 'de la boîte se trouvent deux stimulateurs et quatre oscilloscopes. Chaque '
+          + 'appareil est relié à la masse commune dans le milieu et, par des câbles, à '
+          + 'des électrodes-aiguilles que l’on peut déplacer. Chaque stimulateur possède '
+          + 'trois électrodes ; au départ, deux d’entre elles se trouvent dans le milieu, '
+          + 'près de la masse. À droite se trouve le boîtier de commande.',
+        zh: '示意图：从上方俯视的解剖盘中有一个神经元，'
+          + '盘内是浅蓝色的溶液。左侧是含细胞核和树突的细胞体，'
+          + '其右侧是轴丘和有髓鞘的轴突，轴突上有郎飞结，'
+          + '末端是突触小体。三条突触前神经元的轴突从左侧伸来，'
+          + '终止于树突上，最下面的一条形成三个突触。'
+          + '第四条是抑制性轴突，终止于左侧的树突上，'
+          + '正对着一个兴奋性突触。右侧有两个突触后神经元的'
+          + '树突紧贴突触小体。盘的上方有两台脉冲发生器和'
+          + '四台示波器。每台仪器都与溶液中的公共接地相连，'
+          + '并通过导线连接到可以移动的针形电极。'
+          + '每台脉冲发生器有三个电极，其中两个起初放在溶液中，'
+          + '靠近接地处。右侧是控制面板。',
+      };
+
+      let sprache = 'de';
+
+      /** Gibt einen deutschen Text in der gewählten Sprache zurück. */
+      function uebersetzt(deutsch) {
+        if (sprache === 'de') return deutsch;
+        const tabelle = UEBERSETZUNG[sprache];
+        if (deutsch in tabelle) return tabelle[deutsch];
+
+        // "Nadel 2: Impulsgenerator 1": beide Teile einzeln
+        if (deutsch.includes(': ')) {
+          const teile = deutsch.split(': ');
+          return teile.map(uebersetzt).join(': ');
+        }
+        // "Oszilloskop 3": Wort übersetzen, Nummer behalten
+        const mitNummer = deutsch.match(/^(.+) (\d+)$/);
+        if (mitNummer && mitNummer[1] in tabelle) {
+          return tabelle[mitNummer[1]] + ' ' + mitNummer[2];
+        }
+        return deutsch;               // Zahlen, Einheiten und Zeichen bleiben
+      }
+
+      /** Setzt einen Text kleiner, wenn er breiter ist, als data-breite erlaubt. */
+      function einpassen(text) {
+        const erlaubt = Number(text.dataset.breite);
+        if (!erlaubt) return;
+        text.style.fontSize = '';
+        const breite = text.getComputedTextLength();
+        if (breite <= erlaubt) return;
+        const groesse = parseFloat(getComputedStyle(text).fontSize);
+        text.style.fontSize = (groesse * erlaubt / breite).toFixed(1) + 'px';
+      }
+
+      // Was übersetzt wird, jeweils mit dem deutschen Text aus der Zeichnung
+      const textbloecke = [];
+      document.querySelectorAll('g[id^="text_"]').forEach((gruppe) => {
+        const zeilen = Array.from(gruppe.querySelectorAll('text'));
+        const deutsch = zeilen.map((zeile) => zeile.textContent).join('\n');
+        textbloecke.push({ zeilen, deutsch });
+      });
+      document.querySelectorAll('text').forEach((text) => {
+        // Beschriftungen sind schon erfasst, Werte und Uhr ändern sich laufend
+        if (text.closest('g[id^="text_"], .wert, #zeitanzeige')) return;
+        textbloecke.push({ zeilen: [text], deutsch: text.textContent });
+      });
+      const ariaTexte = [];
+      document.querySelectorAll('[aria-label]').forEach((element) => {
+        ariaTexte.push({ element, deutsch: element.getAttribute('aria-label') });
+      });
+      const beschreibung = finde('beschreibung');
+      const beschreibungDeutsch = beschreibung.textContent;
+
+      /** Meldet der Webseite (index.html) Sprache, Titel und Linktexte. */
+      function seiteInformieren() {
+        if (window.parent === window) return;   // SVG allein geöffnet
+        window.parent.postMessage({
+          lang: SPRACHEN[sprache].lang,
+          titel: uebersetzt('Nervenzelle'),
+          impressum: uebersetzt('Impressum'),
+          datenschutz: uebersetzt('Datenschutz'),
+        }, '*');
+      }
+
+      /** Zeigt alle Texte in der Sprache mit diesem Kürzel (de, en, es, fr, zh). */
+      function spracheWaehlen(kuerzel) {
+        sprache = kuerzel;
+        document.documentElement.setAttribute('lang', SPRACHEN[sprache].lang);
+
+        textbloecke.forEach((block) => {
+          const zeilen = uebersetzt(block.deutsch).split('\n');
+          block.zeilen.forEach((text, nummer) => {
+            text.textContent = zeilen[nummer] || '';
+            einpassen(text);
+          });
+        });
+        ariaTexte.forEach((eintrag) => {
+          eintrag.element.setAttribute('aria-label', uebersetzt(eintrag.deutsch));
+        });
+        beschreibung.textContent = sprache === 'de' ? beschreibungDeutsch : BESCHREIBUNG[sprache];
+
+        document.querySelectorAll('#sprachwahl .stufe').forEach((stufe) => {
+          const gewaehlt = stufe.dataset.sprache === sprache;
+          stufe.setAttribute('aria-checked', gewaehlt ? 'true' : 'false');
+        });
+        // Zahlen mit Komma oder Punkt, "0 (aus)" übersetzt
+        document.querySelectorAll('.regler').forEach((regler) => reglerStellen(regler, 0));
+        seiteInformieren();
+      }
+
+      /** Erste Sprache aus den Einstellungen des Browsers, die es hier gibt. */
+      function bevorzugteSprache() {
+        const wuensche = navigator.languages || [navigator.language];
+        for (const wunsch of wuensche) {
+          const kuerzel = wunsch.toLowerCase().split('-')[0];
+          if (kuerzel in SPRACHEN) return kuerzel;
+        }
+        return ERSATZSPRACHE;
+      }
+
+
       // ----- Anfangszustand -----
 
-      document.querySelectorAll('.regler').forEach((regler) => reglerStellen(regler, 0));
+      spracheWaehlen(bevorzugteSprache());   // stellt dabei auch alle Regler ein
       zeitAnzeigen(zeit);
     }
   ]]></script>

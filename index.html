@@ -12,7 +12,7 @@
 <body class="simulation">
 
   <header>
-    <h1>Nervenzelle</h1>
+    <h1 id="titel">Nervenzelle</h1>
     <p class="autor">A. Untergasser</p>
   </header>
 
@@ -25,9 +25,27 @@
 
   <footer>
     &copy; 2026 A. Untergasser
-    &middot; <a href="legal/impressum.html">Impressum</a>
-    &middot; <a href="legal/privacy.html">Datenschutz</a>
+    &middot; <a id="link_impressum" href="legal/impressum.html">Impressum</a>
+    &middot; <a id="link_datenschutz" href="legal/privacy.html">Datenschutz</a>
   </footer>
+
+  <!-- Titel und Fußzeile in der Sprache, die die Zeichnung meldet.
+       Impressum und Datenschutz selbst bleiben deutsch. -->
+  <script>
+    window.addEventListener('message', (ereignis) => {
+      // Nur von der eingebetteten Zeichnung. Bei file:// liefert Firefox
+      // für <object> kein contentWindow, window.frames[0] geht überall.
+      if (ereignis.source !== window.frames[0]) {
+        return;
+      }
+      const texte = ereignis.data;
+      document.documentElement.lang = texte.lang;
+      document.title = texte.titel;
+      document.getElementById('titel').textContent = texte.titel;
+      document.getElementById('link_impressum').textContent = texte.impressum;
+      document.getElementById('link_datenschutz').textContent = texte.datenschutz;
+    });
+  </script>
 
 </body>
 </html>

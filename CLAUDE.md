@@ -17,11 +17,14 @@ Geplante Adresse: https://untergasser.github.io/neuron/
 | Uhr mit Play, Pause, Stop und Zeitlupe | Aktionspotenziale, EPSP, IPSP, Animation |
 | Knöpfe „Impuls 1/2“: Standbild der Impulse | Impulse laufend, zur Versuchszeit passend |
 | Einzelimpuls: nur Impulsbild leuchtet auf | Reiz auslösen |
-| Beschriftung und Myelinscheide schaltbar | Messkurven (bisher Nulllinie) |
+| Haken „Beschriftung“ und „Myelinscheide“ | Messkurven (bisher Nulllinie) |
+| Nadeln verschiebbar (Maus, Finger, Pfeiltasten), Kabel folgen | Erkennen, was eine Nadelspitze berührt |
+| Fünf Sprachen, Vorauswahl nach Browser | Übersetzungen von Muttersprachlern prüfen lassen |
 
 ## Dateien
 
-- `index.html`: Titel, Fußzeile, lädt `nervenzelle.svg` mit `<object>`
+- `index.html`: Titel, Fußzeile, lädt `nervenzelle.svg` mit `<object>`, übernimmt die
+  Sprache der Zeichnung für Titel und Fußzeile
 - `nervenzelle.svg`: **einzige Quelle** für Zeichnung, Geräte, Stile und Skript
 - `base.css`: Aussehen aller HTML-Seiten
 - `legal/impressum.html`, `legal/privacy.html`: Link-Text der zweiten ist „Datenschutz“
@@ -32,7 +35,9 @@ Es gibt keinen Build-Schritt. Die SVG wird direkt bearbeitet.
 
 1. **Das Skript bleibt in der SVG.** Nur so läuft die Seite auch per Doppelklick
    (`file://`). Ein Skript in `index.html` käme dort nicht an die SVG heran, daran
-   scheitert das Eudiometer.
+   scheitert das Eudiometer. Einzige Ausnahme: `index.html` empfängt per `postMessage`
+   Sprache, Titel und Linktexte. Absender mit `window.frames[0]` prüfen, denn
+   `contentWindow` des `<object>` ist bei `file://` in Firefox `null`.
 2. **Nichts von fremden Servern laden, keine Cookies, kein localStorage.** Das
    verspricht `legal/privacy.html`. Wer das ändert, muss den Text dort anpassen.
 3. **Die SVG muss auch in Inkscape und LibreOffice stimmen.** Deshalb in der SVG
@@ -41,8 +46,12 @@ Es gibt keinen Build-Schritt. Die SVG wird direkt bearbeitet.
 5. **Lesbar im Texteditor:** 2 Leerzeichen je Ebene, keine Tabs, höchstens 100 Zeichen
    pro Zeile, Attribute langer Tags untereinander, Kurvendaten in Spalten. Keinen
    automatischen Formatierer über die SVG laufen lassen.
-6. **Deutsch:** Oberfläche, Kommentare, IDs und Funktionsnamen. IDs ohne Umlaute.
+6. **Deutsch:** Kommentare, IDs und Funktionsnamen. IDs ohne Umlaute.
 7. Vorhandene IDs nicht umbenennen, das Skript hängt daran.
+8. **Fünf Sprachen:** Texte stehen deutsch in der SVG, Englisch, Spanisch, Französisch
+   und Chinesisch in `UEBERSETZUNG` (Schlüssel = deutscher Text). Jeder neue sichtbare
+   Text und jedes neue `aria-label` braucht dort einen Eintrag in allen vier Sprachen.
+   Texte mit wenig Platz bekommen `data-breite`, dann setzt das Skript sie kleiner.
 
 ## Gestaltung, so vom Nutzer festgelegt
 
@@ -55,9 +64,16 @@ Es gibt keinen Build-Schritt. Die SVG wird direkt bearbeitet.
 - Medium sehr hellblau, von innen nach außen `#f9fdff`, `#f2fafe`, `#e4f3fc`.
 - Schale von oben gesehen. Die Gerätereihe darüber ist etwa 2/3 so hoch wie die Schale.
 - Anschlüsse bei allen Geräten gleich: Minus links, Plus rechts. Minus geht an die
-  gemeinsame Masse, Plus an die Nadel. Kabel sollen sich nicht kreuzen.
+  gemeinsame Masse, Plus an die Nadeln. In der Anfangslage kreuzen sich keine Kabel;
+  verschiebt der Nutzer Nadeln, dürfen sie sich kreuzen.
+- Jeder Impulsgenerator hat drei Nadeln, zwei davon stecken anfangs im Medium nahe der
+  Masse. Alle Nadeln sind frei im Bild verschiebbar, ihre Neigung bleibt dabei gleich.
 - Steuerbox ist kein Gerät: keine Füllung, nur dünner Rahmen. Play, Pause, Stop unten
-  rechts. Zeit im Format `h:mm:ss ms`. Zeitlupe bis 10000×.
+  rechts. Zeit im Format `h:mm:ss ms`. Zeitlupe bis 10000×. Darunter die Sprachwahl
+  DE EN ES FR 中文, dann die Haken „Beschriftung“ (alle) und „Myelinscheide“, ohne
+  Überschriften.
+- Sprache vorab nach dem Browser, sonst Englisch. Impressum und Datenschutz bleiben
+  deutsch, nur ihre Linktexte und der Titel werden übersetzt.
 - Die Myelinscheide nimmt beim Ausblenden ihre Beschriftung mit. Das Axon liegt
   durchgehend darunter.
 
@@ -83,8 +99,9 @@ Muster der IDs (n = Gerätenummer, k = Generator 1 oder 2):
 - `generator_n_impulslaenge`, `generator_n_impulsabstand`, `generator_n_einzelimpuls`
 - `oszilloskop_n_spannung`, `oszilloskop_n_zeit`, `oszilloskop_n_impuls_k`
 - `oszilloskop_n_spur` (Messkurve), `oszilloskop_n_spur_impuls_k` (Impulsspur)
-- `nadel_generator_n`, `nadel_oszilloskop_n`, `kabel_generator_n`, `kabel_oszilloskop_n`
-- `schalter_` + ID der Gruppe, die der Haken steuert
+- `nadel_generator_n`, `nadel_generator_n_b`, `nadel_generator_n_c`,
+  `nadel_oszilloskop_n`; das Kabel heißt jeweils `kabel_` statt `nadel_`
+- `schalter_beschriftung` (alle Beschriftungen), `schalter_myelinscheide`, `sprachwahl`
 
 ### Skript
 
@@ -96,6 +113,8 @@ Muster der IDs (n = Gerätenummer, k = Generator 1 oder 2):
 - `wiedergabe('stop')` setzt `zeit` auf 0. Dort muss später auch die Zelle zurück in Ruhe.
 - `impulslinie()` ist nur eine Vorschau: Der erste Impuls beginnt immer nach einem
   Kästchen. Später durch die echten Impulse ersetzen.
+- `nadeln`: alle Nadeln mit `x`, `y` (Spitze) und `winkel`, laufend aktuell.
+- Texte, die das Skript erzeugt, über `uebersetzt('deutscher Text')` ausgeben.
 
 ## Geometrie für die Animation
 
@@ -134,28 +153,30 @@ türkis 530 621, 538 700 und 569 736.
 - unten, von Knöpfchen 4: 1735 654, 1873 681, 1975 614, dann weiter
 - unten, von Knöpfchen 5: 1647 742, 1779 717, 1873 681, dann weiter
 
-**Nadelspitzen:**
+**Nadelspitzen in der Anfangslage:**
 
 | Gerät | Spitze | Ort |
 |---|---|---|
 | Impulsgenerator 1 | 205 768 | türkises Axon (drei Synapsen) |
+| Impulsgenerator 1, Nadel b und c | 225 140, 280 160 | Medium nahe der Masse |
 | Impulsgenerator 2 | 350 230 | grünes Axon |
+| Impulsgenerator 2, Nadel b und c | 480 145, 528 160 | Medium nahe der Masse |
 | Oszilloskop 1 | 684 436 | Zellkörper |
 | Oszilloskop 2 | 1072 556 | 1. Schnürring |
 | Oszilloskop 3 | 1405 499 | 3. Schnürring |
 | Oszilloskop 4 | 1880 290 | `dendrit_oben` der Folgezelle |
 
-Nadel versetzen: `translate(x y)` ist die Spitze, `rotate()` die Neigung. Danach das Ende
-des zugehörigen Kabels anpassen. Die Nadel ist 140 Einheiten lang.
+Nadel versetzen: `translate(x y)` ist die Spitze, `rotate()` die Neigung, die Nadel ist
+140 Einheiten lang. Das Kabel muss die Form `M Buchse C Punkt 1, Punkt 2, Griffende`
+behalten: Punkt 1 senkrecht unter der Buchse, Punkt 2 in Verlängerung der Nadel. Das
+Skript liest daraus die Kabelform und behält sie beim Verschieben im selben Verhältnis.
 
 ## Offene Entscheidungen: vor der Simulation beim Nutzer klären
 
-1. **Welche Axone reizen die Generatoren?** Im Moment keiner das hemmende.
-   - A: Generator 1 türkis (wie jetzt), Generator 2 rot
-   - B: Generator 1 lachs, Generator 2 rot. Das war die Empfehlung, weil sich Erregung
-     und Hemmung direkt gegenüberliegen. Mehrere schnelle Impulse sollten dann die
-     Schwelle erreichen (zeitliche Summation).
-   - C: ein dritter Generator
+1. **Wann reizt oder misst eine Nadel?** Welche Axone gereizt werden, entscheidet der
+   Nutzer durch Einstechen. Die Simulation muss aus der Lage der Spitze ableiten, was
+   sie berührt, etwa über den Abstand zu den Mittellinien unten. Offen: Grenzabstand,
+   und was eine Nadel bewirkt, die nur im Medium steckt.
 2. **Art der Simulation:** anschaulich mit typischen Kurvenformen (empfohlen) oder
    berechnet, zum Beispiel nach Hodgkin-Huxley?
 3. **Farbe des lachsfarbenen Axons:** gelb oder hellblau, damit Rot eindeutig Hemmung ist?
@@ -170,15 +191,18 @@ Folgezelle. Zahlenwerte fachlich belegen und nicht raten.
 ## Prüfen nach jeder Änderung
 
 ```bash
-xmllint --noout nervenzelle.svg
+xmllint --noout nervenzelle.svg    # fehlt xmllint: python3 -c "import xml.dom.minidom as m; m.parse('nervenzelle.svg')"
 npx html-validate@9 --preset standard index.html legal/*.html
-awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' nervenzelle.svg
+LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' nervenzelle.svg
 ```
+
+Die Zeilenlänge zählt in Bytes: Ein chinesisches Zeichen zählt dreifach.
 
 Danach im Browser testen, **per Doppelklick und über einen Webserver**
 (`python3 -m http.server`): Regler, Einzelimpuls, Impulsknöpfe, Play/Pause/Stop,
-Zeitlupe, alle drei Haken, Bedienung mit Tab und Leertaste, Druckansicht. In der Konsole
-darf kein Fehler stehen.
+Zeitlupe, beide Haken, Nadeln ziehen (auch mit Pfeiltasten), alle fünf Sprachen samt
+Titel und Fußzeile, Bedienung mit Tab und Leertaste, Druckansicht. In der Konsole darf
+kein Fehler stehen.
 
 ## Zusammenarbeit
 
