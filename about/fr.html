@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conduction de l’influx nerveux - Neurone</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Langue">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr" aria-current="page">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Conduction de l’influx nerveux</h1>
+    <p>
+      Cette page explique la biologie derrière la simulation&nbsp;: comment un neurone est
+      chargé au repos, comment un potentiel d’action naît et se propage, et comment les
+      synapses transmettent et intègrent les signaux. Elle décrit ensuite comment la
+      simulation calcule et en quoi elle simplifie.
+    </p>
+
+    <h2>Structure d’un neurone</h2>
+    <p>
+      Un neurone reçoit des signaux par ses <strong>dendrites</strong>. Le noyau se trouve
+      dans le <strong>corps cellulaire</strong>. L’<strong>axone</strong>, qui conduit
+      l’excitation, commence au <strong>cône axonique</strong>. Beaucoup d’axones sont
+      entourés d’une <strong>gaine de myéline</strong>. Dans le système nerveux
+      périphérique, elle est formée par les <strong>cellules de Schwann</strong>, dans le
+      système nerveux central par les oligodendrocytes. Entre deux segments de la gaine de
+      myéline se trouve un <strong>nœud de Ranvier</strong>. À son extrémité, l’axone se
+      ramifie en <strong>boutons synaptiques</strong>, reliés à d’autres cellules par des
+      <strong>synapses</strong>. Les signaux circulent dans un seul sens&nbsp;: des
+      dendrites, par le corps cellulaire et l’axone, jusqu’aux boutons synaptiques.
+    </p>
+
+    <h2>Potentiel de repos</h2>
+    <p>
+      Au repos, l’intérieur de la cellule est chargé négativement par rapport à
+      l’extérieur, en général d’environ <strong>−70 mV</strong>. Cela tient à la
+      répartition inégale des ions&nbsp;: il y a beaucoup de K⁺ à l’intérieur et beaucoup de
+      Na⁺ à l’extérieur. Par des canaux de fuite ouverts, les ions peuvent suivre lentement
+      leur gradient de concentration. La membrane est beaucoup plus perméable au K⁺ qu’au
+      Na⁺. C’est pourquoi la sortie d’ions K⁺ positifs l’emporte, et une charge négative
+      reste à l’intérieur. La <strong>pompe sodium-potassium</strong> utilise de l’ATP pour
+      faire sortir le Na⁺ et entrer le K⁺, et maintient ainsi les différences.
+    </p>
+
+    <h2>Potentiel d’action</h2>
+    <p>
+      Lorsque la tension au cône axonique atteint le <strong>seuil</strong> d’environ
+      <strong>−55 mV</strong>, des canaux Na⁺ voltage-dépendants s’ouvrent. Le potentiel
+      d’action se déroule alors en trois phases&nbsp;:
+    </p>
+    <ol>
+      <li>
+        <strong>Dépolarisation&nbsp;:</strong> le Na⁺ entre, et la tension monte jusqu’à
+        environ +30 à +40 mV.
+      </li>
+      <li>
+        <strong>Repolarisation&nbsp;:</strong> les canaux Na⁺ se ferment et ne peuvent pas se
+        rouvrir pendant un court instant&nbsp;; ils sont inactivés. Des canaux K⁺
+        voltage-dépendants s’ouvrent, le K⁺ sort, et la tension baisse.
+      </li>
+      <li>
+        <strong>Hyperpolarisation&nbsp;:</strong> le K⁺ continue de sortir pendant un court
+        instant. La tension descend donc brièvement sous la valeur de repos avant de se
+        stabiliser de nouveau.
+      </li>
+    </ol>
+    <p>
+      Pendant la <strong>période réfractaire absolue</strong>, aucun nouveau potentiel
+      d’action ne peut naître&nbsp;; pendant la <strong>période réfractaire
+      relative</strong> qui suit, seulement plus difficilement. Dès que le seuil est
+      atteint, un potentiel d’action se déroule toujours entièrement, et en dessous pas du
+      tout&nbsp;: il obéit à la <strong>loi du tout ou rien</strong>.
+    </p>
+
+    <h2>Conduction de l’influx</h2>
+    <p>
+      Les ions Na⁺ qui entrent pendant un potentiel d’action se répandent dans l’axone et
+      dépolarisent la partie voisine de la membrane. Lorsqu’elle atteint le seuil, un
+      nouveau potentiel d’action y naît. L’excitation parcourt ainsi l’axone. Comme la
+      partie qui vient d’être excitée est encore réfractaire, elle ne progresse que dans un
+      seul sens.
+    </p>
+    <ul>
+      <li>
+        <strong>Conduction continue&nbsp;:</strong> dans les axones sans gaine de myéline,
+        le potentiel d’action naît de nouveau en chaque point. Elle est lente.
+      </li>
+      <li>
+        <strong>Conduction saltatoire&nbsp;:</strong> la gaine de myéline isole l’axone. Les
+        canaux ioniques ne sont nécessaires qu’aux nœuds de Ranvier, et c’est seulement là
+        que naît un potentiel d’action&nbsp;: l’excitation «&nbsp;saute&nbsp;» de nœud en
+        nœud. Elle est plus rapide et économise de l’énergie.
+      </li>
+    </ul>
+    <p>Le diamètre de l’axone influence lui aussi la vitesse de conduction.</p>
+
+    <h2>Synapses</h2>
+    <p>
+      Lorsqu’un potentiel d’action atteint un bouton synaptique, des canaux Ca²⁺
+      voltage-dépendants s’y ouvrent. Le Ca²⁺ qui entre provoque la fusion des
+      <strong>vésicules synaptiques</strong> avec la membrane et la libération de leur
+      <strong>neurotransmetteur</strong> dans la <strong>fente synaptique</strong>. Le
+      neurotransmetteur se fixe sur des récepteurs de la membrane de la cellule
+      postsynaptique, ce qui y ouvre des canaux ioniques (canaux ligand-dépendants).
+    </p>
+    <ul>
+      <li>
+        À une <strong>synapse excitatrice</strong>, des ions positifs entrent, par exemple
+        du Na⁺ lorsque l’acétylcholine agit à la synapse entre nerf et muscle. La membrane
+        est légèrement dépolarisée&nbsp;: c’est un <strong>potentiel postsynaptique
+        excitateur (PPSE)</strong>.
+      </li>
+      <li>
+        À une <strong>synapse inhibitrice</strong>, le neurotransmetteur GABA, par exemple,
+        ouvre des canaux Cl⁻. Le Cl⁻ entre, et la membrane est hyperpolarisée&nbsp;: c’est
+        un <strong>potentiel postsynaptique inhibiteur (PPSI)</strong>.
+      </li>
+    </ul>
+    <p>
+      Ensuite, le neurotransmetteur est éliminé&nbsp;: il diffuse, est dégradé par des
+      enzymes (l’acétylcholine, par exemple, par l’acétylcholinestérase) ou est recapté par
+      le bouton synaptique.
+    </p>
+
+    <h2>Intégration au cône axonique</h2>
+    <p>
+      Les PPSE et les PPSI sont gradués&nbsp;: leur amplitude dépend de l’intensité du
+      signal. Ils se propagent dans les dendrites et le corps cellulaire et s’affaiblissent
+      en chemin. Au cône axonique, tous les signaux sont intégrés&nbsp;:
+    </p>
+    <ul>
+      <li>
+        <strong>Sommation spatiale&nbsp;:</strong> les PPSE de différentes synapses qui
+        arrivent en même temps s’additionnent.
+      </li>
+      <li>
+        <strong>Sommation temporelle&nbsp;:</strong> lorsque plusieurs signaux se suivent
+        rapidement à une même synapse, ils s’additionnent aussi.
+      </li>
+      <li>Les PPSI s’opposent aux PPSE et peuvent les annuler.</li>
+    </ul>
+    <p>
+      Ce n’est que si la somme atteint le seuil qu’un potentiel d’action naît. Un seul PPSE
+      ne suffit souvent pas.
+    </p>
+
+    <h2>Le dispositif expérimental</h2>
+    <p>
+      Dans la simulation, un neurone se trouve dans une boîte remplie de liquide, le milieu.
+      À gauche, quatre axones d’autres neurones se terminent sur ses dendrites&nbsp;: trois
+      excitateurs et un inhibiteur. À droite, la cellule transmet ses signaux par des boutons
+      synaptiques aux dendrites de cellules postsynaptiques. Deux stimulateurs envoient des
+      impulsions par des aiguilles, et quatre oscilloscopes mesurent la tension. Tous les
+      appareils sont reliés à la masse commune dans le milieu. Les aiguilles peuvent être
+      déplacées&nbsp;; chaque stimulateur en possède trois.
+    </p>
+
+    <h2>Comment la simulation calcule</h2>
+    <ul>
+      <li>
+        Les fibres sont découpées en courts segments&nbsp;; chaque segment est calculé comme
+        un point. Le corps cellulaire est un seul point.
+      </li>
+      <li>
+        Chaque point possède une membrane qui stocke des charges, des canaux ioniques pour
+        Na⁺ et K⁺ et un petit courant de fuite. La façon dont les canaux réagissent à la
+        tension est décrite par le modèle de Hodgkin et Huxley (1952), fondé sur des mesures
+        sur l’axone géant du calmar.
+      </li>
+      <li>
+        À chaque pas de temps, très court, la simulation calcule pour chaque point les
+        courants&nbsp;: vers les points voisins (plus la différence de tension est grande,
+        plus le courant est fort), à travers les canaux ioniques, aux synapses et depuis les
+        aiguilles de stimulation. On en déduit la tension au pas suivant.
+      </li>
+      <li>
+        Le seuil, le potentiel d’action, la période réfractaire, la conduction et la
+        sommation ne sont pas imposés. Ils découlent de ces règles.
+      </li>
+      <li>
+        Sous la gaine de myéline, la membrane n’a presque pas de canaux et stocke peu de
+        charge&nbsp;; aux nœuds de Ranvier, il y a beaucoup de canaux Na⁺. C’est pourquoi
+        l’excitation saute de nœud en nœud. Si la case «&nbsp;Gaine de myéline&nbsp;» est
+        décochée, l’axone conduit de manière continue.
+      </li>
+      <li>
+        À une synapse, des canaux de la membrane postsynaptique s’ouvrent peu après
+        l’arrivée d’un potentiel d’action. Les synapses excitatrices rapprochent la tension
+        du seuil, les synapses inhibitrices l’en éloignent.
+      </li>
+      <li>
+        L’horloge indique le temps simulé. Le ralenti ne change que la vitesse à laquelle le
+        calcul est affiché, pas le calcul lui-même.
+      </li>
+      <li>
+        Un oscilloscope affiche la tension à la pointe de son aiguille. Le faisceau balaie
+        librement l’écran de gauche à droite et recommence à gauche lorsqu’il atteint le bord
+        droit.
+      </li>
+    </ul>
+
+    <h2>Simplifications</h2>
+    <ul>
+      <li>
+        Le dessin est schématique et n’est pas à l’échelle. Les longueurs et les durées sont
+        choisies pour que les processus soient bien visibles.
+      </li>
+      <li>
+        Les tensions s’appuient sur des valeurs de manuels (potentiel de repos −70 mV, seuil
+        d’environ −55 mV)&nbsp;; les valeurs du modèle sont ajustées en conséquence.
+      </li>
+      <li>
+        Dans les neurones réels, de nombreuses entrées doivent souvent se cumuler pour
+        atteindre le seuil. Dans la simulation, les PPSE sont choisis assez grands pour que
+        quelques-uns suffisent.
+      </li>
+      <li>Le corps cellulaire est un seul point, les fibres sont des chaînes de points.</li>
+      <li>
+        Les oscilloscopes affichent la tension de part et d’autre de la membrane, comme si
+        l’aiguille se trouvait dans la cellule. Si elle se trouve seulement dans le milieu,
+        ils affichent 0 mV. La simulation ne reproduit pas les signaux à l’extérieur des
+        cellules.
+      </li>
+      <li>
+        Un stimulus agit comme un courant sur le point le plus proche de l’aiguille. Les
+        aiguilles qui se trouvent seulement dans le milieu n’ont aucun effet.
+      </li>
+      <li>
+        Les processus à la synapse sont résumés&nbsp;: le Ca²⁺, les vésicules, le trajet et
+        la dégradation du neurotransmetteur n’apparaissent que comme une brève ouverture de
+        canaux après un petit délai.
+      </li>
+      <li>
+        Les concentrations ioniques restent constantes&nbsp;; la pompe sodium-potassium n’est
+        pas calculée séparément.
+      </li>
+      <li>
+        La gaine de myéline peut être activée et désactivée par une case à cocher afin de
+        comparer les deux types de conduction. Ce n’est pas possible avec une vraie cellule.
+      </li>
+      <li>
+        Des cellules postsynaptiques, seules les dendrites sont représentées&nbsp;; elles ne
+        produisent pas elles-mêmes de potentiels d’action.
+      </li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>
+        OpenStax&nbsp;: Biology 2e, 35.1 «&nbsp;Neurons and Glial Cells&nbsp;» et 35.2
+        «&nbsp;How Neurons Communicate&nbsp;» (en anglais).
+        <a href="https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells">35.1</a>,
+        <a href="https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate">35.2</a>
+      </li>
+      <li>
+        OpenStax&nbsp;: Anatomy and Physiology 2e, 12.2 «&nbsp;Nervous Tissue&nbsp;», 12.4
+        «&nbsp;The Action Potential&nbsp;» et 12.5 «&nbsp;Communication Between
+        Neurons&nbsp;» (en anglais).
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue">12.2</a>,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">12.4</a>,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">12.5</a>
+      </li>
+      <li>
+        Wikipédia&nbsp;: «&nbsp;Action potential&nbsp;», section sur la période réfractaire
+        (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a>
+      </li>
+      <li>
+        A. L. Hodgkin, A. F. Huxley (1952)&nbsp;: A quantitative description of membrane
+        current and its application to conduction and excitation in nerve. The Journal of
+        Physiology 117, 500–544.
+        <a href="https://doi.org/10.1113/jphysiol.1952.sp004764">doi:10.1113/jphysiol.1952.sp004764</a>
+      </li>
+      <li>
+        M. L. Hines, N. T. Carnevale (1997)&nbsp;: The NEURON Simulation Environment. Neural
+        Computation 9, 1179–1209. Base du calcul par segments.
+        <a href="https://doi.org/10.1162/neco.1997.9.6.1179">doi:10.1162/neco.1997.9.6.1179</a>
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../legal/impressum.html">Mentions légales</a>
+      &middot; <a href="../legal/privacy.html">Confidentialité</a>
+    </footer>
+
+  </main>
+</body>
+</html>

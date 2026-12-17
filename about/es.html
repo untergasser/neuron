@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conducción del impulso nervioso - Neurona</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Idioma">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es" aria-current="page">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Conducción del impulso nervioso</h1>
+    <p>
+      Esta página explica la biología que hay detrás de la simulación: cómo está cargada una
+      neurona en reposo, cómo surge y se propaga un potencial de acción y cómo las sinapsis
+      transmiten e integran las señales. Después se describe cómo calcula la simulación y en
+      qué simplifica.
+    </p>
+
+    <h2>Estructura de una neurona</h2>
+    <p>
+      Una neurona recibe señales a través de sus <strong>dendritas</strong>. En el
+      <strong>cuerpo celular</strong> se encuentra el núcleo. En el <strong>cono
+      axónico</strong> comienza el <strong>axón</strong>, que conduce la excitación. Muchos
+      axones están envueltos por una <strong>vaina de mielina</strong>. En el sistema
+      nervioso periférico la forman las <strong>células de Schwann</strong>; en el sistema
+      nervioso central, los oligodendrocitos. Entre dos tramos de la vaina de mielina hay un
+      <strong>nodo de Ranvier</strong>. Al final, el axón se ramifica en <strong>botones
+      sinápticos</strong>, que están unidos a otras células mediante
+      <strong>sinapsis</strong>. Las señales viajan en una sola dirección: de las dendritas,
+      a través del cuerpo celular y el axón, hasta los botones sinápticos.
+    </p>
+
+    <h2>Potencial de reposo</h2>
+    <p>
+      En reposo, el interior de la célula tiene carga negativa respecto al exterior,
+      normalmente unos <strong>−70 mV</strong>. La causa es la distribución desigual de los
+      iones: dentro hay mucho K⁺ y fuera mucho Na⁺. A través de canales de fuga abiertos,
+      los iones pueden seguir lentamente su gradiente de concentración. La membrana es mucho
+      más permeable al K⁺ que al Na⁺. Por eso predomina la salida de iones K⁺ positivos, y
+      dentro queda una carga negativa. La <strong>bomba de sodio-potasio</strong> usa ATP
+      para sacar Na⁺ y meter K⁺, y así mantiene las diferencias.
+    </p>
+
+    <h2>Potencial de acción</h2>
+    <p>
+      Cuando la tensión en el cono axónico alcanza el <strong>umbral</strong> de unos
+      <strong>−55 mV</strong>, se abren canales de Na⁺ dependientes de voltaje. Entonces el
+      potencial de acción pasa por tres fases:
+    </p>
+    <ol>
+      <li>
+        <strong>Despolarización:</strong> el Na⁺ entra y la tensión sube hasta unos +30 a
+        +40 mV.
+      </li>
+      <li>
+        <strong>Repolarización:</strong> los canales de Na⁺ se cierran y durante un breve
+        tiempo no pueden volver a abrirse; están inactivados. Se abren canales de K⁺
+        dependientes de voltaje, el K⁺ sale y la tensión baja.
+      </li>
+      <li>
+        <strong>Hiperpolarización:</strong> el K⁺ sigue saliendo durante un breve tiempo.
+        Por eso la tensión baja por un momento por debajo del valor de reposo antes de
+        estabilizarse de nuevo.
+      </li>
+    </ol>
+    <p>
+      Durante el <strong>período refractario absoluto</strong> no puede surgir ningún
+      potencial de acción nuevo; durante el <strong>período refractario relativo</strong>
+      que le sigue, solo con dificultad. Una vez alcanzado el umbral, el potencial de acción
+      se desarrolla siempre por completo, y por debajo de él no se produce en absoluto:
+      sigue la <strong>ley del todo o nada</strong>.
+    </p>
+
+    <h2>Conducción del impulso</h2>
+    <p>
+      Los iones Na⁺ que entran durante un potencial de acción se extienden dentro del axón y
+      despolarizan la parte vecina de la membrana. Cuando esta alcanza el umbral, surge allí
+      un nuevo potencial de acción. Así la excitación recorre el axón. Como la parte recién
+      excitada aún está en período refractario, la excitación avanza en una sola dirección.
+    </p>
+    <ul>
+      <li>
+        <strong>Conducción continua:</strong> en los axones sin vaina de mielina, el
+        potencial de acción se genera de nuevo en cada punto. Es lenta.
+      </li>
+      <li>
+        <strong>Conducción saltatoria:</strong> la vaina de mielina aísla el axón. Los
+        canales iónicos solo hacen falta en los nodos de Ranvier, y solo allí surge un
+        potencial de acción: la excitación «salta» de nodo en nodo. Es más rápida y ahorra
+        energía.
+      </li>
+    </ul>
+    <p>El diámetro del axón también influye en la velocidad de conducción.</p>
+
+    <h2>Sinapsis</h2>
+    <p>
+      Cuando un potencial de acción llega a un botón sináptico, allí se abren canales de
+      Ca²⁺ dependientes de voltaje. El Ca²⁺ que entra hace que las <strong>vesículas
+      sinápticas</strong> se fusionen con la membrana y liberen su
+      <strong>neurotransmisor</strong> en la <strong>hendidura sináptica</strong>. El
+      neurotransmisor se une a receptores de la membrana de la célula postsináptica, y así
+      se abren allí canales iónicos (canales activados por ligando).
+    </p>
+    <ul>
+      <li>
+        En una <strong>sinapsis excitadora</strong> entran iones positivos, por ejemplo Na⁺
+        cuando actúa la acetilcolina en la sinapsis entre nervio y músculo. La membrana se
+        despolariza un poco: un <strong>potencial postsináptico excitador (PEPS)</strong>.
+      </li>
+      <li>
+        En una <strong>sinapsis inhibidora</strong>, por ejemplo, el neurotransmisor GABA
+        abre canales de Cl⁻. El Cl⁻ entra y la membrana se hiperpolariza: un
+        <strong>potencial postsináptico inhibidor (PIPS)</strong>.
+      </li>
+    </ul>
+    <p>
+      Después se elimina el neurotransmisor: se difunde, lo degradan enzimas (la
+      acetilcolina, por ejemplo, la acetilcolinesterasa) o lo recapta el botón sináptico.
+    </p>
+
+    <h2>Integración en el cono axónico</h2>
+    <p>
+      Los PEPS y los PIPS son graduados: su tamaño depende de la intensidad de la señal. Se
+      propagan por las dendritas y el cuerpo celular y se debilitan al hacerlo. En el cono
+      axónico se integran todas las señales:
+    </p>
+    <ul>
+      <li>
+        <strong>Suma espacial:</strong> los PEPS de distintas sinapsis que llegan al mismo
+        tiempo se suman.
+      </li>
+      <li>
+        <strong>Suma temporal:</strong> cuando en una sinapsis varias señales se suceden
+        rápidamente, también se suman.
+      </li>
+      <li>Los PIPS se oponen a los PEPS y pueden anularlos.</li>
+    </ul>
+    <p>
+      Solo si la suma alcanza el umbral surge un potencial de acción. Un único PEPS a menudo
+      no basta.
+    </p>
+
+    <h2>El montaje experimental</h2>
+    <p>
+      En la simulación, una neurona se encuentra en una placa con líquido, el medio. Desde
+      la izquierda, cuatro axones de otras neuronas terminan en sus dendritas: tres
+      excitadores y uno inhibidor. A la derecha, la célula transmite sus señales a través de
+      botones sinápticos a las dendritas de células postsinápticas. Dos estimuladores
+      aplican impulsos mediante agujas, y cuatro osciloscopios miden la tensión. Todos los
+      aparatos están conectados a la tierra común del medio. Las agujas se pueden mover;
+      cada estimulador tiene tres.
+    </p>
+
+    <h2>Cómo calcula la simulación</h2>
+    <ul>
+      <li>
+        Las fibras están divididas en tramos cortos; cada tramo se calcula como un punto. El
+        cuerpo celular es un único punto.
+      </li>
+      <li>
+        Cada punto tiene una membrana que almacena carga, canales iónicos para Na⁺ y K⁺ y
+        una pequeña corriente de fuga. Cómo reaccionan los canales a la tensión lo describe
+        el modelo de Hodgkin y Huxley (1952), basado en mediciones en el axón gigante del
+        calamar.
+      </li>
+      <li>
+        En cada paso de tiempo, muy breve, la simulación calcula las corrientes de cada
+        punto: hacia los puntos vecinos (cuanto mayor es la diferencia de tensión, mayor es
+        la corriente), a través de los canales iónicos, en las sinapsis y desde las agujas de
+        estímulo. De ahí resulta la tensión en el paso siguiente.
+      </li>
+      <li>
+        El umbral, el potencial de acción, el período refractario, la conducción y la suma no
+        están predefinidos. Surgen de estas reglas.
+      </li>
+      <li>
+        Bajo la vaina de mielina, la membrana apenas tiene canales y almacena poca carga; en
+        los nodos de Ranvier hay muchos canales de Na⁺. Por eso la excitación salta de nodo en
+        nodo. Si la casilla «Vaina de mielina» está desactivada, el axón conduce de forma
+        continua.
+      </li>
+      <li>
+        En una sinapsis, poco después de llegar un potencial de acción, se abren canales en
+        la membrana postsináptica. Las sinapsis excitadoras desplazan la tensión hacia el
+        umbral; las inhibidoras, en sentido contrario.
+      </li>
+      <li>
+        El reloj muestra el tiempo simulado. La cámara lenta solo cambia la velocidad con la
+        que se reproduce el cálculo, no el cálculo en sí.
+      </li>
+      <li>
+        Un osciloscopio muestra la tensión en la punta de su aguja. El haz recorre la
+        pantalla libremente de izquierda a derecha y vuelve a empezar por la izquierda al
+        llegar al borde derecho.
+      </li>
+    </ul>
+
+    <h2>Simplificaciones</h2>
+    <ul>
+      <li>
+        El dibujo es esquemático y no está a escala. Las longitudes y los tiempos están
+        elegidos para que los procesos se vean bien.
+      </li>
+      <li>
+        Las tensiones se basan en valores de los libros de texto (potencial de reposo
+        −70 mV, umbral de unos −55 mV); los valores del modelo están ajustados a ellos.
+      </li>
+      <li>
+        En las neuronas reales, a menudo tienen que coincidir muchas entradas para alcanzar
+        el umbral. En la simulación, los PEPS son tan grandes que bastan unos pocos.
+      </li>
+      <li>El cuerpo celular es un único punto; las fibras son cadenas de puntos.</li>
+      <li>
+        Los osciloscopios muestran la tensión a través de la membrana, como si la aguja
+        estuviera dentro de la célula. Si solo está en el medio, muestran 0 mV. La simulación
+        no reproduce señales fuera de las células.
+      </li>
+      <li>
+        Un estímulo actúa como una corriente en el punto más cercano a la aguja. Las agujas
+        que solo están en el medio no tienen efecto.
+      </li>
+      <li>
+        Los procesos de la sinapsis están resumidos: el Ca²⁺, las vesículas, el recorrido y
+        la degradación del neurotransmisor aparecen solo como una breve apertura de canales
+        tras un pequeño retraso.
+      </li>
+      <li>
+        Las concentraciones de iones no cambian; la bomba de sodio-potasio no se calcula por
+        separado.
+      </li>
+      <li>
+        La vaina de mielina se puede activar y desactivar con una casilla para comparar los
+        dos tipos de conducción. Con una célula real esto no es posible.
+      </li>
+      <li>
+        De las células postsinápticas solo se muestran dendritas; no generan potenciales de
+        acción propios.
+      </li>
+    </ul>
+
+    <h2>Fuentes</h2>
+    <ul>
+      <li>
+        OpenStax: Biology 2e, 35.1 «Neurons and Glial Cells» y 35.2 «How Neurons
+        Communicate» (en inglés).
+        <a href="https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells">35.1</a>,
+        <a href="https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate">35.2</a>
+      </li>
+      <li>
+        OpenStax: Anatomy and Physiology 2e, 12.2 «Nervous Tissue», 12.4 «The Action
+        Potential» y 12.5 «Communication Between Neurons» (en inglés).
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue">12.2</a>,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">12.4</a>,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">12.5</a>
+      </li>
+      <li>
+        Wikipedia: «Action potential», sección sobre el período refractario (en inglés).
+        <a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a>
+      </li>
+      <li>
+        A. L. Hodgkin, A. F. Huxley (1952): A quantitative description of membrane current
+        and its application to conduction and excitation in nerve. The Journal of Physiology
+        117, 500–544.
+        <a href="https://doi.org/10.1113/jphysiol.1952.sp004764">doi:10.1113/jphysiol.1952.sp004764</a>
+      </li>
+      <li>
+        M. L. Hines, N. T. Carnevale (1997): The NEURON Simulation Environment. Neural
+        Computation 9, 1179–1209. Base para el cálculo por tramos.
+        <a href="https://doi.org/10.1162/neco.1997.9.6.1179">doi:10.1162/neco.1997.9.6.1179</a>
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulación</a>
+      &middot; <a href="../legal/impressum.html">Aviso legal</a>
+      &middot; <a href="../legal/privacy.html">Privacidad</a>
+    </footer>
+
+  </main>
+</body>
+</html>

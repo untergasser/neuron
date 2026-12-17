@@ -25,6 +25,7 @@
 
   <footer>
     &copy; 2026 A. Untergasser
+    &middot; <a id="link_background" href="about/en.html">Background</a>
     &middot; <a id="link_legal_notice" href="legal/impressum.html">Legal notice</a>
     &middot; <a id="link_privacy" href="legal/privacy.html">Privacy</a>
   </footer>
@@ -44,6 +45,11 @@
       document.getElementById('page_title').textContent = texts.title;
       document.getElementById('link_legal_notice').textContent = texts.legalNotice;
       document.getElementById('link_privacy').textContent = texts.privacy;
+
+      // One background page per language: about/de.html, about/en.html, ...
+      const background = document.getElementById('link_background');
+      background.textContent = texts.background;
+      background.href = 'about/' + texts.lang.split('-')[0] + '.html';
     });
   </script>
 

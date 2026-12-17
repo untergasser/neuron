@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>神经元中的兴奋传导 - 神经元</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="语言">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans" aria-current="page">中文</a>
+    </nav>
+
+    <h1>神经元中的兴奋传导</h1>
+    <p>本页介绍这个模拟背后的生物学知识：神经元在静息时如何带电，动作电位如何产生和传播，以及突触如何传递和整合信号。随后说明模拟如何计算，以及在哪些方面做了简化。</p>
+
+    <h2>神经元的结构</h2>
+    <p>神经元通过<strong>树突</strong>接收信号。细胞核位于<strong>细胞体</strong>中。负责传导兴奋的<strong>轴突</strong>从<strong>轴丘</strong>开始。许多轴突外面包有<strong>髓鞘</strong>：在周围神经系统中由<strong>施万细胞</strong>形成，在中枢神经系统中由少突胶质细胞形成。两段髓鞘之间是<strong>郎飞结</strong>。轴突末端分支成<strong>突触小体</strong>，通过<strong>突触</strong>与其他细胞相连。信号沿一个方向传递：从树突经细胞体和轴突到达突触小体。</p>
+
+    <h2>静息电位</h2>
+    <p>静息时，细胞内部相对于外部带负电，通常约为 <strong>−70 mV</strong>。原因是离子分布不均：细胞内 K⁺ 多，细胞外 Na⁺ 多。离子可以通过开放的渗漏通道顺着浓度梯度缓慢移动。细胞膜对 K⁺ 的通透性远大于对 Na⁺ 的通透性，因此带正电的 K⁺ 外流占优势，细胞内留下负电荷。<strong>钠钾泵</strong>消耗 ATP，把 Na⁺ 运出细胞、把 K⁺ 运入细胞，从而维持这种差异。</p>
+
+    <h2>动作电位</h2>
+    <p>当轴丘处的电压达到约 <strong>−55 mV</strong> 的<strong>阈值</strong>时，电压门控 Na⁺ 通道打开。动作电位随后经历三个阶段：</p>
+    <ol>
+      <li><strong>去极化：</strong>Na⁺ 内流，电压升高到约 +30 至 +40 mV。</li>
+      <li><strong>复极化：</strong>Na⁺ 通道关闭，并在短时间内不能再次打开，即处于失活状态。电压门控 K⁺ 通道打开，K⁺ 外流，电压下降。</li>
+      <li><strong>超极化：</strong>K⁺ 在短时间内继续外流，因此电压暂时低于静息值，然后才重新稳定下来。</li>
+    </ol>
+    <p>在<strong>绝对不应期</strong>内不能产生新的动作电位，在随后的<strong>相对不应期</strong>内则较难产生。一旦达到阈值，动作电位总是完整地发生；低于阈值则根本不发生，这就是<strong>全或无</strong>原理。</p>
+
+    <h2>兴奋传导</h2>
+    <p>动作电位期间内流的 Na⁺ 在轴突内扩散，使相邻的膜区域去极化。当该区域达到阈值时，那里会产生新的动作电位。兴奋就这样沿轴突传播。由于刚刚兴奋过的区域仍处于不应期，兴奋只能朝一个方向传导。</p>
+    <ul>
+      <li><strong>连续传导：</strong>在没有髓鞘的轴突上，动作电位在每一处重新产生，速度较慢。</li>
+      <li><strong>跳跃式传导：</strong>髓鞘使轴突绝缘。离子通道只需存在于郎飞结处，也只有在那里才产生动作电位：兴奋从一个郎飞结“跳”到下一个郎飞结。这种传导更快，也更节省能量。</li>
+    </ul>
+    <p>轴突的直径也会影响传导速度。</p>
+
+    <h2>突触</h2>
+    <p>当动作电位到达突触小体时，那里的电压门控 Ca²⁺ 通道打开。流入的 Ca²⁺ 使<strong>突触小泡</strong>与细胞膜融合，并把其中的<strong>神经递质</strong>释放到<strong>突触间隙</strong>中。神经递质与突触后细胞膜上的受体结合，使那里的离子通道打开（配体门控通道）。</p>
+    <ul>
+      <li>在<strong>兴奋性突触</strong>处，正离子流入，例如乙酰胆碱在神经与肌肉之间的突触处起作用时 Na⁺ 流入。细胞膜轻微去极化，形成<strong>兴奋性突触后电位（EPSP）</strong>。</li>
+      <li>在<strong>抑制性突触</strong>处，例如神经递质 GABA（γ-氨基丁酸）打开 Cl⁻ 通道。Cl⁻ 流入，细胞膜超极化，形成<strong>抑制性突触后电位（IPSP）</strong>。</li>
+    </ul>
+    <p>随后神经递质被清除：它扩散离开，被酶分解（例如乙酰胆碱被乙酰胆碱酯酶分解），或被突触小体重新摄取。</p>
+
+    <h2>轴丘处的整合</h2>
+    <p>EPSP 和 IPSP 是分级电位：它们的大小取决于信号的强弱。它们在树突和细胞体中扩散，并在扩散过程中逐渐减弱。所有信号在轴丘处进行整合：</p>
+    <ul>
+      <li><strong>空间总和：</strong>来自不同突触、同时到达的 EPSP 相互叠加。</li>
+      <li><strong>时间总和：</strong>同一突触上快速相继到达的多个信号也会相互叠加。</li>
+      <li>IPSP 与 EPSP 作用相反，可以将其抵消。</li>
+    </ul>
+    <p>只有总和达到阈值时，才会产生动作电位。单个 EPSP 往往不够。</p>
+
+    <h2>实验装置</h2>
+    <p>在模拟中，一个神经元位于盛有液体（溶液）的盘中。左侧有四条来自其他神经元的轴突终止于它的树突上：三条为兴奋性，一条为抑制性。右侧，这个细胞通过突触小体把信号传给突触后细胞的树突。两台脉冲发生器通过针施加刺激，四台示波器测量电压。所有仪器都与溶液中的公共接地相连。针可以移动；每台脉冲发生器有三根针。</p>
+
+    <h2>模拟如何计算</h2>
+    <ul>
+      <li>神经纤维被分成许多短段，每一段作为一个点来计算。细胞体是一个单独的点。</li>
+      <li>每个点都有一层能储存电荷的膜、Na⁺ 和 K⁺ 离子通道以及一个小的漏电流。通道如何随电压变化，由霍奇金和赫胥黎（1952）的模型描述，该模型基于对枪乌贼巨大轴突的测量。</li>
+      <li>在每个极短的时间步内，模拟为每个点计算电流：流向相邻点的电流（电压差越大，电流越大）、通过离子通道的电流、突触处的电流以及来自刺激针的电流。由此得到下一个时间步的电压。</li>
+      <li>阈值、动作电位、不应期、兴奋传导和总和都不是预先设定的，而是由这些规则产生的。</li>
+      <li>髓鞘下的膜几乎没有通道，储存的电荷也很少；郎飞结处有大量 Na⁺ 通道。因此兴奋从一个郎飞结跳到下一个。若取消勾选“髓鞘”，轴突便以连续方式传导。</li>
+      <li>在突触处，动作电位到达后不久，突触后膜上的通道打开。兴奋性突触使电压向阈值移动，抑制性突触使电压远离阈值。</li>
+      <li>时钟显示的是模拟时间。慢放只改变计算的播放速度，而不改变计算本身。</li>
+      <li>示波器显示其针尖处的电压。光迹自由地从左向右扫过屏幕，到达右边缘后从左边重新开始。</li>
+    </ul>
+
+    <h2>简化之处</h2>
+    <ul>
+      <li>图是示意性的，并非按比例绘制。长度和时间的选择是为了让过程清楚可见。</li>
+      <li>电压参考教科书数值（静息电位 −70 mV，阈值约 −55 mV）；模型参数为此做了调整。</li>
+      <li>在真实神经元中，往往需要许多输入叠加才能达到阈值。在模拟中，EPSP 被设得较大，只需少数几个就够了。</li>
+      <li>细胞体是一个单独的点，神经纤维是由点组成的链。</li>
+      <li>示波器显示的是跨膜电压，就好像针插在细胞内部一样。如果针只插在溶液中，则显示 0 mV。模拟不再现细胞外的信号。</li>
+      <li>刺激以电流形式作用于离针最近的点。只插在溶液中的针不起作用。</li>
+      <li>突触处的过程被简化：Ca²⁺、突触小泡以及神经递质的扩散和分解，只表现为在短暂延迟后通道的短暂开放。</li>
+      <li>离子浓度保持不变；钠钾泵不单独计算。</li>
+      <li>可以通过勾选框打开或关闭髓鞘，以比较两种传导方式。对真实细胞而言这是不可能的。</li>
+      <li>突触后细胞只画出了树突；它们自身不产生动作电位。</li>
+    </ul>
+
+    <h2>参考资料</h2>
+    <ul>
+      <li>OpenStax：Biology 2e，35.1 “Neurons and Glial Cells” 和 35.2 “How Neurons
+        Communicate”（英文）。<a href="https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells">35.1</a>，<a href="https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate">35.2</a></li>
+      <li>OpenStax：Anatomy and Physiology 2e，12.2 “Nervous Tissue”、12.4 “The Action
+        Potential” 和 12.5 “Communication Between Neurons”（英文）。<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue">12.2</a>，<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">12.4</a>，<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">12.5</a></li>
+      <li>维基百科：“Action potential”，关于不应期的部分（英文）。<a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a></li>
+      <li>A. L. Hodgkin, A. F. Huxley (1952): A quantitative description of membrane current
+        and its application to conduction and excitation in nerve. The Journal of Physiology
+        117, 500–544.
+        <a href="https://doi.org/10.1113/jphysiol.1952.sp004764">doi:10.1113/jphysiol.1952.sp004764</a></li>
+      <li>M. L. Hines, N. T. Carnevale (1997): The NEURON Simulation Environment. Neural
+        Computation 9, 1179–1209. 分段计算方法的基础。<a href="https://doi.org/10.1162/neco.1997.9.6.1179">doi:10.1162/neco.1997.9.6.1179</a></li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">模拟</a>
+      &middot; <a href="../legal/impressum.html">法律信息</a>
+      &middot; <a href="../legal/privacy.html">隐私政策</a>
+    </footer>
+
+  </main>
+</body>
+</html>

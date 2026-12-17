@@ -2575,6 +2575,7 @@
           'Neuron': 'Nervenzelle',
           'Legal notice': 'Impressum',
           'Privacy': 'Datenschutz',
+          'Background': 'Hintergrund',
           'Experimental setup with a neuron': 'Versuchsaufbau mit Nervenzelle',
           // Devices
           'Pulse generator': 'Impulsgenerator',
@@ -2632,6 +2633,7 @@
           'Neuron': 'Neurona',
           'Legal notice': 'Aviso legal',
           'Privacy': 'Privacidad',
+          'Background': 'Fundamentos',
           'Experimental setup with a neuron': 'Montaje experimental con una neurona',
           'Pulse generator': 'Estimulador',
           'Pulse duration': 'Duración del pulso',
@@ -2686,6 +2688,7 @@
           'Neuron': 'Neurone',
           'Legal notice': 'Mentions légales',
           'Privacy': 'Confidentialité',
+          'Background': 'Contexte',
           'Experimental setup with a neuron': 'Dispositif expérimental avec un neurone',
           'Pulse generator': 'Stimulateur',
           'Pulse duration': 'Durée d’impulsion',
@@ -2740,6 +2743,7 @@
           'Neuron': '神经元',
           'Legal notice': '法律信息',
           'Privacy': '隐私政策',
+          'Background': '背景知识',
           'Experimental setup with a neuron': '神经元实验装置',
           'Pulse generator': '脉冲发生器',
           'Pulse duration': '脉冲宽度',
@@ -2908,6 +2912,7 @@
           title: translate('Neuron'),
           legalNotice: translate('Legal notice'),
           privacy: translate('Privacy'),
+          background: translate('Background'),
         }, '*');
       }
 

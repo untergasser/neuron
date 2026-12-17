@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal conduction - Neuron</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Language">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en" aria-current="page">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Signal conduction in neurons</h1>
+    <p>
+      This page explains the biology behind the simulation: how a neuron is charged at rest,
+      how an action potential arises and travels on, and how synapses transmit and integrate
+      signals. After that, it describes how the simulation calculates and where it
+      simplifies.
+    </p>
+
+    <h2>Structure of a neuron</h2>
+    <p>
+      A nerve cell (neuron) receives signals through its <strong>dendrites</strong>. The
+      nucleus lies in the <strong>cell body</strong>. The <strong>axon</strong>, which
+      conducts the excitation, begins at the <strong>axon hillock</strong>. Many axons are
+      wrapped in a <strong>myelin sheath</strong>. In the peripheral nervous system it is
+      formed by <strong>Schwann cells</strong>, in the central nervous system by
+      oligodendrocytes. Between two sections of the myelin sheath lies a <strong>node of
+      Ranvier</strong>. At its end, the axon branches into <strong>synaptic
+      terminals</strong>, which are connected to other cells through
+      <strong>synapses</strong>. The signals travel in one direction: from the dendrites
+      through the cell body and the axon to the terminals.
+    </p>
+
+    <h2>Resting potential</h2>
+    <p>
+      At rest, the inside of the cell is negatively charged compared with the outside,
+      usually about <strong>−70 mV</strong>. The reason is the unequal distribution of ions:
+      there is much K⁺ inside and much Na⁺ outside. Through open leak channels the ions can
+      slowly follow their concentration gradients. The membrane is much more permeable to K⁺
+      than to Na⁺. Therefore the outflow of positive K⁺ ions dominates, and a negative charge
+      remains inside. The <strong>sodium-potassium pump</strong> uses ATP to move Na⁺ out
+      and K⁺ in, and so maintains the differences.
+    </p>
+
+    <h2>Action potential</h2>
+    <p>
+      When the voltage at the axon hillock reaches the <strong>threshold</strong> of about
+      <strong>−55 mV</strong>, voltage-gated Na⁺ channels open. The action potential then
+      runs through three phases:
+    </p>
+    <ol>
+      <li>
+        <strong>Depolarization:</strong> Na⁺ flows in, and the voltage rises to about +30 to
+        +40 mV.
+      </li>
+      <li>
+        <strong>Repolarization:</strong> The Na⁺ channels close and cannot open again for a
+        short time; they are inactivated. Voltage-gated K⁺ channels open, K⁺ flows out, and
+        the voltage falls.
+      </li>
+      <li>
+        <strong>Hyperpolarization:</strong> K⁺ keeps flowing out for a short time.
+        Therefore the voltage briefly drops below the resting value before it settles again.
+      </li>
+    </ol>
+    <p>
+      During the <strong>absolute refractory period</strong> no new action potential can
+      arise; during the following <strong>relative refractory period</strong> it is harder
+      to trigger one. Once the threshold is reached, an action potential always runs
+      completely, and below it not at all: it follows the <strong>all-or-none
+      principle</strong>.
+    </p>
+
+    <h2>Conduction</h2>
+    <p>
+      The Na⁺ ions that flow in during an action potential spread inside the axon and
+      depolarize the neighboring part of the membrane. When it reaches the threshold, a new
+      action potential arises there. In this way the excitation travels along the axon.
+      Because the part that was just excited is still refractory, it travels in one
+      direction only.
+    </p>
+    <ul>
+      <li>
+        <strong>Continuous conduction:</strong> In axons without a myelin sheath, the action
+        potential arises anew at every point. This is slow.
+      </li>
+      <li>
+        <strong>Saltatory conduction:</strong> The myelin sheath insulates the axon. Ion
+        channels are only needed at the nodes of Ranvier, and only there does an action
+        potential arise: the excitation “jumps” from node to node. This is faster and saves
+        energy.
+      </li>
+    </ul>
+    <p>The diameter of the axon also affects how fast it conducts.</p>
+
+    <h2>Synapses</h2>
+    <p>
+      When an action potential reaches a synaptic terminal, voltage-gated Ca²⁺ channels open
+      there. The incoming Ca²⁺ makes <strong>synaptic vesicles</strong> fuse with the
+      membrane and release their <strong>neurotransmitter</strong> into the <strong>synaptic
+      cleft</strong>. The transmitter binds to receptors in the membrane of the postsynaptic
+      cell; this opens ion channels there (ligand-gated channels).
+    </p>
+    <ul>
+      <li>
+        At an <strong>excitatory synapse</strong>, positive ions flow in, for example Na⁺
+        when acetylcholine acts at the synapse between nerve and muscle. The membrane is
+        slightly depolarized: an <strong>excitatory postsynaptic potential (EPSP)</strong>.
+      </li>
+      <li>
+        At an <strong>inhibitory synapse</strong>, the transmitter GABA, for example, opens
+        Cl⁻ channels. Cl⁻ flows in, and the membrane is hyperpolarized: an
+        <strong>inhibitory postsynaptic potential (IPSP)</strong>.
+      </li>
+    </ul>
+    <p>
+      Afterwards the transmitter is removed: it diffuses away, is broken down by enzymes
+      (acetylcholine, for example, by acetylcholinesterase) or is taken up again by the
+      synaptic terminal.
+    </p>
+
+    <h2>Integration at the axon hillock</h2>
+    <p>
+      EPSPs and IPSPs are graded: how large they are depends on the strength of the signal.
+      They spread through the dendrites and the cell body and become weaker as they do. At
+      the axon hillock all signals are integrated:
+    </p>
+    <ul>
+      <li>
+        <strong>Spatial summation:</strong> EPSPs from different synapses that arrive at the
+        same time add up.
+      </li>
+      <li>
+        <strong>Temporal summation:</strong> When several signals follow each other quickly
+        at one synapse, they add up as well.
+      </li>
+      <li>IPSPs work against EPSPs and can cancel them out.</li>
+    </ul>
+    <p>
+      Only if the sum reaches the threshold does an action potential arise. A single EPSP
+      is often not enough.
+    </p>
+
+    <h2>The experimental setup</h2>
+    <p>
+      In the simulation, a neuron lies in a dish filled with liquid, the medium. From the
+      left, four axons of other neurons end at its dendrites: three excitatory and one
+      inhibitory. On the right, the cell passes its signals on via synaptic terminals to the
+      dendrites of postsynaptic cells. Two pulse generators stimulate through needles, four
+      oscilloscopes measure the voltage. All devices are connected to the common ground in
+      the medium. The needles can be moved; each pulse generator has three of them.
+    </p>
+
+    <h2>How the simulation calculates</h2>
+    <ul>
+      <li>
+        The fibers are divided into short sections; each section is calculated as one
+        point. The cell body is a single point.
+      </li>
+      <li>
+        Each point has a membrane that stores charge, ion channels for Na⁺ and K⁺ and a
+        small leak current. How the channels respond to the voltage is described by the
+        model of Hodgkin and Huxley (1952). It is based on measurements on the giant axon of
+        the squid.
+      </li>
+      <li>
+        In every very short time step, the simulation calculates the currents of each
+        point: to the neighboring points (the larger the voltage difference, the larger the
+        current), through the ion channels, at the synapses and from the stimulating
+        needles. This gives the voltage in the next time step.
+      </li>
+      <li>
+        Threshold, action potential, refractory period, conduction and summation are not
+        prescribed. They arise from these rules.
+      </li>
+      <li>
+        Under the myelin sheath the membrane has hardly any channels and stores little
+        charge; at the nodes of Ranvier there are many Na⁺ channels. That is why the
+        excitation jumps from node to node. When the checkbox “Myelin sheath” is off, the
+        axon conducts continuously.
+      </li>
+      <li>
+        At a synapse, channels in the postsynaptic membrane open shortly after an action
+        potential arrives. Excitatory synapses shift the voltage towards the threshold,
+        inhibitory ones away from it.
+      </li>
+      <li>
+        The clock shows the simulated time. Slow motion only changes how fast the
+        calculation is played back, not the calculation itself.
+      </li>
+      <li>
+        An oscilloscope shows the voltage at the tip of its needle. The beam runs freely
+        from left to right and starts again on the left when it reaches the right edge.
+      </li>
+    </ul>
+
+    <h2>Simplifications</h2>
+    <ul>
+      <li>
+        The drawing is schematic and not to scale. Lengths and times are chosen so that the
+        processes are easy to see.
+      </li>
+      <li>
+        The voltages are based on textbook values (resting potential −70 mV, threshold
+        about −55 mV); the values of the model are adjusted for this.
+      </li>
+      <li>
+        In real neurons, many inputs often have to come together before the threshold is
+        reached. In the simulation the EPSPs are chosen so large that a few are enough.
+      </li>
+      <li>The cell body is a single point, the fibers are chains of points.</li>
+      <li>
+        The oscilloscopes show the voltage across the membrane, as if the needle were inside
+        the cell. If it only sits in the medium, they show 0 mV. The simulation does not
+        model signals outside the cells.
+      </li>
+      <li>
+        A stimulus acts as a current on the point closest to the needle. Needles that only
+        sit in the medium have no effect.
+      </li>
+      <li>
+        The processes at the synapse are summarized: Ca²⁺, vesicles, path and breakdown of
+        the transmitter only appear as a brief opening of channels after a small delay.
+      </li>
+      <li>
+        The ion concentrations stay the same; the sodium-potassium pump is not calculated
+        separately.
+      </li>
+      <li>
+        The myelin sheath can be switched on and off with a checkbox to compare both kinds
+        of conduction. That is not possible with a real cell.
+      </li>
+      <li>
+        Of the postsynaptic cells, only dendrites are shown; they do not form action
+        potentials themselves.
+      </li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>
+        OpenStax: Biology 2e, 35.1 “Neurons and Glial Cells” and 35.2 “How Neurons
+        Communicate”.
+        <a href="https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells">35.1</a>,
+        <a href="https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate">35.2</a>
+      </li>
+      <li>
+        OpenStax: Anatomy and Physiology 2e, 12.2 “Nervous Tissue”, 12.4 “The Action
+        Potential” and 12.5 “Communication Between Neurons”.
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue">12.2</a>,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">12.4</a>,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">12.5</a>
+      </li>
+      <li>
+        Wikipedia: “Action potential”, section on the refractory period.
+        <a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a>
+      </li>
+      <li>
+        A. L. Hodgkin, A. F. Huxley (1952): A quantitative description of membrane current
+        and its application to conduction and excitation in nerve. The Journal of Physiology
+        117, 500–544.
+        <a href="https://doi.org/10.1113/jphysiol.1952.sp004764">doi:10.1113/jphysiol.1952.sp004764</a>
+      </li>
+      <li>
+        M. L. Hines, N. T. Carnevale (1997): The NEURON Simulation Environment. Neural
+        Computation 9, 1179–1209. Basis for calculating with sections.
+        <a href="https://doi.org/10.1162/neco.1997.9.6.1179">doi:10.1162/neco.1997.9.6.1179</a>
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../legal/impressum.html">Legal notice</a>
+      &middot; <a href="../legal/privacy.html">Privacy</a>
+    </footer>
+
+  </main>
+</body>
+</html>

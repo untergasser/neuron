@@ -28,6 +28,9 @@ Planned address: https://untergasser.github.io/neuron/
 - `neuron.svg`: **single source** for drawing, devices, styles, script and translations
 - `base.css`: look of all HTML pages
 - `legal/impressum.html`, `legal/privacy.html`: legal notice and privacy policy, in German
+- `about/de.html`, `en`, `es`, `fr`, `zh`: background page for upper secondary students
+  (biology of signal conduction, how the simulation calculates, simplifications,
+  sources), one file per language, linked as "Background" in the footer
 
 There is no build step. The SVG is edited directly.
 
@@ -56,6 +59,9 @@ There is no build step. The SVG is edited directly.
    Spanish, French and Chinese are in `TRANSLATIONS` (key = English text). Every new
    visible text and every new `aria-label` needs an entry there in all four languages.
    Texts with little space get `data-max-width`; the script then sets them smaller.
+9. **The background page must match the simulation.** When the model, its
+   simplifications or the controls change, update all five files in `about/` together.
+   Every fact there needs a source in its source list.
 
 ## Design, as decided by the user
 
@@ -213,7 +219,7 @@ postsynaptic cell. Back numbers with sources; never guess them.
 
 ```bash
 xmllint --noout neuron.svg    # without xmllint: python3 -c "import xml.dom.minidom as m; m.parse('neuron.svg')"
-npx html-validate@9 --preset standard index.html legal/*.html
+npx html-validate@9 --preset standard index.html legal/*.html about/*.html
 LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' neuron.svg
 ```
 
