@@ -20,6 +20,7 @@ Planned address: https://untergasser.github.io/neuron/
 | Checkboxes "Labels" and "Myelin sheath" | Measured traces (flat line so far) |
 | Needles movable (mouse, finger, arrow keys), cables follow | Detecting what a needle tip touches |
 | Five languages, preselected from the browser | Have native speakers check the translations |
+| Model points from the shapes, key P shows them | Simulation on these points |
 
 ## Files
 
@@ -31,8 +32,10 @@ Planned address: https://untergasser.github.io/neuron/
 - `about/de.html`, `en`, `es`, `fr`, `zh`: background page for upper secondary students
   (biology of signal conduction, how the simulation calculates, simplifications,
   sources), one file per language, linked as "Background" in the footer
+- `tools/build_model.py`: calculates the group `model` in `neuron.svg` from the drawn
+  shapes (Python 3 with numpy and scipy)
 
-There is no build step. The SVG is edited directly.
+There is no build step. The SVG is edited directly; only the group `model` is generated.
 
 ## Fixed rules
 
@@ -112,7 +115,15 @@ it. Inside a device, coordinates count from its top left corner.
 
 Main groups from back to front: `background`, `dish`, `medium`, `ground`, `neurons`,
 `myelin_sheath`, `labels_myelin`, `labels_general`, `devices`, `control_box`, `needles`,
-`cables`, `confirm`. Overview in the header comment of the file.
+`cables`, `model`, `model_points`, `confirm`. Overview in the header comment of the file.
+
+**Model of the simulation:** the invisible group `model` holds the center lines of all
+neurons, one polyline per branch, calculated from the drawn shapes (skeleton of each shape,
+cell body as the largest circle inside `cell`, kinds of the main axon from the masks of the
+Schwann cells). Branches that share an end point are connected; ends at the edge of
+`model_soma` belong to the single cell body point. After changing a neuron or a Schwann
+cell, run `python3 tools/build_model.py`; never edit the group by hand. The key P shows
+the points (`model_points`): about 610 points, 16 units apart.
 
 ID patterns (n = device number, k = generator 1 or 2):
 
@@ -141,6 +152,8 @@ ID patterns (n = device number, k = generator 1 or 2):
 - `pulseLine()` is only a preview: the first pulse always starts after one division.
   Replace it with the real pulses later.
 - `needles`: all needles with `x`, `y` (tip) and `angle`, always up to date.
+- `buildModel()` returns the points (`x`, `y`, `kind`) and links of the model; the
+  simulation will build on it. `POINT_DISTANCE` sets the spacing of the points.
 - Output texts that the script creates via `translate('English text')`.
 
 ## Geometry for the animation
