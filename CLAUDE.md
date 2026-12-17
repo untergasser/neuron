@@ -8,19 +8,21 @@ Planned address: https://untergasser.github.io/neuron/
 ## Status (2026-12-17)
 
 - Drawing, devices, control box, legal notice and privacy policy are done.
-- **The actual simulation is still missing.** It is the next step.
+- The simulation is built in four steps: 1. calculation, stimulus and voltage colors
+  (done), 2. synapses, 3. oscilloscopes, 4. myelin sheath and tuning, then `about/`.
 - On GitHub the repository last contained only `LICENSE`; GitHub Pages was not set up yet.
 
 | Works | Still missing |
 |---|---|
-| Controls of all devices (steps with − and +) | Effect of the controls on the cell |
-| Clock with play, pause, stop and slow motion | Action potentials, EPSP, IPSP, animation |
-| Buttons "Pulse 1/2": still picture of the pulses | Running pulses that match the experiment time |
-| Single pulse: button (200 ms) and pulse icon light up | Triggering a stimulus |
-| Checkboxes "Labels" and "Myelin sheath" | Measured traces (flat line so far) |
-| Needles movable (mouse, finger, arrow keys), cables follow | Detecting what a needle tip touches |
+| Controls of all devices (steps with − and +) | Effect of the oscilloscope controls |
+| Clock with play, pause, stop and slow motion | Synapses: EPSP, IPSP, transmission (step 2) |
+| Action potentials on the model points (Hodgkin-Huxley) | Measured traces, flat so far (step 3) |
+| Single pulse and pulse train stimulate what a needle touches | Running pulse traces (step 3) |
+| Key F colors the cells by their voltage | Myelin sheath acting on conduction (step 4) |
+| Checkboxes "Labels" and "Myelin sheath" (drawing only) | |
+| Needles movable (mouse, finger, arrow keys), cables follow | |
 | Five languages, preselected from the browser | Have native speakers check the translations |
-| Model points from the shapes, key P shows them | Simulation on these points |
+| Model points from the shapes, key P shows them | |
 
 ## Files
 
@@ -114,8 +116,9 @@ Coordinates: x 0 to 2236, y −620 to 976. The dish starts at y = 0, the devices
 it. Inside a device, coordinates count from its top left corner.
 
 Main groups from back to front: `background`, `dish`, `medium`, `ground`, `neurons`,
-`myelin_sheath`, `labels_myelin`, `labels_general`, `devices`, `control_box`, `needles`,
-`cables`, `model`, `model_points`, `confirm`. Overview in the header comment of the file.
+`voltage_colors`, `myelin_sheath`, `labels_myelin`, `labels_general`, `devices`,
+`control_box`, `needles`, `cables`, `model`, `model_points`, `confirm`. Overview in the
+header comment of the file.
 
 **Model of the simulation:** the invisible group `model` holds the center lines of all
 neurons, one polyline per branch, calculated from the drawn shapes (skeleton of each shape,
@@ -141,19 +144,25 @@ ID patterns (n = device number, k = generator 1 or 2):
 
 - Current value of a control: `controlValue('generator_1_pulse_duration')` (stored in
   `data-value`). Steps and units: constant `CONTROLS`.
-- `drawFrame(now)` runs on every frame while play is active. **This is where the
-  simulation goes.** `time` is the experiment time in ms, `slowMotion` the factor.
-- Per frame, the real time advances by at most 100 ms (protection for background tabs).
-- `playback('stop')` sets `time` to 0. That is also where the cell must later return to
-  rest.
+- `drawFrame(now)` runs on every frame while play is active: `simulate()` calculates up
+  to the new time, `drawVoltages()` shows the colors. `time` is the clock in ms,
+  `cell.time` the time the calculation reached (up to one `STEP` ahead), `slowMotion`
+  the factor.
+- Per frame, the real time advances by at most 100 ms (protection for background tabs),
+  and the calculation takes at most `COMPUTE_BUDGET` ms; on a slow computer the clock lags.
+- `playback('stop')` sets `time` to 0 and calls `restartSimulation()`: cell at rest,
+  single pulses forgotten, pulse trains that are on begin again at 0.
 - `resetAll()` uses the initial state from the SVG (`initial`). Add new controls there.
-- On/off of the generators is the `aria-pressed` of `generator_n_power`, so far without
-  effect on pulses and cell.
+- On/off of the generators is the `aria-pressed` of `generator_n_power`.
 - `pulseLine()` is only a preview: the first pulse always starts after one division.
   Replace it with the real pulses later.
 - `needles`: all needles with `x`, `y` (tip) and `angle`, always up to date.
-- `buildModel()` returns the points (`x`, `y`, `kind`) and links of the model; the
-  simulation will build on it. `POINT_DISTANCE` sets the spacing of the points.
+  `touchedPoint(needle)` gives the model point it touches, -1 in the medium.
+- `buildModel()` returns the points (`x`, `y`, `kind`, `shape`; the cell body also
+  `radius`) and the links (`a`, `b`, `diameter`). `POINT_DISTANCE` sets the spacing.
+- `createCell(model)` prepares the calculation, `stepCell(cell)` calculates one `STEP`
+  (0.05 ms) with the currents in `cell.current`. The engine section uses no DOM; it can be
+  tested in Node.
 - Output texts that the script creates via `translate('English text')`.
 
 ## Geometry for the animation
@@ -211,17 +220,31 @@ units long. The cable must keep the form `M socket C point 1, point 2, handle en
 point 1 straight below the socket, point 2 in line with the needle. The script reads the
 cable shape from it and keeps it in the same proportion when the needle is moved.
 
-## Open decisions: clarify with the user before the simulation
+## Simulation, as decided by the user
 
-1. **When does a needle stimulate or measure?** The user decides which axons are
-   stimulated by placing the needles. The simulation must derive from the position of
-   the tip what it touches, for example via the distance to the center lines above.
-   Open: the threshold distance, and what a needle does that only sits in the medium.
-2. **Kind of simulation:** illustrative with typical curve shapes (recommended) or
-   computed, for example with Hodgkin-Huxley?
-3. **Color of the salmon axon:** yellow or light blue, so that red clearly means
+- Didactic, not precise: Hodgkin-Huxley (1952) as the basis, values chosen so that the
+  effects show. Voltages 5 mV lower than in the paper: rest −70 mV, rates of 6.3 °C.
+- Fibers are chains of points, the cell body is a single point (same voltage everywhere).
+  Dendrites are passive; an EPSP becomes weaker with distance.
+- A needle acts if its tip lies in a drawn neuron or at most 3 units from it (`TOUCH`),
+  then on the nearest point of that shape. In the medium a generator has no effect and an
+  oscilloscope shows 0 mV.
+- The needle current grows with the voltage setting and the thickness of what it touches,
+  so that the threshold is similar everywhere (1 ms: about 30 to 45 mV, 70 mV is enough).
+- Key F colors the cells by voltage, hidden at the start: grey rest, yellow threshold,
+  orange action potential, blue below rest.
+- The checkbox "Myelin sheath" will change the conduction (step 4); off at the start.
+- Oscilloscopes run freely; resting potential −70 mV two divisions above the bottom edge;
+  the pulses as thin strips at the bottom.
+
+## Still open: clarify with the user
+
+1. **Color of the salmon axon:** yellow or light blue, so that red clearly means
    inhibition?
-4. **Microseconds in the clock?** At 10000× the millisecond only changes every 10 seconds.
+2. **Microseconds in the clock?** At 10000× the millisecond only changes every 10 seconds.
+3. **Slow motion at the start** is 1×: an action potential (about 2 ms) is then too fast
+   to see.
+4. A single pulse fired while the clock stands starts as soon as the clock runs.
 
 Obvious learning goals: threshold and all-or-nothing, spatial and temporal summation,
 integration of EPSP and IPSP, refractory period, saltatory conduction (travel time
@@ -239,8 +262,9 @@ LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' neuron.svg
 The line length counts bytes: a Chinese character counts three times.
 
 Then test in the browser, **by double-click and via a web server**
-(`python3 -m http.server`): controls, single pulse, on/off, pulse buttons,
-play/pause/stop, reset with confirmation (also Escape), slow motion, both checkboxes,
+(`python3 -m http.server`): controls, single pulse (with key F the excitation runs along
+the axon), on/off, pulse buttons, play/pause/stop, reset with confirmation (also
+Escape), slow motion, both checkboxes, keys P and F (not with Ctrl),
 dragging needles (also with arrow keys), all five languages including title and footer,
 keyboard use with Tab and space, print view. No errors may appear in the console.
 

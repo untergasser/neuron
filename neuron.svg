@@ -19,6 +19,7 @@
       axons_left                     axon_top, axon_middle, axon_bottom,
                                      axon_inhibitory
       dendrites_right                dendrite_top, dendrite_bottom
+    voltage_colors                 cells colored by their voltage, by the script (key F)
     myelin_sheath                  schwann_cell_1 to schwann_cell_4
     labels_myelin                  label_myelin_sheath, label_node, ...
     labels_general                 label_ground, label_dendrites, label_nucleus, ...
@@ -459,6 +460,14 @@
     }
     #model_points .kind-soma {
       fill: #d64545;
+    }
+
+    /* Cells colored by their voltage (key F) */
+    #voltage_colors {
+      pointer-events: none;
+    }
+    #voltage_colors line {
+      stroke-linecap: round;
     }
 
   </style>
@@ -1086,6 +1095,10 @@
     </g>
 
   </g>
+
+
+  <!-- ===== Voltage colors: the key F shows them, the script draws them ===== -->
+  <g id="voltage_colors" display="none" />
 
 
   <!-- ===== Myelin sheath: four Schwann cells, from left to right =====
@@ -2393,9 +2406,10 @@
       const FLASH_DURATION = 200;     // ms that the lightning button stays blue
       const flashTimers = new Map();  // button: timer that switches it off again
 
-      /** Fires a single pulse. So far only the button and the pulse icon light up. */
+      /** Fires a single pulse; the button and the pulse icon light up. */
       function fireSinglePulse(button) {
         if (button.getAttribute('aria-disabled') === 'true') return;
+        startSinglePulse(Number(button.id.split('_')[1]));
         const pulseIcon = button.parentNode.querySelector('.pulse-icon');
         pulseIcon.classList.add('active');
         setTimeout(() => pulseIcon.classList.remove('active'), 250);
@@ -2460,10 +2474,11 @@
         drawPulseTraces();
       }
 
-      /** Switches the pulse train of a generator on or off. No effect yet. */
+      /** Switches the pulse train of a generator on or off. */
       function togglePower(button) {
         const on = button.getAttribute('aria-pressed') === 'true';
         button.setAttribute('aria-pressed', on ? 'false' : 'true');
+        startPulseTrain(Number(button.id.split('_')[1]), !on);
       }
 
 
@@ -2487,19 +2502,20 @@
           h + ':' + digits(m, 2) + ':' + digits(s, 2) + ' ' + digits(ms, 3);
       }
 
-      /** Runs on every screen frame. This is where the simulation will go. */
+      /** Runs on every screen frame: calculates up to the new time and shows it. */
       function drawFrame(now) {
         if (lastFrame !== null) {
           // At most 100 ms: in a background tab the time therefore stands still
           const elapsed = Math.min(now - lastFrame, 100);
-          time += elapsed / slowMotion;
+          time = simulate(time + elapsed / slowMotion);
           showTime(time);
+          drawVoltages();
         }
         lastFrame = now;
         nextFrame = requestAnimationFrame(drawFrame);
       }
 
-      /** Switches between 'play', 'pause' and 'stop' (stop sets the time to zero). */
+      /** Switches between 'play', 'pause' and 'stop' (stop: time zero, cell at rest). */
       function playback(newState) {
         if (newState === state) return;
         if (newState === 'pause' && state === 'stop') return;
@@ -2511,6 +2527,7 @@
         if (newState === 'stop') {
           time = 0;
           showTime(time);
+          restartSimulation();
         }
 
         document.querySelectorAll('#playback .symbol').forEach((symbol) => {
@@ -2755,6 +2772,7 @@
         });
         showLayers();
         needles.forEach((needle) => placeNeedle(needle, needle.initial.x, needle.initial.y));
+        restartSimulation();          // also forgets a single pulse fired while stopped
       }
 
       // Confirmation inside the picture instead of confirm(): Chrome blocks confirm() in
@@ -2838,15 +2856,15 @@
 
       /** Points and links of the model, built from the center lines in the group "model". */
       function buildModel() {
-        const points = [];            // { x, y, kind }
-        const links = [];             // pairs of point numbers
+        const points = [];            // { x, y, kind, shape }; the cell body also has a radius
+        const links = [];             // { a, b, diameter }: two point numbers, fiber diameter
         const atPosition = new Map(); // "x y": point number, so that branches meet in one point
 
-        function addPoint(x, y, kind) {
+        function addPoint(x, y, kind, shape) {
           const key = Math.round(x) + ' ' + Math.round(y);
           if (!atPosition.has(key)) {
             atPosition.set(key, points.length);
-            points.push({ x, y, kind });
+            points.push({ x, y, kind, shape });
           }
           return atPosition.get(key);
         }
@@ -2856,23 +2874,27 @@
         const somaX = Number(soma.getAttribute('cx'));
         const somaY = Number(soma.getAttribute('cy'));
         const somaRadius = Number(soma.getAttribute('r'));
-        const somaPoint = addPoint(somaX, somaY, 'soma');
+        const somaPoint = addPoint(somaX, somaY, 'soma', 'cell');
+        points[somaPoint].radius = somaRadius;
         const atSoma = (point) => Math.hypot(point.x - somaX, point.y - somaY) <= somaRadius + 4;
 
         document.querySelectorAll('#model path').forEach((path) => {
+          const kind = path.dataset.kind;
+          const shape = path.parentNode.dataset.shape;
+          const diameter = Number(path.dataset.diameter);
           const corners = numbersIn(path, 'd');
           let length = 0;
           for (let i = 2; i < corners.length; i += 2) {
             length += Math.hypot(corners[i] - corners[i - 2], corners[i + 1] - corners[i - 1]);
           }
           const along = pointsAlong(corners, Math.max(1, Math.round(length / POINT_DISTANCE)));
-          const numbers = along.map((point) => addPoint(point.x, point.y, path.dataset.kind));
+          const numbers = along.map((point) => addPoint(point.x, point.y, kind, shape));
           for (let i = 1; i < numbers.length; i++) {
-            links.push([numbers[i - 1], numbers[i]]);
+            links.push({ a: numbers[i - 1], b: numbers[i], diameter });
           }
           const last = along.length - 1;
-          if (atSoma(along[0])) links.push([numbers[0], somaPoint]);
-          if (atSoma(along[last])) links.push([numbers[last], somaPoint]);
+          if (atSoma(along[0])) links.push({ a: numbers[0], b: somaPoint, diameter });
+          if (atSoma(along[last])) links.push({ a: numbers[last], b: somaPoint, diameter });
         });
         return { points, links };
       }
@@ -2880,7 +2902,7 @@
       /** Draws the model into the group "model_points": links first, points on top. */
       function drawModel(model) {
         const layer = byId('model_points');
-        model.links.forEach(([a, b]) => {
+        model.links.forEach(({ a, b }) => {
           const line = document.createElementNS(SVG_NS, 'line');
           line.setAttribute('x1', toTenths(model.points[a].x));
           line.setAttribute('y1', toTenths(model.points[a].y));
@@ -2904,10 +2926,609 @@
         if (event.key !== 'p' && event.key !== 'P') return;
         if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
         if (!modelDrawn) {
-          drawModel(buildModel());
+          drawModel(model);
           modelDrawn = true;
         }
         showGroup('model_points', byId('model_points').getAttribute('display') === 'none');
+      });
+
+
+      // ----- Simulation: the membrane voltage at every point of the model -----
+
+      // Membrane after Hodgkin and Huxley (1952). All voltages are 5 mV lower than in the
+      // paper, so that the resting potential is -70 mV as in school books.
+      const REST = -70;               // mV
+      const SHIFT = -5;               // mV from the paper (rest at -65 mV) to here
+      const SODIUM_REVERSAL = 50 + SHIFT;       // mV
+      const POTASSIUM_REVERSAL = -77 + SHIFT;   // mV
+      const CAPACITY = 1;             // µF/cm² of membrane
+      const LEAK = 0.3;               // mS/cm²; its reversal is set so that every point rests
+      const CHANNELS = {              // mS/cm² of sodium and potassium channels
+        soma: { sodium: 120, potassium: 36 },
+        hillock: { sodium: 120, potassium: 36 },
+        axon: { sodium: 120, potassium: 36 },
+        myelinated: { sodium: 120, potassium: 36 },   // the myelin sheath does not act yet
+        node: { sodium: 120, potassium: 36 },
+        dendrite: { sodium: 0, potassium: 0 },        // passive: no action potentials
+      };
+      const STEP = 0.05;              // ms of experiment time per calculation step
+      const AXIAL = 1000;             // conductance along the fibers: sets the speed
+      const PULSE_CURRENT = 3;        // µA/cm² per mV that is set at the pulse generator
+
+      /** x / (1 - e^(-x / scale)), also for x = 0. */
+      function softRamp(x, scale) {
+        if (Math.abs(x) < 1e-6) return scale + x / 2;
+        return x / (1 - Math.exp(-x / scale));
+      }
+
+      // Rates per ms at which the gates m, h (sodium) and n (potassium) open and close,
+      // for the voltage u of the paper, as measured at 6.3 °C
+      const GATES = {
+        m: {
+          opening: (u) => 0.1 * softRamp(u + 40, 10),
+          closing: (u) => 4 * Math.exp(-(u + 65) / 18),
+        },
+        h: {
+          opening: (u) => 0.07 * Math.exp(-(u + 65) / 20),
+          closing: (u) => 1 / (1 + Math.exp(-(u + 35) / 10)),
+        },
+        n: {
+          opening: (u) => 0.01 * softRamp(u + 55, 10),
+          closing: (u) => 0.125 * Math.exp(-(u + 65) / 80),
+        },
+      };
+
+      // Tables over the voltage, so that a step needs no exponential functions
+      const TABLE_START = -150;       // mV
+      const TABLE_RESOLUTION = 0.1;   // mV
+      const TABLE_SIZE = 2501;        // up to +100 mV
+
+      /** Per voltage: the value a gate moves towards, and the share of the way left after
+          one step. */
+      function gateTable(gate) {
+        const target = new Float64Array(TABLE_SIZE);
+        const remaining = new Float64Array(TABLE_SIZE);
+        for (let i = 0; i < TABLE_SIZE; i++) {
+          const u = TABLE_START + i * TABLE_RESOLUTION - SHIFT;
+          const opening = gate.opening(u);
+          const closing = gate.closing(u);
+          target[i] = opening / (opening + closing);
+          remaining[i] = Math.exp(-STEP * (opening + closing));
+        }
+        return { target, remaining };
+      }
+
+      const TABLES = {
+        m: gateTable(GATES.m),
+        h: gateTable(GATES.h),
+        n: gateTable(GATES.n),
+      };
+
+      /** Position of a voltage in the tables, between 0 and the last but one entry. */
+      function tablePosition(voltage) {
+        const position = (voltage - TABLE_START) / TABLE_RESOLUTION;
+        return Math.min(Math.max(position, 0), TABLE_SIZE - 1.001);
+      }
+
+      /** The gate after one step, from the tables between the entries i and i + 1. */
+      function moveGate(target, remaining, value, i, share) {
+        const goal = target[i] + (target[i + 1] - target[i]) * share;
+        const rest = remaining[i] + (remaining[i + 1] - remaining[i]) * share;
+        return goal + (value - goal) * rest;
+      }
+
+      /** Value of a gate that has stood long at this voltage. */
+      function steadyGate(table, voltage) {
+        const position = tablePosition(voltage);
+        const i = Math.floor(position);
+        const share = position - i;
+        return table.target[i] + (table.target[i + 1] - table.target[i]) * share;
+      }
+
+      /** Everything the calculation needs about the cell, built from the model. Fibers are
+          cylinders, the cell body is a sphere. All amounts are per point, so they contain
+          its membrane area (units²). */
+      function createCell(model) {
+        const points = model.points;
+        const count = points.length;
+        const cell = {
+          count,
+          steps: 0,                             // calculated since the start
+          time: 0,                              // ms, reached by the calculation
+          voltage: new Float64Array(count),     // mV
+          previous: new Float64Array(count),    // mV one step earlier, to draw in between
+          m: new Float64Array(count),
+          h: new Float64Array(count),
+          n: new Float64Array(count),
+          area: new Float64Array(count),
+          needleArea: new Float64Array(count),  // membrane a needle reaches, see below
+          capacity: new Float64Array(count),
+          sodiumChannels: new Float64Array(count),     // conductance when all are open
+          potassiumChannels: new Float64Array(count),
+          leak: new Float64Array(count),
+          leakReversal: new Float64Array(count),
+          current: new Float64Array(count),     // from the needles in the coming step
+          active: null,                         // points with channels, see below
+          order: [],                            // every point after its parent
+          parent: new Int32Array(count).fill(-1),
+          toParent: new Float64Array(count),    // conductance of the link to the parent
+          linked: new Float64Array(count),      // sum of the conductances of all links
+          diagonal: new Float64Array(count),    // equations of one step
+          right: new Float64Array(count),
+        };
+
+        // Membrane area: half of each link belongs to each end. Links to the cell body
+        // have no membrane of their own; the body counts as a whole.
+        const isSoma = (i) => points[i].kind === 'soma';
+        const neighbors = points.map(() => []);
+        model.links.forEach(({ a, b, diameter }) => {
+          if (a === b) return;
+          let length = Math.hypot(points[a].x - points[b].x, points[a].y - points[b].y);
+          if (isSoma(a) || isSoma(b)) {
+            length = POINT_DISTANCE / 2;        // no resistance inside the cell body
+          } else {
+            cell.area[a] += Math.PI * diameter * length / 2;
+            cell.area[b] += Math.PI * diameter * length / 2;
+          }
+          const conductance = AXIAL * diameter * diameter / length;
+          // The current of a needle grows with the thickness of what it touches, so that
+          // the threshold is similar everywhere and independent of the point distance
+          const reach = Math.PI * diameter * POINT_DISTANCE;
+          cell.needleArea[a] = Math.max(cell.needleArea[a], reach);
+          cell.needleArea[b] = Math.max(cell.needleArea[b], reach);
+          neighbors[a].push({ point: b, conductance });
+          neighbors[b].push({ point: a, conductance });
+        });
+        points.forEach((point, i) => {
+          if (!isSoma(i)) return;
+          cell.area[i] = 4 * Math.PI * point.radius * point.radius;
+          cell.needleArea[i] = Math.PI * 2 * point.radius * POINT_DISTANCE;
+        });
+
+        // Order for solving: a tree from a root in each connected part
+        const visited = new Uint8Array(count);
+        for (let root = 0; root < count; root++) {
+          if (visited[root]) continue;
+          visited[root] = 1;
+          cell.order.push(root);
+          for (let next = cell.order.length - 1; next < cell.order.length; next++) {
+            const i = cell.order[next];
+            neighbors[i].forEach(({ point, conductance }) => {
+              if (visited[point]) return;       // the parent; the model has no rings
+              visited[point] = 1;
+              cell.parent[point] = i;
+              cell.toParent[point] = conductance;
+              cell.linked[point] += conductance;
+              cell.linked[i] += conductance;
+              cell.order.push(point);
+            });
+          }
+        }
+
+        // Channels; the leak reversal makes the resting potential exactly REST
+        const active = [];
+        const m = steadyGate(TABLES.m, REST);
+        const h = steadyGate(TABLES.h, REST);
+        const n = steadyGate(TABLES.n, REST);
+        points.forEach((point, i) => {
+          const area = cell.area[i];
+          const channels = CHANNELS[point.kind];
+          cell.capacity[i] = CAPACITY * area;
+          cell.sodiumChannels[i] = channels.sodium * area;
+          cell.potassiumChannels[i] = channels.potassium * area;
+          cell.leak[i] = LEAK * area;
+          if (channels.sodium > 0 || channels.potassium > 0) active.push(i);
+          const sodium = channels.sodium * m * m * m * h * (REST - SODIUM_REVERSAL);
+          const potassium = channels.potassium * n * n * n * n * (REST - POTASSIUM_REVERSAL);
+          cell.leakReversal[i] = REST + (sodium + potassium) / LEAK;
+        });
+        cell.active = Int32Array.from(active);
+        restCell(cell);
+        return cell;
+      }
+
+      /** Back to rest: voltage and gates as after a long time without stimulus. */
+      function restCell(cell) {
+        cell.steps = 0;
+        cell.time = 0;
+        cell.voltage.fill(REST);
+        cell.previous.fill(REST);
+        cell.m.fill(steadyGate(TABLES.m, REST));
+        cell.h.fill(steadyGate(TABLES.h, REST));
+        cell.n.fill(steadyGate(TABLES.n, REST));
+        cell.current.fill(0);
+      }
+
+      /** One calculation step with the currents in cell.current (µA, positive = into the
+          cell). Gates: exponential step; voltage: implicit step, solved along the tree
+          (Hines 1984). */
+      function stepCell(cell) {
+        const { count, voltage, previous, m, h, n, active, order, parent, toParent } = cell;
+        const { sodiumChannels, potassiumChannels, capacity, leak, leakReversal } = cell;
+        const { linked, current, diagonal, right } = cell;
+        const { m: mTable, h: hTable, n: nTable } = TABLES;
+
+        for (let k = 0; k < active.length; k++) {
+          const i = active[k];
+          const position = tablePosition(voltage[i]);
+          const entry = Math.floor(position);
+          const share = position - entry;
+          m[i] = moveGate(mTable.target, mTable.remaining, m[i], entry, share);
+          h[i] = moveGate(hTable.target, hTable.remaining, h[i], entry, share);
+          n[i] = moveGate(nTable.target, nTable.remaining, n[i], entry, share);
+        }
+
+        for (let i = 0; i < count; i++) {
+          const sodium = sodiumChannels[i] * m[i] * m[i] * m[i] * h[i];
+          const potassium = potassiumChannels[i] * n[i] * n[i] * n[i] * n[i];
+          const charge = capacity[i] / STEP;
+          diagonal[i] = charge + sodium + potassium + leak[i] + linked[i];
+          right[i] = charge * voltage[i] + current[i]
+            + sodium * SODIUM_REVERSAL + potassium * POTASSIUM_REVERSAL
+            + leak[i] * leakReversal[i];
+        }
+
+        // From the leaves to the roots: remove each point from the equation of its parent
+        for (let k = count - 1; k > 0; k--) {
+          const i = order[k];
+          const p = parent[i];
+          if (p < 0) continue;
+          diagonal[p] -= toParent[i] * toParent[i] / diagonal[i];
+          right[p] += toParent[i] * right[i] / diagonal[i];
+        }
+
+        // From the roots to the leaves: each voltage from that of its parent
+        previous.set(voltage);
+        for (let k = 0; k < count; k++) {
+          const i = order[k];
+          const p = parent[i];
+          let total = right[i];
+          if (p >= 0) total += toParent[i] * voltage[p];
+          voltage[i] = total / diagonal[i];
+        }
+        cell.steps += 1;
+        cell.time = cell.steps * STEP;
+      }
+
+
+
+
+      // ----- Simulation in the experiment: pulses, needles, time and colors -----
+
+      const model = buildModel();
+      const cell = createCell(model);
+      const COMPUTE_BUDGET = 12;      // ms of computing time per screen frame at most
+      const TOUCH = 3;                // drawing units: a needle this close touches a cell
+
+      // Drawn shapes of the neurons, and the points of the model in each of them
+      const neuronShapes = Array.from(document.querySelectorAll('#model g[data-shape]'),
+        (group) => byId(group.dataset.shape));
+      const pointsOfShape = new Map();
+      model.points.forEach((point, i) => {
+        if (!pointsOfShape.has(point.shape)) pointsOfShape.set(point.shape, []);
+        pointsOfShape.get(point.shape).push(i);
+      });
+
+      // The needle tip and eight points around it at the distance TOUCH
+      const TOUCH_OFFSETS = [[0, 0]];
+      for (let k = 0; k < 8; k++) {
+        const angle = k * Math.PI / 4;
+        TOUCH_OFFSETS.push([TOUCH * Math.cos(angle), TOUCH * Math.sin(angle)]);
+      }
+
+      /** True if the shape contains the tip or one of the points around it. */
+      function touchesShape(shape, x, y) {
+        return TOUCH_OFFSETS.some(([dx, dy]) =>
+          shape.isPointInFill(new DOMPoint(x + dx, y + dy)));
+      }
+
+      /** Number of the model point that a needle touches, -1 if its tip is in the medium.
+          Inside a shape it is the nearest point of that shape; the cell body counts from
+          its edge. The result is kept until the needle moves. */
+      function touchedPoint(needle) {
+        const known = needle.touched;
+        if (known && known.x === needle.x && known.y === needle.y) return known.point;
+        let best = -1;
+        let bestDistance = Infinity;
+        neuronShapes.forEach((shape) => {
+          if (!touchesShape(shape, needle.x, needle.y)) return;
+          pointsOfShape.get(shape.id).forEach((i) => {
+            const point = model.points[i];
+            let distance = Math.hypot(point.x - needle.x, point.y - needle.y);
+            if (point.kind === 'soma') distance = Math.max(distance - point.radius, 0);
+            if (distance < bestDistance) {
+              bestDistance = distance;
+              best = i;
+            }
+          });
+        });
+        needle.touched = { x: needle.x, y: needle.y, point: best };
+        return best;
+      }
+
+      // Per pulse generator: its needles, and in ms of experiment time the start of the
+      // last single pulse and the start of the pulse train (null: none)
+      const generators = [1, 2].map((number) => ({
+        number,
+        needles: needles.filter((needle) => {
+          const match = needle.element.id.match(/^needle_generator_(\d+)/);
+          return match !== null && Number(match[1]) === number;
+        }),
+        singleStart: null,
+        trainStart: null,
+      }));
+
+      /** Settings of a pulse generator and the points its needles touch; read once per
+          frame. */
+      function generatorSettings(generator) {
+        const id = 'generator_' + generator.number;
+        const points = [];
+        generator.needles.forEach((needle) => {
+          const point = touchedPoint(needle);
+          if (point >= 0) points.push(point);
+        });
+        return {
+          voltage: controlValue(id + '_voltage'),
+          duration: controlValue(id + '_pulse_duration'),
+          gap: controlValue(id + '_pulse_gap'),
+          on: byId(id + '_power').getAttribute('aria-pressed') === 'true',
+          points,
+        };
+      }
+
+      /** Share of the step from t to t + STEP that lies inside a pulse from start on. */
+      function overlap(t, start, duration) {
+        const inside = Math.min(t + STEP, start + duration) - Math.max(t, start);
+        return Math.max(inside, 0) / STEP;
+      }
+
+      /** Share of the step from t on in which the generator sends a pulse: 0 to 1. */
+      function pulseShare(generator, settings, t) {
+        const { duration, gap } = settings;
+        if (duration === 0) return 0;
+        let share = 0;
+        if (generator.singleStart !== null) {
+          share += overlap(t, generator.singleStart, duration);
+        }
+        if (settings.on && gap > 0 && generator.trainStart !== null) {
+          // Pulse, gap, pulse, ... from the moment the generator was switched on
+          const period = duration + gap;
+          const current = Math.floor((t - generator.trainStart) / period);
+          for (let k = Math.max(current, 0); k <= current + 1; k++) {
+            share += overlap(t, generator.trainStart + k * period, duration);
+          }
+        }
+        return Math.min(share, 1);
+      }
+
+      /** Calculates until the experiment time reaches target, but for COMPUTE_BUDGET at
+          most. Returns the time reached: on a slow computer the clock lags behind. */
+      function simulate(target) {
+        const settings = generators.map(generatorSettings);
+        const deadline = performance.now() + COMPUTE_BUDGET;
+        while (cell.time < target) {
+          if (performance.now() > deadline) return cell.time;
+          cell.current.fill(0);
+          generators.forEach((generator, k) => {
+            const { voltage, points } = settings[k];
+            const share = pulseShare(generator, settings[k], cell.time);
+            if (share === 0) return;
+            points.forEach((point) => {
+              cell.current[point] += PULSE_CURRENT * voltage * cell.needleArea[point] * share;
+            });
+          });
+          stepCell(cell);
+        }
+        return target;
+      }
+
+      /** A single pulse starts now; while the clock stands, as soon as it runs. */
+      function startSinglePulse(number) {
+        generators[number - 1].singleStart = cell.time;
+      }
+
+      /** The pulse train starts now, or stops. */
+      function startPulseTrain(number, on) {
+        generators[number - 1].trainStart = on ? cell.time : null;
+      }
+
+      /** Back to the start: the cell rests, single pulses are forgotten, and pulse trains
+          that are switched on begin anew at time 0. */
+      function restartSimulation() {
+        restCell(cell);
+        generators.forEach((generator) => {
+          generator.singleStart = null;
+          if (generator.trainStart !== null) generator.trainStart = 0;
+        });
+        drawVoltages();
+      }
+
+      // Colors of the membrane voltage; in between, the colors are mixed
+      const VOLTAGE_COLORS = [
+        { voltage: -90, color: [43, 89, 195] },     // blue: below the resting potential
+        { voltage: -70, color: [190, 198, 206] },   // grey: resting potential
+        { voltage: -55, color: [246, 215, 67] },    // yellow: threshold
+        { voltage: 30, color: [255, 122, 0] },      // orange: action potential
+      ];
+      const COLOR_MARGIN = 2;         // units: the colors reach this far over the outline
+      const WIDTH_STEP = 2;           // units: steps when measuring the width of the drawing
+      const WIDTH_LIMIT = 60;         // units: at most this far
+      const FADE = { left: [115, 190], right: [2040, 2123] };   // as the drawing fades out
+
+      /** Color of a voltage as "rgb(r, g, b)". */
+      function voltageColor(voltage) {
+        let upper = 1;
+        while (upper < VOLTAGE_COLORS.length - 1 && voltage > VOLTAGE_COLORS[upper].voltage) {
+          upper++;
+        }
+        const below = VOLTAGE_COLORS[upper - 1];
+        const above = VOLTAGE_COLORS[upper];
+        const position = (voltage - below.voltage) / (above.voltage - below.voltage);
+        const share = Math.min(Math.max(position, 0), 1);
+        const mixed = below.color.map((value, k) =>
+          Math.round(value + (above.color[k] - value) * share));
+        return 'rgb(' + mixed.join(', ') + ')';
+      }
+
+      /** Distance from a point inside a shape to its edge, in the direction (dx, dy). */
+      function distanceToEdge(shape, x, y, dx, dy) {
+        let distance = 0;
+        while (distance < WIDTH_LIMIT) {
+          const next = distance + WIDTH_STEP;
+          if (!shape.isPointInFill(new DOMPoint(x + dx * next, y + dy * next))) break;
+          distance = next;
+        }
+        return distance + WIDTH_STEP;  // the edge lies within the next step
+      }
+
+      /** A new element of the SVG with these attributes. */
+      function newElement(name, attributes) {
+        const element = document.createElementNS(SVG_NS, name);
+        Object.entries(attributes).forEach(([key, value]) => {
+          element.setAttribute(key, value);
+        });
+        return element;
+      }
+
+      const colored = [];             // { element, paint, a, b, shown }: colored parts
+
+      /** Builds the colored areas: the cell body as a circle, one band per link, a circle
+          at the end of each fiber. Each is as wide as the drawing there, cut to its shape
+          and faded out where the drawing fades out. */
+      function buildVoltageColors() {
+        const layer = byId('voltage_colors');
+        const definitions = newElement('defs', {});
+        layer.appendChild(definitions);
+
+        const width = FADE.right[1] - FADE.left[0];
+        const fade = newElement('linearGradient', {
+          id: 'voltage_fade', gradientUnits: 'userSpaceOnUse',
+          x1: FADE.left[0], y1: 0, x2: FADE.right[1], y2: 0,
+        });
+        const stops = [
+          [FADE.left[0], 'black'], [FADE.left[1], 'white'],
+          [FADE.right[0], 'white'], [FADE.right[1], 'black'],
+        ];
+        stops.forEach(([x, color]) => {
+          const offset = (x - FADE.left[0]) / width;
+          fade.appendChild(newElement('stop', { offset, 'stop-color': color }));
+        });
+        definitions.appendChild(fade);
+        const picture = document.documentElement.viewBox.baseVal;
+        const mask = newElement('mask', { id: 'voltage_mask', maskUnits: 'userSpaceOnUse',
+          x: picture.x, y: picture.y, width: picture.width, height: picture.height });
+        mask.appendChild(newElement('rect', { x: picture.x, y: picture.y,
+          width: picture.width, height: picture.height, fill: 'url(#voltage_fade)' }));
+        definitions.appendChild(mask);
+        const faded = newElement('g', { mask: 'url(#voltage_mask)' });
+        layer.appendChild(faded);
+
+        // One group per shape, cut to its outline
+        const groups = new Map();
+        neuronShapes.forEach((shape) => {
+          const clip = newElement('clipPath', { id: 'voltage_clip_' + shape.id });
+          clip.appendChild(newElement('path', { d: shape.getAttribute('d') }));
+          definitions.appendChild(clip);
+          const group = newElement('g', { 'clip-path': 'url(#voltage_clip_' + shape.id + ')' });
+          faded.appendChild(group);
+          groups.set(shape.id, group);
+        });
+        const add = (element, paint, a, b, shape) => {
+          groups.get(shape).appendChild(element);
+          colored.push({ element, paint, a, b, shown: '' });
+        };
+
+        // The cell body: a larger circle below everything else, fills the gaps between
+        // the beginnings of the fibers
+        const somas = [];
+        model.points.forEach((point, i) => {
+          if (point.kind !== 'soma') return;
+          somas.push(i);
+          const circle = newElement('circle', { cx: point.x, cy: point.y, r: point.radius * 1.3 });
+          add(circle, 'fill', i, i, point.shape);
+        });
+
+        // Ends of the fibers, for example the synaptic terminals: as far as the drawing
+        // reaches from the end forwards and to the sides
+        const neighbors = model.points.map(() => []);
+        model.links.forEach(({ a, b }) => {
+          neighbors[a].push(b);
+          neighbors[b].push(a);
+        });
+        model.points.forEach((point, i) => {
+          if (point.kind === 'soma' || neighbors[i].length !== 1) return;
+          const before = model.points[neighbors[i][0]];
+          const forwards = Math.atan2(point.y - before.y, point.x - before.x);
+          let radius = 0;
+          for (let k = -2; k <= 2; k++) {
+            const angle = forwards + k * Math.PI / 4;
+            const reach = distanceToEdge(byId(point.shape), point.x, point.y,
+              Math.cos(angle), Math.sin(angle));
+            radius = Math.max(radius, reach);
+          }
+          const circle = newElement('circle', {
+            cx: toTenths(point.x), cy: toTenths(point.y), r: radius + COLOR_MARGIN,
+          });
+          add(circle, 'fill', i, i, point.shape);
+        });
+
+        // Fibers: one band per link, as wide as the drawing across its middle
+        model.links.forEach(({ a, b }) => {
+          const start = model.points[a];
+          const end = model.points[b];
+          if (start.kind === 'soma' || end.kind === 'soma') return;
+          const length = Math.hypot(end.x - start.x, end.y - start.y);
+          const acrossX = -(end.y - start.y) / length;
+          const acrossY = (end.x - start.x) / length;
+          const middleX = (start.x + end.x) / 2;
+          const middleY = (start.y + end.y) / 2;
+          const shape = byId(start.shape);
+          const half = Math.max(
+            distanceToEdge(shape, middleX, middleY, acrossX, acrossY),
+            distanceToEdge(shape, middleX, middleY, -acrossX, -acrossY));
+          const line = newElement('line', {
+            x1: toTenths(start.x), y1: toTenths(start.y),
+            x2: toTenths(end.x), y2: toTenths(end.y),
+            'stroke-width': 2 * (half + COLOR_MARGIN),
+          });
+          add(line, 'stroke', a, b, start.shape);
+        });
+
+        // The cell body again on top, covering the rounded ends of the fibers; the nucleus
+        // stays visible
+        somas.forEach((i) => {
+          const point = model.points[i];
+          const circle = newElement('circle', { cx: point.x, cy: point.y, r: point.radius });
+          add(circle, 'fill', i, i, point.shape);
+          groups.get(point.shape).appendChild(newElement('use', { href: '#nucleus' }));
+        });
+      }
+
+      /** Shows the voltages as colors: between the last two steps, as far as the clock is. */
+      function drawVoltages() {
+        if (colored.length === 0) return;
+        if (byId('voltage_colors').getAttribute('display') === 'none') return;
+        const share = Math.min(Math.max(1 - (cell.time - time) / STEP, 0), 1);
+        const shown = (i) => cell.previous[i] + (cell.voltage[i] - cell.previous[i]) * share;
+        colored.forEach((item) => {
+          const color = voltageColor((shown(item.a) + shown(item.b)) / 2);
+          if (color === item.shown) return;
+          item.element.setAttribute(item.paint, color);
+          item.shown = color;
+        });
+      }
+
+      // Key F shows or hides the colors (not together with Ctrl, Alt or Cmd: Ctrl+F searches)
+      let colorsBuilt = false;
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'f' && event.key !== 'F') return;
+        if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+        if (!colorsBuilt) {
+          buildVoltageColors();
+          colorsBuilt = true;
+        }
+        showGroup('voltage_colors', byId('voltage_colors').getAttribute('display') === 'none');
+        drawVoltages();
       });
 
 
