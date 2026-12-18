@@ -9,7 +9,9 @@ Planned address: https://untergasser.github.io/neuron/
 
 - Drawing, devices, control box, legal notice and privacy policy are done.
 - The simulation works: calculation, stimulus, synapses, oscilloscopes, myelin sheath,
-  voltage colors. The background pages in `about/` describe this state.
+  voltage colors. The background pages in `about/` describe this state, the tutorial in
+  `tutorial/` works with it.
+- Planned next: a Word document with the tasks of the tutorial and gaps to fill in.
 - On GitHub the repository last contained only `LICENSE`; GitHub Pages was not set up yet.
 
 | Works | Still missing |
@@ -37,6 +39,9 @@ Planned address: https://untergasser.github.io/neuron/
 - `about/de.html`, `en`, `es`, `fr`, `zh`: background page for upper secondary students
   (biology of signal conduction, how the simulation calculates, simplifications,
   sources), one file per language, linked as "Background" in the footer
+- `tutorial/de.html`, `en`, `es`, `fr`, `zh`: learning unit with 19 experiments and 15 tasks
+  (solutions fold out), follows topic Q2.3 of the Hessian curriculum, figures as SVG in the
+  page; linked as "Tutorial" in the footer, opens in a new tab
 - `tools/build_model.py`: calculates the group `model` in `neuron.svg` from the drawn
   shapes (Python 3 with numpy and scipy)
 - `tools/test_simulation.js`: tests the calculation without a browser
@@ -72,6 +77,10 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
 9. **The background page must match the simulation.** When the model, its
    simplifications or the controls change, update all five files in `about/` together.
    Every fact there needs a source in its source list.
+10. **The tutorial must match the simulation.** Its settings, needle places and results were
+    measured in the simulation. When the model, the controls or the initial state change,
+    repeat the experiments and update all five files in `tutorial/` together. Numbers and
+    ids (`experiment-5`, `task-3`) are the same in every language. Facts need a source too.
 
 ## Design, as decided by the user
 
@@ -123,6 +132,8 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
   from blocks of 1 ms), never an average.
 - The myelin sheath takes its labels along when it is hidden. The axon runs
   continuously underneath.
+- Tutorial: at the synapse first the experiments that measure its properties, then the
+  explanation with the picture. Poisons come after the summation, but for both courses.
 
 ## Meaning of the settings
 
@@ -354,7 +365,7 @@ postsynaptic cell. Back numbers with sources; never guess them.
 
 ```bash
 xmllint --noout neuron.svg    # without xmllint: python3 -c "import xml.dom.minidom as m; m.parse('neuron.svg')"
-npx html-validate@9 --preset standard index.html legal/*.html about/*.html
+npx html-validate@9 --preset standard index.html legal/*.html about/*.html tutorial/*.html
 LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' neuron.svg
 node tools/test_simulation.js
 ```

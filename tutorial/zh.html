@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教程 - 神经元</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text tutorial">
+  <main>
+
+    <nav class="languages" aria-label="语言">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans" aria-current="page">中文</a>
+    </nav>
+
+    <h1>教程：神经元与突触</h1>
+    <p>本教程通过 19 个小实验带你了解这个模拟：先认识仪器，再学习神经元、突触和信号的整合。最好先自己测量并完成练习，然后再展开结果。</p>
+    <ul>
+      <li>在单独的窗口中打开<a href="../index.html" target="_blank">模拟</a>，并把它放在教程旁边。</li>
+      <li>每个实验都从<strong>重置</strong>开始，即控制面板右下角带圆形箭头的按钮。之后针、旋钮和时钟都回到初始状态。</li>
+      <li>自己测得的数值可以与结果略有不同，这取决于针的准确位置。</li>
+      <li>标有<span class="level">提高水平</span>的部分只适用于提高课程，其他部分适用于基础课程和提高课程。</li>
+    </ul>
+
+    <nav class="contents" aria-label="目录">
+      <p>第 1 部分：仪器</p>
+      <ul>
+        <li><a href="#oscilloscope">1 示波器</a></li>
+        <li><a href="#generator">2 脉冲发生器</a></li>
+        <li><a href="#setup">3 实验装置</a></li>
+      </ul>
+      <p>第 2 部分：神经元</p>
+      <ul>
+        <li><a href="#structure">4 神经元的结构</a></li>
+        <li><a href="#resting-potential">5 静息电位</a></li>
+        <li><a href="#action-potential">6 动作电位</a></li>
+        <li><a href="#conduction">7 兴奋传导</a></li>
+      </ul>
+      <p>第 3 部分：突触</p>
+      <ul>
+        <li><a href="#synapse">8 兴奋性化学突触</a></li>
+        <li><a href="#channels">9 两类离子通道</a></li>
+        <li><a href="#muscle">10 神经肌肉突触</a></li>
+      </ul>
+      <p>第 4 部分：信号的整合 <span class="level">提高水平</span></p>
+      <ul>
+        <li><a href="#spatial-summation">11 空间总和</a></li>
+        <li><a href="#temporal-summation">12 时间总和</a></li>
+        <li><a href="#inhibition">13 抑制性突触</a></li>
+      </ul>
+      <p>第 5 部分：毒物与药物</p>
+      <ul>
+        <li><a href="#substances">14 作用于突触的物质</a></li>
+      </ul>
+      <p>第 6 部分：感觉细胞、激素与学习 <span class="level">提高水平</span></p>
+      <ul>
+        <li><a href="#receptor-potential">15 感受器电位</a></li>
+        <li><a href="#sensory-cells">16 初级和次级感觉细胞</a></li>
+        <li><a href="#hormones">17 激素</a></li>
+        <li><a href="#learning">18 突触处的学习</a></li>
+        <li><a href="#limits">19 模型的局限</a></li>
+      </ul>
+    </nav>
+
+
+    <h2>第 1 部分：仪器</h2>
+
+    <h3 id="oscilloscope">1 示波器</h3>
+    <p>
+      示波器测量电压，并画出电压随时间的变化：向右是时间，向上是电压升高。测量总是在两点之间进行，这里是针尖与<strong>接地</strong>（溶液中的一个电极）之间。针插在细胞内时，示波器显示细胞内相对于细胞外的电压，即<strong>膜电位</strong>。
+    </p>
+    <p>屏幕有 12 × 12 格。在旋钮上，一格写作“Div”，来自英文 <i lang="en">division</i>。三个旋钮决定屏幕上显示的内容：</p>
+    <table>
+      <thead>
+        <tr><th scope="col">旋钮</th><th scope="col">含义</th><th scope="col">初始值</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>电压</td>
+          <td>向上一格代表多少毫伏。</td>
+          <td>20&nbsp;mV/Div</td>
+        </tr>
+        <tr>
+          <td>时间</td>
+          <td>向右一格代表多少毫秒。</td>
+          <td>2&nbsp;ms/Div</td>
+        </tr>
+        <tr>
+          <td>中心</td>
+          <td>屏幕正中高度处对应的电压。</td>
+          <td>−20&nbsp;mV</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>较亮的水平线位于 0&nbsp;mV。旋钮只改变画面，不改变信号。按下“脉冲 1”和“脉冲 2”按钮，屏幕下方会出现一条窄带，显示脉冲发生器何时发出脉冲。窄带的高度不是测量值。</p>
+    <p>控制面板上的两个勾选框对四台示波器都有效：</p>
+    <ul>
+      <li><strong>画面滚动：</strong>新数值出现在右边缘，画面向左移动。不勾选时，光迹从左向右扫过屏幕，并覆盖上一次的画面。</li>
+      <li><strong>所有示波器时间相同：</strong>在一台示波器上改变时间，所有示波器的时间都会改变。</li>
+    </ul>
+
+    <p>读取曲线的方法：</p>
+    <ol>
+      <li>先看三个旋钮：一格代表多少？</li>
+      <li><strong>电压：</strong>从 0&nbsp;mV 线数到曲线有多少格，再乘以每格的数值。在线的下方，电压为负。</li>
+      <li><strong>信号的高度：</strong>从起始值数到最高点有多少格。</li>
+      <li><strong>持续时间：</strong>向右数格数，再乘以每格的时间。用“暂停”停住时钟时最容易读取。</li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 620 300" role="img" aria-label="
+        示波器屏幕，横竖各 12 格。信号从 −60 mV 跳到 +20 mV，保持 3 格后跳回。">
+        <g transform="translate(170 14)">
+          <rect class="screen" width="240" height="240" />
+          <path class="grid" d="
+            M 20 0 V 240 M 40 0 V 240 M 60 0 V 240 M 80 0 V 240 M 100 0 V 240
+            M 120 0 V 240 M 140 0 V 240 M 160 0 V 240 M 180 0 V 240 M 200 0 V 240
+            M 220 0 V 240 M 0 20 H 240 M 0 40 H 240 M 0 60 H 240 M 0 80 H 240
+            M 0 100 H 240 M 0 120 H 240 M 0 140 H 240 M 0 160 H 240 M 0 180 H 240
+            M 0 200 H 240 M 0 220 H 240
+          " />
+          <path class="zero" d="M 0 100 H 240" />
+          <path class="trace" d="M 0 160 H 80 V 80 H 140 V 160 H 240" />
+          <path class="measure light" d="M 160 80 L 160 160 M 155 80 h 10 M 155 160 h 10" />
+          <path class="measure light" d="M 80 180 L 140 180 M 80 175 v 10 M 140 175 v 10" />
+        </g>
+        <text x="160" y="99" text-anchor="end">+20 mV</text>
+        <text x="160" y="119" text-anchor="end">0 mV</text>
+        <text x="160" y="139" text-anchor="end">中心：−20 mV</text>
+        <text x="160" y="179" text-anchor="end">−60 mV</text>
+        <path class="leader" d="M 335 134 H 420" />
+        <text x="426" y="130">高度：4 格</text>
+        <text x="426" y="149">4 × 20 mV = 80 mV</text>
+        <path class="leader" d="M 280 199 V 262" />
+        <text x="280" y="278" text-anchor="middle">持续时间：3 格，3 × 2 ms = 6 ms</text>
+      </svg>
+      <figcaption>
+        图 1：示例，20&nbsp;mV/Div，2&nbsp;ms/Div，中心 −20&nbsp;mV。信号从 −60&nbsp;mV 跳到 +20&nbsp;mV，6&nbsp;ms 后又跳回。
+      </figcaption>
+    </figure>
+
+    <section class="task" id="task-1">
+      <h4>练习 1：练习读数</h4>
+      <figure>
+      <svg viewBox="0 0 620 268" role="img" aria-label="
+        示波器屏幕。信号位于 0 mV 线下方 7 格，上升 3 格，保持 4 格后回落。">
+        <g transform="translate(170 14)">
+          <rect class="screen" width="240" height="240" />
+          <path class="grid" d="
+            M 20 0 V 240 M 40 0 V 240 M 60 0 V 240 M 80 0 V 240 M 100 0 V 240
+            M 120 0 V 240 M 140 0 V 240 M 160 0 V 240 M 180 0 V 240 M 200 0 V 240
+            M 220 0 V 240 M 0 20 H 240 M 0 40 H 240 M 0 60 H 240 M 0 80 H 240
+            M 0 100 H 240 M 0 120 H 240 M 0 140 H 240 M 0 160 H 240 M 0 180 H 240
+            M 0 200 H 240 M 0 220 H 240
+          " />
+          <path class="zero" d="M 0 20 H 240" />
+          <path class="trace" d="M 0 160 H 60 V 100 H 140 V 160 H 240" />
+        </g>
+        <text x="420" y="39">较亮的线：0 mV</text>
+        <text x="420" y="112">电压：10 mV/Div</text>
+        <text x="420" y="134">时间：5 ms/Div</text>
+        <text x="420" y="156">中心：−50 mV</text>
+      </svg>
+        <figcaption>图 2：另一个信号，另一组设置。</figcaption>
+      </figure>
+      <p>信号出现之前的电压是多少？它升高到什么数值？信号持续多长时间？</p>
+      <details>
+        <summary>答案</summary>
+        <p>
+          信号出现之前，曲线位于 0&nbsp;mV 线下方 7 格：7 × 10&nbsp;mV，即 −70&nbsp;mV。信号高 3 格，即 30&nbsp;mV，达到 −40&nbsp;mV。它持续 4 格：4 × 5&nbsp;ms = 20&nbsp;ms。
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-1">
+      <h4>实验 1：在细胞内外测量</h4>
+      <p><strong>准备：</strong>重置。时钟保持停止。</p>
+      <ol>
+        <li>读取示波器 1 的电压。它的针（绿色导线）插在黄色细胞的一条树突中。</li>
+        <li>握住针柄，把针拖到溶液中没有细胞的地方，再次读数。</li>
+        <li>把针放回黄色细胞。把“中心”设为 −70&nbsp;mV，再把“电压”设为 5&nbsp;mV/Div。</li>
+      </ol>
+      <ol class="questions">
+        <li>示波器在细胞内显示多少？在溶液中显示多少？</li>
+        <li>如何解释溶液中的数值？</li>
+        <li>第 3 步中什么改变了，什么没有变？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>
+          在细胞内，曲线位于 0&nbsp;mV 线下方 3.5 格：−70&nbsp;mV。在溶液中是 0&nbsp;mV，因为这时两个测量点都在细胞外，它们之间没有电压。在真实的实验中，针是一根微电极：它的尖端只有大约千分之一毫米粗。
+        </p>
+        <p>在第 3 步中，曲线移到屏幕中央，0&nbsp;mV 线消失。测量值仍为 −70&nbsp;mV。微小的变化现在看起来放大了四倍。</p>
+      </details>
+    </section>
+
+    <h3 id="generator">2 脉冲发生器</h3>
+    <p>脉冲发生器对细胞进行人工刺激：在脉冲期间，电流通过它的针流入细胞。两台脉冲发生器各有三根针，它们同时发出相同的脉冲。只插在溶液中的针不起作用。</p>
+    <table>
+      <thead>
+        <tr><th scope="col">控件</th><th scope="col">含义</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>电压</td>
+          <td>脉冲的高度。负值使脉冲极性相反。</td>
+        </tr>
+        <tr><td>脉冲宽度</td><td>一个脉冲持续的时间</td></tr>
+        <tr>
+          <td>脉冲间隔</td>
+          <td>从一个脉冲结束到下一个脉冲开始的停顿</td>
+        </tr>
+        <tr>
+          <td>单个脉冲（闪电）</td>
+          <td>只发出一个脉冲。如果时钟停着，时钟一走动脉冲就开始。</td>
+        </tr>
+        <tr><td>开/关</td><td>打开或关闭一串脉冲。</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <svg viewBox="0 0 620 185" role="img" aria-label="
+        三个矩形脉冲，标出了电压、脉冲宽度、脉冲间隔和周期。">
+        <path class="curve" d="M 100 135 H 150 V 55 H 210 V 135 H 320 V 55 H 380 V 135 H 490 V 55 H 550 V 135 H 600" />
+        <path class="measure" d="M 135 135 L 135 55 M 130 135 h 10 M 130 55 h 10" />
+        <text x="126" y="100" text-anchor="end">电压</text>
+        <path class="measure" d="M 150 40 L 210 40 M 150 35 v 10 M 210 35 v 10" />
+        <text x="180" y="28" text-anchor="middle">脉冲宽度</text>
+        <path class="measure" d="M 210 150 L 320 150 M 210 145 v 10 M 320 145 v 10" />
+        <text x="265" y="172" text-anchor="middle">脉冲间隔</text>
+        <path class="measure" d="M 320 40 L 490 40 M 320 35 v 10 M 490 35 v 10" />
+        <text x="405" y="28" text-anchor="middle">周期</text>
+      </svg>
+      <figcaption>图 3：一串脉冲。周期等于脉冲宽度加脉冲间隔。</figcaption>
+    </figure>
+    <p>
+      <strong>频率</strong>表示一秒内有多少个脉冲。初始时，一个脉冲长 1&nbsp;ms，间隔 20&nbsp;ms。因此周期为 21&nbsp;ms，一秒内有 1000&nbsp;ms / 21&nbsp;ms ≈ 48 个脉冲：频率为 48 赫兹（Hz）。
+    </p>
+
+    <section class="task" id="task-2">
+      <h4>练习 2：计算频率</h4>
+      <p>脉冲宽度为 5&nbsp;ms、脉冲间隔为 5&nbsp;ms 的脉冲串，频率是多少？在 5&nbsp;ms/Div 时，两个脉冲的起点之间相隔几格？</p>
+      <details>
+        <summary>答案</summary>
+        <p>周期为 10&nbsp;ms，频率为 1000&nbsp;ms / 10&nbsp;ms = 100&nbsp;Hz。两个脉冲的起点之间相隔 2 格。</p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-2">
+      <h4>实验 2：让脉冲可见</h4>
+      <p><strong>准备：</strong>重置。在控制面板上选择慢放 100×，然后把示波器 1 的时间设为 5&nbsp;ms/Div。</p>
+      <ol>
+        <li>打开脉冲发生器 1，并在控制面板上按“开始”（三角形）。画面走过一个屏幕宽度后，按“暂停”。</li>
+        <li>在下方的红色窄带上读出两个脉冲起点之间相隔几格。</li>
+        <li>按“停止”（方块）。把脉冲宽度和脉冲间隔都设为 5&nbsp;ms，再测一次。</li>
+      </ol>
+      <ol class="questions">
+        <li>测得的周期与设定值相符吗？</li>
+        <li>每个脉冲之后，窄带上方的曲线有什么变化？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>第一次是 4 格多一点，即 21&nbsp;ms；第二次是 2 格，即 10&nbsp;ms。这与脉冲宽度加脉冲间隔相符。</p>
+        <p>每个脉冲之后曲线都会上升：虽然脉冲发生器的针插在青绿色轴突中，黄色细胞仍然作出反应。第 3 部分会说明这是怎么回事。</p>
+      </details>
+    </section>
+
+    <h3 id="setup">3 实验装置</h3>
+    <p>
+      黄色神经元位于盛有液体的盘中，这种液体称为<strong>溶液</strong>。它的邻近细胞只画出了与它接触的部分。每台仪器的负极与接地相连，即溶液上方的金属棒；正极与针相连。这样电路就闭合了：仪器、针、细胞、溶液、接地，再回到仪器。
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">颜色</th><th scope="col">细胞</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>黄色</td><td>中间的神经元，也就是我们研究的对象</td></tr>
+        <tr>
+          <td>绿色、橙红色、青绿色</td>
+          <td>突触前神经元的轴突。它们使黄色细胞兴奋：绿色和橙红色轴突各通过一个突触，青绿色轴突通过三个突触。</td>
+        </tr>
+        <tr><td>红色</td><td>起抑制作用的突触前神经元的轴突</td></tr>
+        <tr>
+          <td>紫色、粉色</td>
+          <td>突触后神经元的树突。它们接收黄色细胞的信号。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>凡是突触小体紧靠另一个细胞的地方都有一个<strong>突触</strong>：左侧六个，右侧五个。初始时，针插在以下位置：</p>
+    <table>
+      <thead>
+        <tr><th scope="col">仪器</th><th scope="col">针的位置</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>脉冲发生器 1</td><td>青绿色轴突，另外两根针在溶液中</td></tr>
+        <tr><td>脉冲发生器 2</td><td>绿色轴突，另外两根针在溶液中</td></tr>
+        <tr><td>示波器 1</td><td>黄色细胞的树突，靠近细胞体</td></tr>
+        <tr><td>示波器 2</td><td>轴丘，即黄色细胞轴突开始的地方</td></tr>
+        <tr><td>示波器 3</td><td>黄色细胞的轴突，更靠右</td></tr>
+        <tr><td>示波器 4</td><td>紫色树突</td></tr>
+      </tbody>
+    </table>
+    <p>操作方法：</p>
+    <ul>
+      <li>握住针柄拖动<strong>针</strong>。只要针尖插在细胞中，针就会起刺激或测量作用。雪花按钮把所有针移到接地附近的溶液中。</li>
+      <li><strong>开始、暂停、停止：</strong>“停止”使时钟归零，并使所有细胞回到静息状态。设置保持不变。</li>
+      <li><strong>慢放：</strong>在 1000× 时，一毫秒要用一秒。改变慢放时，每格时间会自动随之改变。因此总是先选慢放，再设示波器的时间。</li>
+      <li><strong>电压着色：</strong>按膜电位给细胞着色。灰色表示静息，黄色表示阈值，橙色表示动作电位，蓝色表示低于静息值。此时看不到细胞原来的颜色。</li>
+    </ul>
+
+    <section class="experiment" id="experiment-3">
+      <h4>实验 3：跟随一个信号</h4>
+      <p><strong>准备：</strong>重置。勾选“标注”和“电压着色”。</p>
+      <ol>
+        <li>按脉冲发生器 2 的单个脉冲，再按“开始”。用大约 15 秒观察颜色如何扩散。</li>
+        <li>按“停止”。现在按两台脉冲发生器的单个脉冲，再按“开始”。观察约 25 秒。</li>
+      </ol>
+      <ol class="questions">
+        <li>在第 1 步中，兴奋经过哪条路径，在哪里结束？</li>
+        <li>第 2 步有什么不同？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>在第 1 步中，兴奋从针所在处沿绿色轴突向两侧传播，到突触小体处结束。随后黄色细胞的树突和细胞体变为淡黄色，颜色在轴突中逐渐消失：那里没有产生动作电位。</p>
+        <p>在第 2 步中，两个信号同时到达。这时轴丘处产生动作电位，它沿整条轴突传到全部五个突触小体，右侧的树突也作出反应。为什么两个信号比一个信号作用更大，第 4 部分会解释。</p>
+      </details>
+    </section>
+
+
+    <h2>第 2 部分：神经元</h2>
+
+    <h3 id="structure">4 神经元的结构</h3>
+    <table>
+      <thead>
+        <tr><th scope="col">部分</th><th scope="col">功能</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>树突</td><td>接收信号并把它们传到细胞体</td></tr>
+        <tr><td>细胞体（胞体）</td><td>含有细胞核，信号在这里汇合</td></tr>
+        <tr><td>轴丘</td><td>整合信号，动作电位在这里产生</td></tr>
+        <tr><td>轴突</td><td>传导动作电位</td></tr>
+        <tr><td>髓鞘</td><td>使轴突绝缘，由施万细胞形成</td></tr>
+        <tr><td>郎飞结</td><td>髓鞘上的间隙</td></tr>
+        <tr>
+          <td>突触小体</td>
+          <td>释放一种信使物质，即<strong>神经递质</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-3">
+      <h4>练习 3：信号的路径</h4>
+      <p>在模拟中勾选“标注”和“髓鞘”，找出表中的所有部分。信号从绿色轴突到紫色树突要经过哪些地方？</p>
+      <details>
+        <summary>答案</summary>
+        <p>绿色轴突、突触小体、突触、黄色细胞的树突、细胞体、轴丘、带郎飞结的轴突、突触小体、突触、紫色树突。</p>
+      </details>
+    </section>
+
+    <h3 id="resting-potential">5 静息电位</h3>
+    <section class="experiment" id="experiment-4">
+      <h4>实验 4：把针刺入轴突</h4>
+      <p><strong>准备：</strong>重置，然后按圆形箭头旁边的雪花按钮。现在所有针都在溶液中。脉冲发生器保持关闭。</p>
+      <ol>
+        <li>按“开始”，读取示波器 2 的电压。</li>
+        <li>让时钟继续走。把示波器 2 的针（蓝色导线）垂直向下刺入黄色轴突。大约 10 秒后按“暂停”，再次读数。</li>
+        <li>按“开始”。作为比较，把示波器 3 的针刺入黄色细胞体，把示波器 1 的针刺入绿色轴突。</li>
+      </ol>
+      <ol class="questions">
+        <li>刺入前和刺入后，示波器 2 各显示多少？</li>
+        <li>之后电压随时间如何变化？</li>
+        <li>三个位置有什么不同？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>刺入前是 0&nbsp;mV，因为两个测量点都在溶液中。刺入时曲线跳到 −70&nbsp;mV，只要没有刺激就保持不变。其他位置的数值也相同。</p>
+        <p class="key">静息时，神经元内部相对于外部带负电，通常约为 −70&nbsp;mV。这就是<strong>静息电位</strong>。</p>
+      </details>
+    </section>
+    <p>这个电压是怎样产生的？细胞内外的离子分布不均。神经元的典型数值（单位 mmol/l）：</p>
+    <table>
+      <thead>
+        <tr><th scope="col">离子</th><th scope="col">细胞外</th><th scope="col">细胞内</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>钠离子，Na⁺</td><td>145</td><td>12</td></tr>
+        <tr><td>钾离子，K⁺</td><td>4</td><td>155</td></tr>
+        <tr><td>氯离子，Cl⁻</td><td>120</td><td>4</td></tr>
+        <tr><td>有机阴离子</td><td>极少</td><td>100</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>静息时，细胞膜主要让 K⁺ 通过：开放的 K⁺ 渗漏通道远多于 Na⁺ 渗漏通道。K⁺ 顺着浓度梯度流出，较大的有机阴离子留在细胞内，因此细胞内变为负电。</li>
+      <li>细胞内越负，K⁺ 就越被拉住。这样就形成了一个保持不变的电压。</li>
+      <li>少量 Na⁺ 不断渗入。<strong>钠钾泵</strong>消耗 ATP，每次把三个 Na⁺ 运出、两个 K⁺ 运入，从而维持这种差异。</li>
+    </ul>
+    <section class="task" id="task-4">
+      <h4>练习 4：泵停止工作</h4>
+      <p>一种毒物阻断了钠钾泵。随着时间推移，浓度差和静息电位会怎样？</p>
+      <details>
+        <summary>答案</summary>
+        <p>通过渗漏通道，浓度逐渐趋于相等。静息电位也随之消失，最后细胞不能再被兴奋。模拟不能显示这一点：其中的浓度始终不变。</p>
+      </details>
+    </section>
+
+    <h3 id="action-potential">6 动作电位</h3>
+    <section class="experiment" id="experiment-5">
+      <h4>实验 5：刺激要多强？</h4>
+      <p><strong>准备：</strong>重置。把示波器 1 的针插入绿色轴突，放在脉冲发生器 2 的针的右侧。慢放 100×，然后时间 5&nbsp;ms/Div。</p>
+      <ol>
+        <li>把脉冲发生器 2 的电压设为 100&nbsp;mV，按“开始”。</li>
+        <li>按单个脉冲，记下示波器 1 上的最高值。</li>
+        <li>用 70、50、30、25、20 和 10&nbsp;mV 重复。两个脉冲之间等待半个屏幕宽度的时间。</li>
+      </ol>
+      <ol class="questions">
+        <li>脉冲发生器的电压达到多少时出现很大的偏转？</li>
+        <li>它的高度与刺激强度有什么关系？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>
+          到 25&nbsp;mV 为止，曲线只升高几毫伏。从 30&nbsp;mV 起产生<strong>动作电位</strong>。无论刺激是 30&nbsp;mV 还是 100&nbsp;mV，它总是达到约 +40&nbsp;mV。
+        </p>
+        <p class="key">只有当膜去极化到<strong>阈值</strong>时才产生动作电位，而且它总是完整地发生：<strong>全或无原理</strong>。</p>
+        <p>旋钮上的电压不是膜电位。教科书给出的阈值约为 −55&nbsp;mV。对于这样短的刺激，模拟中针所在处的膜必须升得再高一点，因为一部分电荷立即流向相邻的区段。</p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-6">
+      <h4>实验 6：精确测量动作电位</h4>
+      <p><strong>准备：</strong>重置。像实验 5 那样把示波器 1 的针插入绿色轴突。把时间设为 1&nbsp;ms/Div，慢放保持 1000×。</p>
+      <ol>
+        <li>按脉冲发生器 2 的单个脉冲，再按“开始”。</li>
+        <li>当动作电位位于画面中间时，按“暂停”并读数。</li>
+        <li>把时间设为 2&nbsp;ms/Div，让时钟再走约 20&nbsp;ms。</li>
+      </ol>
+      <ol class="questions">
+        <li>静息电位、最高值和最低值各是多少？从陡峭上升到回到 −70&nbsp;mV 需要多长时间？</li>
+        <li>
+          动作电位有四个阶段：静息、上升、下降和低于静息值的阶段。下列状态各属于哪个阶段：Na⁺ 通道开放；K⁺ 通道开放且 Na⁺ 通道失活；只有渗漏通道开放；K⁺ 通道尚未全部关闭？
+        </li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>
+          静息电位 −70&nbsp;mV，最高值约 +40&nbsp;mV，最低值约 −80&nbsp;mV。从陡峭上升到回到 −70&nbsp;mV 大约需要 2&nbsp;ms。之后电压还有约 20&nbsp;ms 略低于静息值。
+        </p>
+        <figure>
+      <svg viewBox="0 -8 620 353" role="img" aria-label="
+        动作电位的变化曲线，标有四个编号的阶段、阈值和静息电位。">
+        <rect class="phase phase-1" x="80" y="20" width="68" height="272" />
+        <rect class="phase phase-2" x="148" y="20" width="59" height="272" />
+        <rect class="phase phase-3" x="207" y="20" width="90" height="272" />
+        <rect class="phase phase-4" x="297" y="20" width="304" height="272" />
+        <path class="axis" d="M 80 20 V 292 H 601" />
+        <path class="axis" d="M 74 54 h 6" />
+        <text x="70" y="59" text-anchor="end">+40</text>
+        <path class="axis" d="M 74 122 h 6" />
+        <text x="70" y="127" text-anchor="end">0</text>
+        <path class="axis" d="M 74 190 h 6" />
+        <text x="70" y="195" text-anchor="end">−40</text>
+        <path class="axis" d="M 74 258 h 6" />
+        <text x="70" y="263" text-anchor="end">−80</text>
+        <path class="axis" d="M 204 292 v 6" />
+        <text x="204" y="313" text-anchor="middle">2</text>
+        <path class="axis" d="M 328 292 v 6" />
+        <text x="328" y="313" text-anchor="middle">4</text>
+        <path class="axis" d="M 452 292 v 6" />
+        <text x="452" y="313" text-anchor="middle">6</text>
+        <path class="axis" d="M 576 292 v 6" />
+        <text x="576" y="313" text-anchor="middle">8</text>
+        <path class="level-line" d="M 80 215.5 H 601 M 80 241 H 601" />
+        <text x="597" y="210.5" text-anchor="end">阈值</text>
+        <text x="597" y="236" text-anchor="end">静息电位</text>
+        <path class="curve" d="
+          M 83 241 L 89 241 L 96 241 L 102 241 L 108 241 L 114 241 L 120 240.8 L 127 240.7
+          L 133 240.2 L 139 239.3 L 145 238.1 L 151 236.4 L 158 234 L 164 229.9
+          L 170 222.8 L 176 210.7 L 182 190.7 L 189 157.2 L 195 107.9 L 201 67.4
+          L 207 55.4 L 213 56.2 L 220 62.7 L 226 72.9 L 232 85.3 L 238 99 L 244 113.3
+          L 251 127.6 L 257 141.4 L 263 154.8 L 269 168.1 L 275 182.2 L 282 198
+          L 288 215.3 L 294 231.3 L 300 242.2 L 306 249 L 313 253.2 L 319 255.8
+          L 325 257.7 L 331 258.7 L 337 259.4 L 344 259.9 L 350 260 L 356 260.2
+          L 362 260.4 L 368 260.4 L 375 260.4 L 381 260.4 L 387 260.4 L 393 260.2
+          L 399 260.2 L 406 260.2 L 412 260 L 418 260 L 424 259.9 L 430 259.9 L 437 259.7
+          L 443 259.5 L 449 259.5 L 455 259.4 L 461 259.4 L 468 259.2 L 474 259
+          L 480 258.9 L 486 258.9 L 492 258.7 L 499 258.5 L 505 258.3 L 511 258.3
+          L 517 258.2 L 523 258 L 530 257.8 L 536 257.7 L 542 257.5 L 548 257.5
+          L 554 257.3 L 561 257.1 L 567 257 L 573 256.8 L 579 256.6 L 585 256.5
+          L 592 256.3 L 598 256.3
+        " />
+        <circle class="number" cx="114" cy="36" r="11" />
+        <text x="114" y="41" text-anchor="middle" class="number">1</text>
+        <circle class="number" cx="177.5" cy="36" r="11" />
+        <text x="177.5" y="41" text-anchor="middle" class="number">2</text>
+        <circle class="number" cx="252" cy="36" r="11" />
+        <text x="252" y="41" text-anchor="middle" class="number">3</text>
+        <circle class="number" cx="449" cy="36" r="11" />
+        <text x="449" y="41" text-anchor="middle" class="number">4</text>
+        <text x="80" y="12" text-anchor="middle">电压（mV）</text>
+        <text x="601" y="334" text-anchor="end">时间（ms）</text>
+      </svg>
+          <figcaption>图 4：模拟中的动作电位及其四个阶段。</figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr><th scope="col">阶段</th><th scope="col">通道</th><th scope="col">离子</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 静息电位</td>
+              <td>只有渗漏通道开放，电压门控通道关闭</td>
+              <td>少量 K⁺ 流出，极少量 Na⁺ 流入</td>
+            </tr>
+            <tr>
+              <td>2 去极化</td>
+              <td>电压门控 Na⁺ 通道突然打开</td>
+              <td>Na⁺ 流入</td>
+            </tr>
+            <tr>
+              <td>3 复极化</td>
+              <td>Na⁺ 通道失活，K⁺ 通道开放</td>
+              <td>K⁺ 流出</td>
+            </tr>
+            <tr>
+              <td>4 超极化</td>
+              <td>K⁺ 通道逐渐关闭</td>
+              <td>仍有少量 K⁺ 流出</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-7">
+      <h4>实验 7：轴突发放能有多快？</h4>
+      <p><strong>准备：</strong>重置。像实验 5 那样把示波器 1 的针插入绿色轴突。慢放 100×，然后时间 2&nbsp;ms/Div。</p>
+      <ol>
+        <li>把脉冲发生器 2 的脉冲间隔设为 5&nbsp;ms，打开它并按“开始”。走过两个屏幕宽度后，按“暂停”。</li>
+        <li>与下方的窄带比较：每个脉冲之后都有动作电位吗？测量两个动作电位之间的距离。</li>
+        <li>按“开始”，用 2&nbsp;ms 和 1&nbsp;ms 的脉冲间隔重复。</li>
+        <li>在脉冲间隔为 1&nbsp;ms 时，把电压提高到 150&nbsp;mV，再测一次。</li>
+      </ol>
+      <ol class="questions">
+        <li>脉冲间隔为多少时会有脉冲丢失？</li>
+        <li>在 70&nbsp;mV 和 150&nbsp;mV 时，两个动作电位之间的最短距离各是多少？</li>
+        <li>如何用离子通道的状态来解释？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>
+          间隔为 5&nbsp;ms 时，每个脉冲之后都有动作电位；2&nbsp;ms 时，每两个脉冲才有一个；1&nbsp;ms 时，每三个脉冲才有一个。在 70&nbsp;mV 时，两个动作电位之间总是相隔 6&nbsp;ms，在 150&nbsp;mV 时只相隔 4&nbsp;ms。
+        </p>
+        <p>
+          动作电位之后 2&nbsp;ms，即使强刺激也不起作用：Na⁺ 通道仍处于失活状态。这就是<strong>绝对不应期</strong>。4&nbsp;ms 之后只有强刺激才能成功，因为 K⁺ 仍在流出，抵消去极化。这就是<strong>相对不应期</strong>。6&nbsp;ms 之后，较弱的刺激又足够了。
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-5">
+      <h4>练习 5：强刺激与弱刺激</h4>
+      <p>所有动作电位都一样高。那么神经元怎样报告刺激很强？为什么存在上限？</p>
+      <details>
+        <summary>答案</summary>
+        <p>通过频率：强刺激每秒引起的动作电位比弱刺激多。不应期限制了频率。间隔为 4&nbsp;ms 时，每秒最多 1000 / 4 = 250 个。</p>
+      </details>
+    </section>
+
+    <h3 id="conduction">7 兴奋传导</h3>
+    <section class="experiment" id="experiment-8">
+      <h4>实验 8：没有髓鞘时的传导</h4>
+      <p>
+        <strong>准备：</strong>重置。把脉冲发生器 1 的针从青绿色轴突移到黄色细胞的细胞体中。勾选“电压着色”。把时间设为 0.5&nbsp;ms/Div，慢放保持 1000×。
+      </p>
+      <ol>
+        <li>按脉冲发生器 1 的单个脉冲，再按“开始”。</li>
+        <li>示波器 3 一显示出动作电位的峰值，就按“暂停”。</li>
+        <li>测量示波器 3 上的峰值比示波器 2 上的晚多少。两个画面的移动完全相同。</li>
+      </ol>
+      <ol class="questions">
+        <li>动作电位从轴丘到示波器 3 需要多长时间？</li>
+        <li>它在途中会变小吗？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>两个峰值之间将近 7 格，即约 3.5&nbsp;ms。动作电位在途中没有变小。</p>
+        <p>流入的 Na⁺ 在轴突内扩散，使相邻区段去极化到阈值。那里产生新的动作电位，然后是下一个区段，依此类推：<strong>连续传导</strong>。</p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-9">
+      <h4>实验 9：有髓鞘时的传导</h4>
+      <p><strong>准备：</strong>与实验 8 相同，所以不要重置。按“停止”，并勾选“髓鞘”。</p>
+      <ol>
+        <li>再次按单个脉冲，然后按“开始”，注意轴突中的颜色。</li>
+        <li>两个峰值都可见时立即按“暂停”，并测量距离。</li>
+      </ol>
+      <ol class="questions">
+        <li>有髓鞘时传导快多少？</li>
+        <li>假设两根针相距 2&nbsp;mm：没有髓鞘和有髓鞘时，传导速度各是多少 m/s？</li>
+        <li>颜色在轴突中怎样扩散？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>
+          现在只有 1 格多一点，约 0.7&nbsp;ms。传导速度大约是原来的五倍。如果相距 2&nbsp;mm，没有髓鞘时为 2&nbsp;mm / 3.5&nbsp;ms ≈ 0.6&nbsp;m/s，有髓鞘时为 2&nbsp;mm / 0.7&nbsp;ms ≈ 2.9&nbsp;m/s。
+        </p>
+        <p>髓鞘使轴突绝缘。只有郎飞结处才有大量 Na⁺ 通道，也只有那里才产生动作电位。兴奋从一个郎飞结跳到下一个郎飞结：<strong>跳跃式传导</strong>。</p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-10">
+      <h4>实验 10：朝哪个方向？</h4>
+      <p><strong>准备：</strong>重置。把脉冲发生器 1 的针插入黄色轴突的中部，位于示波器 2 和 3 的针之间。勾选“电压着色”。</p>
+      <ol>
+        <li>按脉冲发生器 1 的单个脉冲，再按“开始”。</li>
+      </ol>
+      <ol class="questions">
+        <li>动作电位朝哪个方向传播？</li>
+        <li>动作电位通常产生于轴丘。为什么它只向突触小体传播，而不会在途中掉头？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>它从针所在处向两个方向传播，示波器 2 也能显示。因此轴突可以向两个方向传导。</p>
+        <p>如果兴奋从轴丘开始，它刚刚经过的区段仍处于不应期。那里此时不能产生新的动作电位，所以兴奋只能向前传播。</p>
+      </details>
+    </section>
+
+    <section class="task" id="task-6">
+      <h4>练习 6：失去髓鞘</h4>
+      <p>在多发性硬化症中，髓鞘会被破坏。根据实验 8 和实验 9，传导会发生什么变化？</p>
+      <details>
+        <summary>答案</summary>
+        <p>动作电位传导变慢，因为电流会从不再绝缘的膜流失。信号到达得较晚。模拟只能大致显示这一点：没有髓鞘时，模拟中的轴突到处都有 Na⁺ 通道，而受损的神经纤维只在郎飞结处才有。</p>
+      </details>
+    </section>
+
+
+    <h2>第 3 部分：突触</h2>
+
+    <h3 id="synapse">8 兴奋性化学突触</h3>
+    <p>绿色突触小体与黄色树突之间有一个间隙。尽管如此，黄色细胞在实验 3 中作出了反应。信号是怎样越过去的？先测量突触有哪些特性，然后再解释。</p>
+
+    <section class="experiment" id="experiment-11">
+      <h4>实验 11：突触之前与突触之后</h4>
+      <p>
+        <strong>准备：</strong>重置。把示波器 1 的针插入绿色突触小体，把示波器 2 的针插入它正下方的黄色树突的分叉处。慢放 100×，然后时间 5&nbsp;ms/Div。
+      </p>
+      <ol>
+        <li>按脉冲发生器 2 的单个脉冲，再按“开始”。走过一个屏幕宽度后，按“暂停”。</li>
+        <li>为了精确读数，把示波器 2 的中心设为 −60&nbsp;mV，电压设为 5&nbsp;mV/Div。测量两个信号的高度和持续时间。</li>
+        <li>按“停止”。慢放 1000×，时间 0.5&nbsp;ms/Div。再按一次单个脉冲和“开始”。测量树突中的信号晚多久开始。</li>
+      </ol>
+      <ol class="questions">
+        <li>突触前后的信号有什么不同？</li>
+        <li>延迟有多长？这段时间里可能发生了什么？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">突触小体</th>
+              <th scope="col">树突</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">信号</th><td>动作电位</td><td>EPSP</td></tr>
+            <tr><th scope="row">高度</th><td>约 110&nbsp;mV</td><td>约 12&nbsp;mV</td></tr>
+            <tr><th scope="row">持续时间</th><td>约 2&nbsp;ms</td><td>超过 50&nbsp;ms</td></tr>
+            <tr>
+              <th scope="row">形状</th>
+              <td>陡升陡降，然后低于静息值</td>
+              <td>上升快，下降慢，从不低于静息值</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>树突中的信号称为<strong>兴奋性突触后电位（EPSP）</strong>。它使电压向阈值升高。</p>
+        <p>它比动作电位晚半毫秒多一点开始。这段时间里发生了什么，见实验 13 之后的解释。</p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-12">
+      <h4>实验 12：到达轴丘的是什么？</h4>
+      <p>
+        <strong>准备：</strong>重置。再次把示波器 1 的针插入绿色突触小体下方的黄色树突，把示波器 3 的针插入细胞体。示波器 2 已经在轴丘处测量。把这三台示波器的中心都设为 −60&nbsp;mV，电压设为 5&nbsp;mV/Div。慢放 100×，然后时间 5&nbsp;ms/Div。
+      </p>
+      <ol>
+        <li>按脉冲发生器 2 的单个脉冲，再按“开始”。走过一个屏幕宽度后，按“暂停”并读取最高值。</li>
+      </ol>
+      <ol class="questions">
+        <li>信号在从树突到轴丘的途中怎样变化？</li>
+        <li>实验 8 中的动作电位有什么不同，原因是什么？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>
+          EPSP 随距离变小：树突中约 12&nbsp;mV，细胞体中 9&nbsp;mV，轴丘处 6&nbsp;mV。一部分电荷在途中穿过膜流失，而 EPSP 不会更新。动作电位则在轴突的每个区段重新产生，因此高度保持不变。
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-13">
+      <h4>实验 13：单行道？</h4>
+      <p><strong>准备：</strong>重置。把脉冲发生器 1 的针插入黄色细胞体，把示波器 1 的针插入绿色轴突。慢放 100×，然后时间 5&nbsp;ms/Div。</p>
+      <ol>
+        <li>按脉冲发生器 1 的单个脉冲，再按“开始”。走过一个屏幕宽度后，按“暂停”。</li>
+      </ol>
+      <ol class="questions">
+        <li>示波器 1（绿色）、3（黄色）和 4（紫色）显示什么？</li>
+        <li>突触的两侧可能有什么不同？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>黄色细胞产生动作电位，紫色树突以 EPSP 作出反应。绿色轴突虽然紧靠兴奋的黄色细胞，却保持在 −70&nbsp;mV。</p>
+        <p class="key">化学突触只向一个方向传递，就像一个单向阀。</p>
+      </details>
+    </section>
+
+    <h4 id="synapse-explained">解释：突触是怎样工作的</h4>
+    <p>
+      在化学突触处，细胞并不相互接触。突触小体与突触后细胞之间是<strong>突触间隙</strong>。神经递质把信号带过间隙。一个重要的例子是<strong>乙酰胆碱（ACh）</strong>：
+    </p>
+    <figure>
+      <svg viewBox="0 0 620 420" role="img" aria-label="
+        兴奋性突触示意图，标有七个编号的步骤。">
+        <rect class="medium" width="620" height="420" rx="10" />
+        <path class="presynaptic" d="M 275 0 V 45 C 275 80, 165 75, 145 130 C 132 170, 145 200, 180 200
+          H 450 C 485 200, 498 170, 485 130 C 465 75, 355 80, 355 45 V 0" />
+        <path class="postsynaptic" d="M 70 285 H 560 V 400 H 70 Z" />
+        <path class="membrane" d="M 70 285 H 560" />
+        <path class="arrow" d="M 315 8 V 52 M 307 42 L 315 54 L 323 42" />
+        <circle class="number" cx="340" cy="30" r="12" />
+        <text x="340" y="35" text-anchor="middle" class="number">1</text>
+        <path class="voltage-gated" d="M 182 185 h 9 v 30 h -9 z M 199 185 h 9 v 30 h -9 z" />
+        <path class="arrow" d="M 195 248 V 160 M 187 171 L 195 158 L 203 171" />
+        <text x="205" y="246">Ca²⁺</text>
+        <circle class="number" cx="168" cy="168" r="12" />
+        <text x="168" y="173" text-anchor="middle" class="number">2</text>
+        <circle class="vesicle" cx="262" cy="120" r="17" />
+        <path class="transmitter" d="M 256 114 h 0 M 268 115 h 0 M 262 121 h 0 M 256 127 h 0 M 269 127 h 0" />
+        <circle class="vesicle" cx="330" cy="108" r="17" />
+        <path class="transmitter" d="M 324 102 h 0 M 336 103 h 0 M 330 109 h 0 M 324 115 h 0 M 337 115 h 0" />
+        <circle class="vesicle" cx="392" cy="128" r="17" />
+        <path class="transmitter" d="M 386 122 h 0 M 398 123 h 0 M 392 129 h 0 M 386 135 h 0 M 399 135 h 0" />
+        <circle class="vesicle" cx="345" cy="158" r="17" />
+        <path class="transmitter" d="M 339 152 h 0 M 351 153 h 0 M 345 159 h 0 M 339 165 h 0 M 352 165 h 0" />
+        <path class="vesicle" d="M 277 200 C 268 190, 270 168, 287 168 C 304 168, 306 190, 297 200" />
+        <path class="transmitter" d="M 281 180 h 0 M 292 178 h 0 M 287 188 h 0 M 284 206 h 0 M 292 214 h 0 M 280 222 h 0 M 296 228 h 0 M 288 238 h 0" />
+        <circle class="number" cx="262" cy="160" r="12" />
+        <text x="262" y="165" text-anchor="middle" class="number">3</text>
+        <path class="leader" d="M 405 118 L 470 70" />
+        <text x="474" y="68">含 ACh 的突触小泡</text>
+        <path class="ligand-gated" d="M 277 270 h 9 v 30 h -9 z M 294 270 h 9 v 30 h -9 z" />
+        <path class="ligand-gated" d="M 367 270 h 9 v 30 h -9 z M 384 270 h 9 v 30 h -9 z" />
+        <path class="transmitter" d="M 279 264 h 0 M 301 264 h 0 M 369 264 h 0" />
+        <path class="arrow" d="M 290 258 V 338 M 282 327 L 290 340 L 298 327" />
+        <text x="302" y="340">Na⁺</text>
+        <circle class="number" cx="336" cy="262" r="12" />
+        <text x="336" y="267" text-anchor="middle" class="number">4</text>
+        <circle class="number" cx="264" cy="330" r="12" />
+        <text x="264" y="335" text-anchor="middle" class="number">5</text>
+        <path class="enzyme" d="M 448 270 L 462 256 A 20 20 0 1 0 462 284 Z" />
+        <path class="transmitter" d="M 466 270 h 0" />
+        <circle class="number" cx="418" cy="262" r="12" />
+        <text x="418" y="267" text-anchor="middle" class="number">6</text>
+        <path class="arrow" d="M 482 262 C 505 235, 500 205, 468 178 M 471 192 L 466 176 L 482 180" />
+        <circle class="number" cx="512" cy="228" r="12" />
+        <text x="512" y="233" text-anchor="middle" class="number">7</text>
+        <text x="12" y="120">突触小体</text>
+        <text x="12" y="246">突触间隙</text>
+        <text x="84" y="390">突触后细胞的树突</text>
+      </svg>
+      <figcaption>图 5：以乙酰胆碱为递质的兴奋性突触。橙色：电压门控 Ca²⁺ 通道；紫色：配体门控通道；红点：ACh；灰色：乙酰胆碱酯酶。</figcaption>
+    </figure>
+    <ol>
+      <li>动作电位到达突触小体，使其膜去极化。</li>
+      <li>电压门控 Ca²⁺ 通道打开，Ca²⁺ 流入。</li>
+      <li>突触小泡因此与膜融合，把 ACh 释放到突触间隙中。</li>
+      <li>ACh 与突触后细胞的受体结合。这些受体同时也是离子通道，它们随之打开。</li>
+      <li>Na⁺ 流入，使膜轻微去极化：产生 EPSP。</li>
+      <li>乙酰胆碱酯酶把 ACh 分解成胆碱和乙酸盐。通道关闭。</li>
+      <li>突触小体重新摄取胆碱，并用它合成新的 ACh。</li>
+    </ol>
+
+    <p>这样就可以解释测量结果：</p>
+    <ul>
+      <li>
+        <strong>延迟（实验 11）：</strong>第 2 至第 4 步需要时间：Ca²⁺ 流入、递质释放、穿过间隙以及 ACh 的结合。模拟没有逐一计算这些步骤，而是采用一个固定的延迟。
+      </li>
+      <li><strong>信号较长（实验 11）：</strong>树突中的通道只是逐渐关闭，因此 EPSP 消退得很慢。</li>
+      <li><strong>单向传递（实验 13）：</strong>只有突触小体含有装着神经递质的小泡，只有对面的膜具有相应的受体。</li>
+    </ul>
+
+    <h3 id="channels">9 两类离子通道</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">电压门控</th>
+          <th scope="col">配体门控</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">打开的条件</th>
+          <td>膜去极化时</td>
+          <td>合适的物质（配体）结合时</td>
+        </tr>
+        <tr>
+          <th scope="row">例子</th>
+          <td>轴突中的 Na⁺ 和 K⁺ 通道，突触小体中的 Ca²⁺ 通道</td>
+          <td>乙酰胆碱受体，GABA 受体</td>
+        </tr>
+        <tr>
+          <th scope="row">信号</th>
+          <td>动作电位：全或无</td>
+          <td>突触后电位：分级，取决于神经递质的数量</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-7">
+      <h4>练习 7：哪种通道在哪里？</h4>
+      <p>在以下位置，起决定作用的是哪些通道：轴丘、郎飞结、突触小体、突触处的树突？它们打开时会发生什么？</p>
+      <details>
+        <summary>答案</summary>
+        <ul>
+          <li>轴丘和郎飞结：电压门控 Na⁺ 和 K⁺ 通道。产生动作电位。</li>
+          <li>突触小体：电压门控 Ca²⁺ 通道。Ca²⁺ 流入，小泡释放神经递质。</li>
+          <li>突触处的树突：配体门控通道。产生突触后电位。</li>
+        </ul>
+      </details>
+    </section>
+
+    <h3 id="muscle">10 神经肌肉突触</h3>
+    <p>肌肉也通过突触来控制：一个运动神经元终止于一根肌纤维。肌纤维上的接触部位称为<strong>运动终板</strong>，神经递质是乙酰胆碱。步骤与图 5 相同，但有两点特殊：</p>
+    <ul>
+      <li>
+        这里的 EPSP 称为<strong>终板电位</strong>，约 50&nbsp;mV，非常大。达到阈值大约只需 30&nbsp;mV。因此在正常情况下，每个到达的动作电位也会在肌纤维中引起一个动作电位。
+      </li>
+      <li>肌纤维的动作电位使储存在其内部的 Ca²⁺ 释放出来。肌纤维随之收缩。</li>
+    </ul>
+    <section class="task" id="task-8">
+      <h4>练习 8：比较肌肉与神经元</h4>
+      <p>相比之下，黄色细胞的细胞体中的 EPSP 有多大（实验 12）？由此可以得出什么？为什么在肌肉处每个信号都能通过是有意义的？</p>
+      <details>
+        <summary>答案</summary>
+        <p>
+          在黄色细胞体中只有约 9&nbsp;mV。单独一个信号不会引起动作电位，因此细胞可以权衡许多信号。在肌肉处已经没有什么需要权衡：是否收缩已经由神经系统决定，这个命令必须可靠地到达。
+        </p>
+      </details>
+    </section>
+
+    <h2>第 4 部分：信号的整合 <span class="level">提高水平</span></h2>
+
+    <h3 id="spatial-summation">11 空间总和</h3>
+    <p>实验 3 已经表明：两个信号比一个信号作用更大。这时轴丘处发生了什么？</p>
+    <section class="experiment" id="experiment-14">
+      <h4>实验 14：两条轴突，一个目标</h4>
+      <p>
+        <strong>准备：</strong>重置。慢放 100×，然后时间 5&nbsp;ms/Div。每次测量前先按“停止”，再按单个脉冲，最后按“开始”。这样脉冲就会完全同时开始。
+      </p>
+      <ol>
+        <li>只用脉冲发生器 1（青绿色）。记下示波器 1 和 2 上的最高值。</li>
+        <li>只用脉冲发生器 2（绿色）。再次读数。</li>
+        <li>两台一起。同时观察示波器 3 和 4。</li>
+        <li>
+          慢放 1000×，然后时间 2&nbsp;ms/Div。只触发脉冲发生器 1，按“开始”。时钟显示 5&nbsp;ms 时，触发脉冲发生器 2。然后用 20&nbsp;ms 重复一次。
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>什么时候轴丘处产生动作电位，什么时候不产生？</li>
+        <li>两个信号在时间上必须相隔多近？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">刺激</th>
+              <th scope="col">示波器 1（树突）</th>
+              <th scope="col">示波器 2（轴丘）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>只有青绿色</td><td>−59&nbsp;mV</td><td>−63&nbsp;mV</td></tr>
+            <tr><td>只有绿色</td><td>−61&nbsp;mV</td><td>−64&nbsp;mV</td></tr>
+            <tr><td>两者同时</td><td colspan="2">动作电位</td></tr>
+            <tr><td>绿色晚 5&nbsp;ms</td><td colspan="2">动作电位</td></tr>
+            <tr><td>绿色晚 20&nbsp;ms</td><td colspan="2">没有动作电位</td></tr>
+          </tbody>
+        </table>
+        <p class="key"><strong>空间总和：</strong>来自不同突触的 EPSP 如果大约同时到达，就会相互叠加。如果总和在轴丘处达到阈值，就会产生动作电位。</p>
+      </details>
+    </section>
+
+    <h3 id="temporal-summation">12 时间总和</h3>
+    <p>单独一条轴突也能使黄色细胞发放吗？</p>
+    <section class="experiment" id="experiment-15">
+      <h4>实验 15：一条轴突，许多脉冲</h4>
+      <p><strong>准备：</strong>重置。慢放 100×，然后时间 10&nbsp;ms/Div。只刺激绿色轴突。</p>
+      <ol>
+        <li>把脉冲发生器 2 的脉冲间隔设为 50&nbsp;ms，打开它并按“开始”。走过一个屏幕宽度后，按“暂停”，记下示波器 1 上的最高值。</li>
+        <li>按“停止”，用 20、10 和 5&nbsp;ms 的脉冲间隔重复。</li>
+      </ol>
+      <ol class="questions">
+        <li>脉冲相继得更快时，EPSP 会怎样？</li>
+        <li>脉冲间隔为多少时黄色细胞开始发放？在多少个脉冲之后？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">脉冲间隔</th>
+              <th scope="col">示波器 1 上的最高值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>50&nbsp;ms</td><td>−61&nbsp;mV</td></tr>
+            <tr><td>20&nbsp;ms</td><td>−59&nbsp;mV</td></tr>
+            <tr><td>10&nbsp;ms</td><td>−57&nbsp;mV</td></tr>
+            <tr><td>5&nbsp;ms</td><td>动作电位，第一个出现在第三个脉冲之后</td></tr>
+          </tbody>
+        </table>
+        <p class="key"><strong>时间总和：</strong>同一突触处的 EPSP 如果相继得很快，前一个还没有消退，就会相互叠加。</p>
+      </details>
+    </section>
+
+    <h3 id="inhibition">13 抑制性突触</h3>
+    <p>红色轴突有一个抑制性突触。它的神经递质（例如 GABA）打开 Cl⁻ 通道。Cl⁻ 流入，细胞内变得更负一些：<strong>抑制性突触后电位（IPSP）</strong>。</p>
+    <section class="experiment" id="experiment-16">
+      <h4>实验 16：IPSP 与 EPSP</h4>
+      <p>
+        <strong>准备：</strong>重置。把脉冲发生器 1 的针从青绿色轴突移到红色轴突。把示波器 1 的中心设为 −70&nbsp;mV，电压设为 1&nbsp;mV/Div。慢放 100×，然后时间 5&nbsp;ms/Div。每次测量前按“停止”。
+      </p>
+      <ol>
+        <li>只触发脉冲发生器 1（红色），读取 IPSP 的高度。</li>
+        <li>把示波器 1 的电压设为 2&nbsp;mV/Div。只触发脉冲发生器 2（绿色），读取 EPSP 的高度。</li>
+        <li>同时触发两台。</li>
+      </ol>
+      <ol class="questions">
+        <li>IPSP 与 EPSP 有什么不同？</li>
+        <li>IPSP 对 EPSP 有什么影响？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>
+          IPSP 使电压降低约 2&nbsp;mV，EPSP 使电压升高约 9&nbsp;mV。两者一起只有约 6&nbsp;mV。因此 IPSP 使 EPSP 减少的量比它自身的高度还大：开放的 Cl⁻ 通道还会进一步减弱去极化。
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-17">
+      <h4>实验 17：兴奋对抑制</h4>
+      <p>
+        <strong>准备：</strong>重置。慢放 100×，然后时间 10&nbsp;ms/Div。把脉冲发生器 2 的脉冲间隔设为 5&nbsp;ms，并打开它。它的三根针以相同的节奏进行刺激。
+      </p>
+      <ol>
+        <li>按“开始”，走过两个屏幕宽度后按“暂停”。数出示波器 2 屏幕上的动作电位。</li>
+        <li>把脉冲发生器 2 的第二根针插入红色轴突，让时钟继续走，然后计数。</li>
+        <li>把脉冲发生器 2 的第三根针插入橙红色轴突，再次计数。</li>
+        <li>把红色轴突中的针拖到溶液中，最后再数一次。</li>
+      </ol>
+      <ol class="questions">
+        <li>抑制对一条兴奋性轴突有什么作用？对两条呢？</li>
+        <li>神经系统为什么需要抑制性突触？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">受刺激的轴突</th>
+              <th scope="col">120&nbsp;ms 内的动作电位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>绿色</td><td>约 8 个</td></tr>
+            <tr><td>绿色和红色</td><td>没有</td></tr>
+            <tr><td>绿色、橙红色和红色</td><td>约 11 个</td></tr>
+            <tr><td>绿色和橙红色</td><td>约 13 个</td></tr>
+          </tbody>
+        </table>
+        <p>
+          对一条兴奋性轴突，抑制已经足够：不再达到阈值。对两条轴突，它只降低频率。因此细胞是否发放、发放多少，取决于哪些信号汇合在一起。抑制性突触可以减弱信号，也可以完全阻断信号，所以并不是每次兴奋都会传递下去。
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-9">
+      <h4>练习 9：两种信号</h4>
+      <p>动作电位与突触后电位（EPSP 和 IPSP）有什么不同？请比较高度、持续时间、传播和阈值。实验 5、11 和 12 会有帮助。</p>
+      <details>
+        <summary>答案</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">动作电位</th>
+              <th scope="col">EPSP 和 IPSP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">高度</th>
+              <td>总是相同，全或无</td>
+              <td>分级，取决于信号</td>
+            </tr>
+            <tr><th scope="row">持续时间</th><td>约 2&nbsp;ms</td><td>几十毫秒</td></tr>
+            <tr>
+              <th scope="row">传播</th>
+              <td>不断更新，高度保持不变</td>
+              <td>随距离减弱</td>
+            </tr>
+            <tr><th scope="row">阈值</th><td>有</td><td>没有</td></tr>
+            <tr>
+              <th scope="row">总和</th>
+              <td>没有，因为存在不应期</td>
+              <td>有，空间总和与时间总和</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+
+    <h2>第 5 部分：毒物与药物</h2>
+
+    <h3 id="substances">14 作用于突触的物质</h3>
+    <p>许多毒物和药物作用于以乙酰胆碱为递质的突触：</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">物质</th>
+          <th scope="col">来源或用途</th>
+          <th scope="col">在突触处的作用</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>箭毒</td>
+          <td>来自南美洲和中美洲的箭头毒药</td>
+          <td>占据 ACh 受体，但不使其打开</td>
+        </tr>
+        <tr>
+          <td>肉毒毒素（“保妥适”）</td>
+          <td>一种细菌的毒素，也用作药物</td>
+          <td>阻止突触小体释放 ACh</td>
+        </tr>
+        <tr>
+          <td>新斯的明</td>
+          <td>治疗重症肌无力的药物</td>
+          <td>抑制乙酰胆碱酯酶</td>
+        </tr>
+        <tr>
+          <td>沙林</td>
+          <td>化学武器，极少量即可致命</td>
+          <td>抑制乙酰胆碱酯酶</td>
+        </tr>
+        <tr>
+          <td>尼古丁</td>
+          <td>来自烟草的成瘾物质</td>
+          <td>与一部分 ACh 受体结合，并像 ACh 一样使其打开</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-10">
+      <h4>练习 10：是哪种物质？</h4>
+      <p>模拟中没有毒物。图 6 显示动作电位到达后，突触后的示波器会显示什么。屏幕 A 是没有加入物质时的测量结果。</p>
+      <figure>
+      <svg viewBox="0 0 620 132" role="img" aria-label="
+        四个屏幕。A：无药物时的 EPSP。B：更高、更长。C：直线。D：明显较小。">
+        <g transform="translate(4 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 78 L 28 57 L 32 50 L 36 46 L 40 46 L 44 49 L 48 53 L 52 56
+            L 56 60 L 60 63 L 64 65 L 68 67 L 72 69 L 76 71 L 80 72 L 84 73 L 88 74
+            L 92 75 L 96 76 L 100 76 L 104 77 L 108 77 L 112 78 L 116 78 L 120 79 L 124 79
+            L 128 79 L 132 79 L 136 79 L 140 79
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">A</text>
+        </g>
+        <g transform="translate(161 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 80 L 28 78 L 32 61 L 36 43 L 40 34 L 44 28 L 48 23 L 52 20
+            L 56 19 L 60 18 L 64 19 L 68 20 L 72 22 L 76 25 L 80 29 L 84 32 L 88 35
+            L 92 38 L 96 41 L 100 44 L 104 46 L 108 48 L 112 51 L 116 52 L 120 54 L 124 56
+            L 128 58 L 132 59 L 136 60 L 140 62
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">B</text>
+        </g>
+        <g transform="translate(318 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 H 140
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">C</text>
+        </g>
+        <g transform="translate(475 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 79 L 28 73 L 32 70 L 36 69 L 40 69 L 44 70 L 48 71 L 52 72
+            L 56 73 L 60 74 L 64 75 L 68 76 L 72 76 L 76 77 L 80 77 L 84 78 L 88 78
+            L 92 78 L 96 79 L 100 79 L 104 79 L 108 79 L 112 79 L 116 79 L 120 80 L 124 80
+            L 128 80 L 132 80 L 136 80 L 140 80
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">D</text>
+        </g>
+      </svg>
+        <figcaption>图 6：没有加入物质（A）和加入三种不同物质（B 至 D）时的突触后电位。所有屏幕的设置相同。</figcaption>
+      </figure>
+      <ol class="questions">
+        <li>哪条曲线对应肉毒毒素，哪条对应新斯的明，哪条对应少量箭毒？</li>
+        <li>箭毒减弱信号，沙林延长信号。为什么两者都可能导致窒息？</li>
+        <li>使用尼古丁时，即使没有动作电位到达，也能测到什么？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>
+            肉毒毒素：C，没有 ACh 就没有反应。新斯的明：B，ACh 分解得更慢，作用更强、更久。少量箭毒：D，一部分受体被占据。如果箭毒很多，曲线会像 C 那样保持平直。
+          </li>
+          <li>两者都干扰呼吸肌的突触。有箭毒时，信号不再到达；有沙林时，信号不再停止。在这两种情况下，肌肉都无法再受控制。</li>
+          <li>类似 EPSP 的去极化，因为尼古丁本身就能打开通道。</li>
+        </ol>
+      </details>
+    </section>
+    <section class="task" id="task-11">
+      <h4>练习 11：解药</h4>
+      <p>手术后，新斯的明可以消除类箭毒药物的作用。为什么一种作用于完全不同部位的物质会有帮助？</p>
+      <details>
+        <summary>答案</summary>
+        <p>箭毒和 ACh 竞争同样的受体。新斯的明抑制分解时，间隙中积累的 ACh 增多。它更频繁地占据空闲的受体，终板电位又能达到阈值。</p>
+      </details>
+    </section>
+
+
+    <h2>第 6 部分：感觉细胞、激素与学习 <span class="level">提高水平</span></h2>
+
+    <h3 id="receptor-potential">15 感受器电位</h3>
+    <p>
+      感觉细胞把压力或气味等刺激转换成膜电位的变化。这种变化称为<strong>感受器电位</strong>。在实验中，黄色细胞最上方的树突扮演接收刺激的末梢。刺激来自脉冲发生器：长脉冲加短间隔相当于持续刺激，电压代表刺激的强度。
+    </p>
+    <section class="experiment" id="experiment-18">
+      <h4>实验 18：从刺激到频率</h4>
+      <p>
+        <strong>准备：</strong>重置。把脉冲发生器 1 的针插入最上方黄色树突的尖端，位于细胞体的右上方。把示波器 1 的针插入同一条树突，就在它的下方。把脉冲发生器 1 的脉冲宽度设为 10&nbsp;ms，脉冲间隔设为 1&nbsp;ms。慢放 100×，时间会自动变为 20&nbsp;ms/Div。
+      </p>
+      <ol>
+        <li>把电压设为 5&nbsp;mV，打开脉冲发生器 1，按“开始”。走过一个屏幕宽度后，按“暂停”。读取示波器 1 上的最高值，数出示波器 3 上的动作电位。</li>
+        <li>按“停止”，用 10、20、30、50 和 100&nbsp;mV 重复。</li>
+      </ol>
+      <ol class="questions">
+        <li>在 5、10 和 20&nbsp;mV 时，感受器电位怎样变化？</li>
+        <li>刺激更强时，示波器 3 上有什么变化？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">刺激</th>
+              <th scope="col">示波器 1 上的最高值</th>
+              <th scope="col">240&nbsp;ms 内的动作电位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>5&nbsp;mV</td><td>−65&nbsp;mV</td><td>没有</td></tr>
+            <tr><td>10&nbsp;mV</td><td>−60&nbsp;mV</td><td>没有</td></tr>
+            <tr><td>20&nbsp;mV</td><td>−52&nbsp;mV</td><td>没有</td></tr>
+            <tr><td>30&nbsp;mV</td><td>动作电位</td><td>约 11 个</td></tr>
+            <tr><td>50&nbsp;mV</td><td>动作电位</td><td>约 17 个</td></tr>
+            <tr><td>100&nbsp;mV</td><td>动作电位</td><td>约 25 个</td></tr>
+          </tbody>
+        </table>
+        <p>数值在很大程度上取决于针离细胞体有多远。离细胞体越近，较弱的刺激就能引起动作电位。</p>
+        <p class="key">感受器电位是分级的：刺激越强，电位越高。如果它在轴丘处达到阈值，就会产生动作电位。动作电位的<strong>频率</strong>随刺激强度升高。</p>
+      </details>
+    </section>
+
+    <h3 id="sensory-cells">16 初级和次级感觉细胞</h3>
+    <figure>
+      <svg viewBox="0 0 620 262" role="img" aria-label="
+        上方是有自己轴突的初级感觉细胞，下方是没有轴突的次级感觉细胞，它通过突触使一个神经元兴奋。">
+        <text x="160" y="20" text-anchor="middle" class="letter">初级感觉细胞</text>
+        <path class="arrow" d="M 20 62 H 66 M 55 54 L 68 62 L 55 70" />
+        <text x="42" y="46" text-anchor="middle">刺激</text>
+        <path class="nerve" d="M 82 50 H 100 M 78 62 H 100 M 82 74 H 100" />
+        <path class="nerve-cell" d="M 98 48 C 115 48, 125 54, 138 52 C 150 34, 182 34, 192 56
+          H 520 C 530 46, 546 50, 546 62 C 546 74, 530 78, 520 68 H 192
+          C 182 90, 150 90, 138 72 C 125 70, 115 76, 98 76 Z" />
+        <circle class="nucleus" cx="165" cy="62" r="10" />
+        <text x="120" y="112" text-anchor="middle">感受器电位</text>
+        <text x="370" y="96" text-anchor="middle">动作电位</text>
+        <text x="370" y="44" text-anchor="middle">轴突</text>
+        <text x="120" y="150" text-anchor="middle" class="letter">次级感觉细胞</text>
+        <path class="arrow" d="M 20 194 H 66 M 55 186 L 68 194 L 55 202" />
+        <text x="42" y="178" text-anchor="middle">刺激</text>
+        <path class="nerve" d="M 82 182 H 100 M 78 194 H 100 M 82 206 H 100" />
+        <rect class="sensory-cell" x="98" y="168" width="84" height="52" rx="16" />
+        <circle class="nucleus" cx="135" cy="194" r="10" />
+        <path class="nerve-cell" d="M 194 182 C 215 184, 225 188, 252 186 C 264 168, 296 168, 306 188
+          H 520 C 530 178, 546 182, 546 194 C 546 206, 530 210, 520 200 H 306
+          C 296 222, 264 222, 252 202 C 225 200, 215 204, 194 206 Z" />
+        <circle class="nucleus" cx="279" cy="194" r="10" />
+        <text x="188" y="242" text-anchor="middle">突触</text>
+        <path class="leader" d="M 188 228 V 212" />
+        <text x="90" y="242" text-anchor="middle">感受器电位</text>
+        <text x="420" y="228" text-anchor="middle">动作电位</text>
+        <text x="420" y="176" text-anchor="middle">神经元</text>
+      </svg>
+      <figcaption>图 7：两类感觉细胞示意图。</figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">初级感觉细胞</th>
+          <th scope="col">次级感觉细胞</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">结构</th><td>有自己轴突的神经元</td><td>没有轴突</td></tr>
+        <tr>
+          <th scope="row">产生</th>
+          <td>感受器电位和动作电位</td>
+          <td>只产生感受器电位</td>
+        </tr>
+        <tr>
+          <th scope="row">传递信号</th>
+          <td>通过自己的轴突</td>
+          <td>通过突触：根据刺激的强弱释放或多或少的神经递质，下一个神经元才产生动作电位。</td>
+        </tr>
+        <tr>
+          <th scope="row">例子</th>
+          <td>鼻中的嗅细胞，皮肤的触觉感受器</td>
+          <td>舌上的味觉细胞，内耳的毛细胞</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-12">
+      <h4>练习 12：给实验 18 归类</h4>
+      <ol class="questions">
+        <li>实验 18 模仿的是哪类感觉细胞？从哪里可以看出？</li>
+        <li>品尝味道时，第一个动作电位在哪里产生？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>初级感觉细胞：同一个细胞接收刺激，并在自己的轴突中产生动作电位。</li>
+          <li>在突触后的神经元中。味觉细胞本身只释放神经递质。</li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="hormones">17 激素</h3>
+    <p>
+      神经元在突触处释放神经递质。内分泌腺把它们的信使物质，即<strong>激素</strong>，释放到血液中。激素由此到达全身，但只作用于具有相应受体的<strong>靶细胞</strong>。这通常比通过神经的兴奋慢。进入靶细胞有两条途径：
+    </p>
+    <ul>
+      <li>肾上腺素等<strong>水溶性激素</strong>不能穿过细胞膜。它们在细胞外与受体结合。在细胞内，第二信使（常常是 cAMP）继续传递信号，并激活酶。</li>
+      <li>皮质醇等<strong>类固醇激素</strong>穿过细胞膜，在细胞内与受体结合。它们共同控制哪些基因被读取。</li>
+    </ul>
+    <p>激素与神经系统共同工作。在压力下，下丘脑（脑的一部分）同时利用两条途径：</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">快，通过神经</th>
+          <th scope="col">慢，通过激素</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>下丘脑通过脊髓使交感神经系统的神经元兴奋。</td>
+          <td>下丘脑释放激素 CRH。</td>
+        </tr>
+        <tr>
+          <td>这些神经元在肾上腺髓质处释放乙酰胆碱。</td>
+          <td>随后垂体把激素 ACTH 释放到血液中。</td>
+        </tr>
+        <tr>
+          <td>肾上腺髓质把肾上腺素和去甲肾上腺素释放到血液中。</td>
+          <td>随后肾上腺皮质把皮质醇释放到血液中。</td>
+        </tr>
+        <tr>
+          <td>心率、血压和血糖迅速升高。</td>
+          <td>压力持续较久时，储存物质被分解，免疫系统受到抑制。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>血液中皮质醇较多时，会抑制下丘脑和垂体：这就是<strong>负反馈</strong>。</p>
+    <section class="task" id="task-13">
+      <h4>练习 13：神经与激素</h4>
+      <ol class="questions">
+        <li>神经元的信号在哪里变成血液中的激素？</li>
+        <li>为什么肾上腺素同时作用于许多器官，而神经递质只作用于一个细胞？</li>
+        <li>肾上腺素留在细胞外，怎么能激活细胞内的酶？</li>
+        <li>如果反馈失效，皮质醇水平会怎样？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>在肾上腺髓质：神经元释放的乙酰胆碱在那里引起肾上腺素的释放，这又是一个像第 3 部分那样的突触。下丘脑也是这样的地方，它释放 CRH。</li>
+          <li>肾上腺素随血液到达各处，许多器官都有相应的受体。神经递质只穿过狭窄的突触间隙到达相邻细胞。</li>
+          <li>它与膜上的受体结合。受体在细胞内引起第二信使（如 cAMP）的形成，第二信使再激活酶。</li>
+          <li>它会不断升高，因为尽管皮质醇很多，CRH 和 ACTH 也不会受到抑制。</li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="learning">18 突触处的学习</h3>
+    <section class="experiment" id="experiment-19">
+      <h4>实验 19：模拟会学习吗？</h4>
+      <p>
+        <strong>准备：</strong>重置。把示波器 1 的针插入绿色突触小体下方的黄色树突。把它的中心设为 −60&nbsp;mV，电压设为 2&nbsp;mV/Div。慢放 100×，然后时间 5&nbsp;ms/Div。把脉冲发生器 2 的脉冲间隔设为 5&nbsp;ms。
+      </p>
+      <ol>
+        <li>按“开始”，再按单个脉冲，测量 EPSP 的高度。</li>
+        <li>把脉冲发生器 2 打开约 200&nbsp;ms，然后关闭。</li>
+        <li>等待两个屏幕宽度的时间，再按一次单个脉冲，测量 EPSP。</li>
+      </ol>
+      <ol class="questions">
+        <li>许多信号使 EPSP 发生变化了吗？</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>没有，前后都约为 12&nbsp;mV。模拟中的突触不会学习。</p>
+      </details>
+    </section>
+    <p>
+      在真实的神经元中，许多信号快速相继到达之后，突触可以在数小时、数天或更长时间内增强：<strong>长时程增强（LTP）</strong>。它在海马体中研究得很充分，海马体是脑中对记忆很重要的部分。那里的神经递质是谷氨酸。它与两类受体结合：
+    </p>
+    <ol>
+      <li><strong>AMPA 受体</strong>让 Na⁺ 流入，产生 EPSP。<strong>NMDA 受体</strong>起初仍被 Mg²⁺ 堵住。</li>
+      <li>许多信号快速相继到达时，膜强烈去极化。Mg²⁺ 脱离，Ca²⁺ 通过 NMDA 受体流入。</li>
+      <li>Ca²⁺ 使更多 AMPA 受体嵌入膜中。同样数量的谷氨酸现在能引起更大的 EPSP。</li>
+      <li>为了使增强持续数天，细胞会合成新的蛋白质，也会形成新的突触。</li>
+    </ol>
+    <p>如果突触只被微弱地使用，它也可能减弱。突触强度的这种变化被认为是学习和记忆的基础。</p>
+    <section class="task" id="task-14">
+      <h4>练习 14：会学习的突触</h4>
+      <ol class="questions">
+        <li>在实验 19 中，如果突触具有 LTP，会测到什么？</li>
+        <li>在实验 14 中，绿色轴突单独不能引起动作电位。LTP 会使这里发生什么变化？</li>
+        <li>为什么 LTP 的产生需要时间总和？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>脉冲串之后 EPSP 会比之前高，数小时后仍然如此。</li>
+          <li>EPSP 更大时，绿色轴突单独也可能达到阈值。以前不起作用的信号现在能够通过。</li>
+          <li>只有许多 EPSP 相互叠加，膜才会强烈去极化，使 Mg²⁺ 离开 NMDA 受体。</li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="limits">19 模型的局限</h3>
+    <p>模拟总会省略一些内容。这里做了哪些简化，见<a href="../about/zh.html">背景知识</a>页面的“简化之处”。</p>
+    <section class="task" id="task-15">
+      <h4>练习 15：模型与现实</h4>
+      <ol class="questions">
+        <li>这些实验中的哪些做法在真实的神经元上行不通？举出三个例子。</li>
+        <li>与真实的实验相比，模拟有哪些优点？</li>
+      </ol>
+      <details>
+        <summary>答案</summary>
+        <ol class="questions">
+          <li>例如：用勾选框打开和关闭髓鞘；让时间停住或使细胞重置；任意多次刺激细胞而细胞不发生变化。</li>
+          <li>例如：只持续几毫秒的过程可以慢放观看；每个实验都可以精确重复；只有被调整的条件发生变化；不需要使用动物。</li>
+        </ol>
+      </details>
+    </section>
+
+
+    <h2>参考资料</h2>
+    <p>测量值来自模拟。基础水平和提高水平的划分依据德国黑森州的教学大纲。</p>
+    <ul>
+      <li>
+        Hessisches Ministerium für Kultus, Bildung und Chancen: Kerncurriculum gymnasiale Oberstufe, Biologie, Ausgabe 2024，主题 Q2.3 “Neurobiologie”（德文）。<a href="https://kultus.hessen.de/sites/kultus.hessen.de/files/2025-10/kerncurriculum_gymnasiale_oberstufe-biologie.pdf">PDF</a>
+      </li>
+      <li>
+        OpenStax：Biology 2e（英文）。<a href="https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells">35.1</a> 神经元的结构，<a href="https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate">35.2</a> 离子分布、动作电位、突触、LTP，<a href="https://openstax.org/books/biology-2e/pages/36-1-sensory-processes">36.1</a> 感受器电位
+      </li>
+      <li>
+        OpenStax：Anatomy and Physiology 2e（英文）。<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle">10.2</a> 运动终板，<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">12.4</a> 膜电位的测量、动作电位，<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">12.5</a> 突触与总和，<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception">14.1</a> 感觉细胞，<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system">17.1</a> 和 <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones">17.2</a> 激素，<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands">17.6</a> 肾上腺与压力
+      </li>
+      <li>
+        OpenStax：Introduction to Behavioral Neuroscience（英文）。<a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-4-synaptic-mechanisms-of-long-term-memory">18.4</a> 长时程增强
+      </li>
+      <li>
+        J. H. Byrne：Neuroscience Online，UTHealth Houston（英文）。<a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter01.html">第 1 章</a> 用微电极测量，<a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter04.html">第 4 章</a> 终板电位、箭毒和新斯的明
+      </li>
+      <li>
+        维基百科（英文）：<a href="https://en.wikipedia.org/wiki/Resting_potential">Resting potential</a>，<a href="https://en.wikipedia.org/wiki/Chemical_synapse">Chemical synapse</a>，<a href="https://en.wikipedia.org/wiki/Acetylcholine">Acetylcholine</a>，<a href="https://en.wikipedia.org/wiki/Nicotinic_acetylcholine_receptor">Nicotinic acetylcholine receptor</a>，<a href="https://en.wikipedia.org/wiki/Curare">Curare</a>，<a href="https://en.wikipedia.org/wiki/Acetylcholinesterase_inhibitor">Acetylcholinesterase inhibitor</a>，<a href="https://en.wikipedia.org/wiki/Botulinum_toxin">Botulinum toxin</a>，<a href="https://en.wikipedia.org/wiki/Sarin">Sarin</a>，<a href="https://en.wikipedia.org/wiki/Chromaffin_cell">Chromaffin cell</a>
+      </li>
+      <li>
+        维基百科（德文）：<a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische Endplatte</a>，也包括 ACh 的分解和胆碱的摄取；<a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>，初级和次级感觉细胞
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">模拟</a>
+      &middot; <a href="../about/zh.html">背景知识</a>
+      &middot; <a href="../legal/impressum.html">法律信息</a>
+      &middot; <a href="../legal/privacy.html">隐私政策</a>
+    </footer>
+
+  </main>
+</body>
+</html>

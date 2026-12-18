@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial - Neuron</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text tutorial">
+  <main>
+
+    <nav class="languages" aria-label="Language">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en" aria-current="page">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Tutorial: Neuron and synapse</h1>
+    <p>
+      This tutorial leads through the simulation in 19 small experiments: first the devices, then
+      the neuron, the synapse and the integration of signals. It works best to measure and solve the
+      tasks first, and only then to open the evaluation.
+    </p>
+    <ul>
+      <li>
+        Open the <a href="../index.html" target="_blank">simulation</a> in a window of its own and
+        place it next to the tutorial.
+      </li>
+      <li>
+        Every experiment starts with <strong>Reset</strong>, the button with the circular arrow at
+        the bottom right of the control box. Needles, controls and clock are then back at the start.
+      </li>
+      <li>
+        Your own readings may differ a little from the evaluation. They depend on where exactly the
+        needle sits.
+      </li>
+      <li>
+        The parts marked <span class="level">advanced level</span> are only for advanced courses,
+        all others are for basic and advanced courses.
+      </li>
+    </ul>
+
+    <nav class="contents" aria-label="Contents">
+      <p>Part 1: The devices</p>
+      <ul>
+        <li><a href="#oscilloscope">1 The oscilloscope</a></li>
+        <li><a href="#generator">2 The pulse generator</a></li>
+        <li><a href="#setup">3 The experimental setup</a></li>
+      </ul>
+      <p>Part 2: The neuron</p>
+      <ul>
+        <li><a href="#structure">4 Structure of a neuron</a></li>
+        <li><a href="#resting-potential">5 Resting potential</a></li>
+        <li><a href="#action-potential">6 Action potential</a></li>
+        <li><a href="#conduction">7 Conduction</a></li>
+      </ul>
+      <p>Part 3: The synapse</p>
+      <ul>
+        <li><a href="#synapse">8 The excitatory chemical synapse</a></li>
+        <li><a href="#channels">9 Two kinds of ion channels</a></li>
+        <li><a href="#muscle">10 The neuromuscular synapse</a></li>
+      </ul>
+      <p>Part 4: Integration of signals <span class="level">advanced level</span></p>
+      <ul>
+        <li><a href="#spatial-summation">11 Spatial summation</a></li>
+        <li><a href="#temporal-summation">12 Temporal summation</a></li>
+        <li><a href="#inhibition">13 The inhibitory synapse</a></li>
+      </ul>
+      <p>Part 5: Poisons and medicines</p>
+      <ul>
+        <li><a href="#substances">14 Substances that act at the synapse</a></li>
+      </ul>
+      <p>Part 6: Sensory cells, hormones and learning <span class="level">advanced level</span></p>
+      <ul>
+        <li><a href="#receptor-potential">15 The receptor potential</a></li>
+        <li><a href="#sensory-cells">16 Primary and secondary sensory cells</a></li>
+        <li><a href="#hormones">17 Hormones</a></li>
+        <li><a href="#learning">18 Learning at the synapse</a></li>
+        <li><a href="#limits">19 Limits of the model</a></li>
+      </ul>
+    </nav>
+
+
+    <h2>Part 1: The devices</h2>
+
+    <h3 id="oscilloscope">1 The oscilloscope</h3>
+    <p>
+      An oscilloscope measures an electrical voltage and draws how it changes: time runs to the
+      right, voltage rises upwards. It always measures between two points, here between the tip of
+      the needle and the <strong>ground</strong>, an electrode in the medium. When the needle sits
+      in a cell, the oscilloscope shows the voltage of the inside compared with the outside: the
+      <strong>membrane potential</strong>.
+    </p>
+    <p>
+      The screen has 12 × 12 squares. On the controls, a square is called “Div”, short for
+      <i lang="en">division</i>. Three controls decide what you see:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Control</th>
+          <th scope="col">Meaning</th>
+          <th scope="col">At the start</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Voltage</td>
+          <td>This many millivolts correspond to one division upwards.</td>
+          <td>20&nbsp;mV/Div</td>
+        </tr>
+        <tr>
+          <td>Time</td>
+          <td>This many milliseconds correspond to one division to the right.</td>
+          <td>2&nbsp;ms/Div</td>
+        </tr>
+        <tr>
+          <td>Center</td>
+          <td>This voltage lies halfway up the screen.</td>
+          <td>−20&nbsp;mV</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      The brighter horizontal line lies at 0&nbsp;mV. The controls only change the picture, never
+      the signal. The buttons “Pulse 1” and “Pulse 2” show a thin strip at the bottom of the screen:
+      it shows when the pulse generators send a pulse. Its height is not a reading.
+    </p>
+    <p>Two checkboxes in the control box apply to all four oscilloscopes:</p>
+    <ul>
+      <li>
+        <strong>Scrolling picture:</strong> New values appear at the right edge, and the picture
+        moves to the left. Without the tick, a beam runs from left to right and overwrites the
+        previous picture.
+      </li>
+      <li>
+        <strong>Same time on all oscilloscopes:</strong> When you change the time on one
+        oscilloscope, it changes on all of them.
+      </li>
+    </ul>
+
+    <p>How to read a curve:</p>
+    <ol>
+      <li>Look at the three controls: what does one division mean?</li>
+      <li>
+        <strong>Voltage:</strong> Count the divisions from the 0&nbsp;mV line to the curve and
+        multiply by the value per division. Below the line, the voltage is negative.
+      </li>
+      <li>
+        <strong>Height of a signal:</strong> Count the divisions from the starting value to the
+        highest point.
+      </li>
+      <li>
+        <strong>Duration:</strong> Count the divisions to the right and multiply by the time per
+        division. This is easiest while the clock is stopped with “Pause”.
+      </li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 620 300" role="img" aria-label="
+        Screen of an oscilloscope with 12 by 12 divisions. The signal jumps from −60 mV to
+        +20 mV, stays there for 3 divisions and jumps back.">
+        <g transform="translate(170 14)">
+          <rect class="screen" width="240" height="240" />
+          <path class="grid" d="
+            M 20 0 V 240 M 40 0 V 240 M 60 0 V 240 M 80 0 V 240 M 100 0 V 240
+            M 120 0 V 240 M 140 0 V 240 M 160 0 V 240 M 180 0 V 240 M 200 0 V 240
+            M 220 0 V 240 M 0 20 H 240 M 0 40 H 240 M 0 60 H 240 M 0 80 H 240
+            M 0 100 H 240 M 0 120 H 240 M 0 140 H 240 M 0 160 H 240 M 0 180 H 240
+            M 0 200 H 240 M 0 220 H 240
+          " />
+          <path class="zero" d="M 0 100 H 240" />
+          <path class="trace" d="M 0 160 H 80 V 80 H 140 V 160 H 240" />
+          <path class="measure light" d="M 160 80 L 160 160 M 155 80 h 10 M 155 160 h 10" />
+          <path class="measure light" d="M 80 180 L 140 180 M 80 175 v 10 M 140 175 v 10" />
+        </g>
+        <text x="160" y="99" text-anchor="end">+20 mV</text>
+        <text x="160" y="119" text-anchor="end">0 mV</text>
+        <text x="160" y="139" text-anchor="end">Center: −20 mV</text>
+        <text x="160" y="179" text-anchor="end">−60 mV</text>
+        <path class="leader" d="M 335 134 H 420" />
+        <text x="426" y="130">Height: 4 divisions</text>
+        <text x="426" y="149">4 × 20 mV = 80 mV</text>
+        <path class="leader" d="M 280 199 V 262" />
+        <text x="280" y="278" text-anchor="middle">Duration: 3 divisions, 3 × 2 ms = 6 ms</text>
+      </svg>
+      <figcaption>
+        Figure 1: An example with 20&nbsp;mV/Div, 2&nbsp;ms/Div and center −20&nbsp;mV. The signal
+        jumps from −60&nbsp;mV to +20&nbsp;mV and back again after 6&nbsp;ms.
+      </figcaption>
+    </figure>
+
+    <section class="task" id="task-1">
+      <h4>Task 1: Practice reading</h4>
+      <figure>
+      <svg viewBox="0 0 620 268" role="img" aria-label="
+        Screen of an oscilloscope. The signal lies 7 divisions below the line of 0 mV, rises
+        by 3 divisions, stays there for 4 divisions and falls back.">
+        <g transform="translate(170 14)">
+          <rect class="screen" width="240" height="240" />
+          <path class="grid" d="
+            M 20 0 V 240 M 40 0 V 240 M 60 0 V 240 M 80 0 V 240 M 100 0 V 240
+            M 120 0 V 240 M 140 0 V 240 M 160 0 V 240 M 180 0 V 240 M 200 0 V 240
+            M 220 0 V 240 M 0 20 H 240 M 0 40 H 240 M 0 60 H 240 M 0 80 H 240
+            M 0 100 H 240 M 0 120 H 240 M 0 140 H 240 M 0 160 H 240 M 0 180 H 240
+            M 0 200 H 240 M 0 220 H 240
+          " />
+          <path class="zero" d="M 0 20 H 240" />
+          <path class="trace" d="M 0 160 H 60 V 100 H 140 V 160 H 240" />
+        </g>
+        <text x="420" y="39">brighter line: 0 mV</text>
+        <text x="420" y="112">Voltage: 10 mV/Div</text>
+        <text x="420" y="134">Time: 5 ms/Div</text>
+        <text x="420" y="156">Center: −50 mV</text>
+      </svg>
+        <figcaption>Figure 2: A different signal, different settings.</figcaption>
+      </figure>
+      <p>
+        What is the voltage before the signal? To what value does it rise? How long does the signal
+        last?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Before the signal, the curve lies 7 divisions below the 0&nbsp;mV line: 7 × 10&nbsp;mV, so
+          −70&nbsp;mV. The signal is 3 divisions high, so 30&nbsp;mV, and reaches −40&nbsp;mV. It
+          lasts 4 divisions: 4 × 5&nbsp;ms = 20&nbsp;ms.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-1">
+      <h4>Experiment 1: Measuring inside and outside</h4>
+      <p><strong>Setup:</strong> Reset. The clock stays at zero.</p>
+      <ol>
+        <li>
+          Read the voltage on oscilloscope 1. Its needle (green cable) sits in a dendrite of the
+          yellow cell.
+        </li>
+        <li>
+          Take the needle by its handle and drag it into the medium, to a place without a cell. Read
+          again.
+        </li>
+        <li>
+          Put the needle back into the yellow cell. Set “Center” to −70&nbsp;mV, then “Voltage” to
+          5&nbsp;mV/Div.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>What does the oscilloscope show in the cell, and what in the medium?</li>
+        <li>How can the value in the medium be explained?</li>
+        <li>What changes in step 3, and what stays the same?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          In the cell, the curve lies 3.5 divisions below the 0&nbsp;mV line: −70&nbsp;mV. In the
+          medium it is 0&nbsp;mV, because both measuring points are then outside, and there is no
+          voltage between them. In real experiments, the needle is a microelectrode: its tip is only
+          about a thousandth of a millimeter thick.
+        </p>
+        <p>
+          In step 3, the curve moves to the middle of the screen, and the 0&nbsp;mV line disappears.
+          The reading stays −70&nbsp;mV. Small changes now appear four times as large.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="generator">2 The pulse generator</h3>
+    <p>
+      A pulse generator stimulates a cell artificially: during a pulse, current flows through its
+      needle into the cell. Each of the two pulse generators has three needles, which send the same
+      pulses at the same time. Needles that only sit in the medium have no effect.
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Control</th><th scope="col">Meaning</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Voltage</td>
+          <td>Height of the pulse. A negative value reverses its polarity.</td>
+        </tr>
+        <tr><td>Pulse duration</td><td>How long one pulse lasts</td></tr>
+        <tr>
+          <td>Gap between pulses</td>
+          <td>Pause from the end of one pulse to the start of the next</td>
+        </tr>
+        <tr>
+          <td>Single pulse (lightning)</td>
+          <td>
+            Sends one single pulse. If the clock is not running, the pulse starts as soon as it
+            does.
+          </td>
+        </tr>
+        <tr><td>On/off</td><td>Switches a train of pulses on and off.</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <svg viewBox="0 0 620 185" role="img" aria-label="
+        Three rectangular pulses. Voltage, pulse duration, gap between pulses and period are
+        marked.">
+        <path class="curve" d="M 100 135 H 150 V 55 H 210 V 135 H 320 V 55 H 380 V 135 H 490 V 55 H 550 V 135 H 600" />
+        <path class="measure" d="M 135 135 L 135 55 M 130 135 h 10 M 130 55 h 10" />
+        <text x="126" y="100" text-anchor="end">Voltage</text>
+        <path class="measure" d="M 150 40 L 210 40 M 150 35 v 10 M 210 35 v 10" />
+        <text x="180" y="28" text-anchor="middle">Pulse duration</text>
+        <path class="measure" d="M 210 150 L 320 150 M 210 145 v 10 M 320 145 v 10" />
+        <text x="265" y="172" text-anchor="middle">Gap between pulses</text>
+        <path class="measure" d="M 320 40 L 490 40 M 320 35 v 10 M 490 35 v 10" />
+        <text x="405" y="28" text-anchor="middle">Period</text>
+      </svg>
+      <figcaption>
+        Figure 3: A pulse train. The period is the pulse duration plus the gap between pulses.
+      </figcaption>
+    </figure>
+    <p>
+      The <strong>frequency</strong> tells how many pulses come in one second. At the start, a pulse
+      lasts 1&nbsp;ms and the gap 20&nbsp;ms. The period is therefore 21&nbsp;ms, and one second has
+      room for 1000&nbsp;ms / 21&nbsp;ms ≈ 48 pulses: the frequency is 48 hertz (Hz).
+    </p>
+
+    <section class="task" id="task-2">
+      <h4>Task 2: Calculate the frequency</h4>
+      <p>
+        What is the frequency of a pulse train with a pulse duration of 5&nbsp;ms and a gap of
+        5&nbsp;ms? How many divisions lie between the starts of two pulses at 5&nbsp;ms/Div?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          The period is 10&nbsp;ms, the frequency 1000&nbsp;ms / 10&nbsp;ms = 100&nbsp;Hz. There are
+          2 divisions between the starts of two pulses.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-2">
+      <h4>Experiment 2: Making pulses visible</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Choose slow motion 100× in the control box, then set the time
+        on oscilloscope 1 to 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Switch on pulse generator 1 and press “Start” (triangle) in the control box. After one
+          width of the screen, press “Pause”.
+        </li>
+        <li>
+          On the red strip at the bottom, read how many divisions lie between the starts of two
+          pulses.
+        </li>
+        <li>Press “Stop” (square). Set pulse duration and gap to 5&nbsp;ms and measure again.</li>
+      </ol>
+      <ol class="questions">
+        <li>Do the measured periods match the settings?</li>
+        <li>What does the curve above the strip do after each pulse?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          First it is a little more than 4 divisions, so 21&nbsp;ms, then 2 divisions, so
+          10&nbsp;ms. This matches pulse duration plus gap.
+        </p>
+        <p>
+          The curve rises after each pulse: the yellow cell responds, although the needle of the
+          pulse generator sits in the turquoise axon. Part 3 shows how this works.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="setup">3 The experimental setup</h3>
+    <p>
+      The yellow neuron lies in a dish filled with liquid, the <strong>medium</strong>. Of its
+      neighbors, only the parts that touch it can be seen. The negative terminal of each device is
+      connected to the ground, the metal rod at the top of the medium, the positive terminal to the
+      needles. This closes the circuit: device, needle, cell, medium, ground and back to the device.
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Color</th><th scope="col">Cell</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>yellow</td><td>the neuron in the middle; this is the one we study</td></tr>
+        <tr>
+          <td>green, salmon, turquoise</td>
+          <td>
+            Axons of presynaptic neurons. They excite the yellow cell: green and salmon through one
+            synapse each, turquoise through three.
+          </td>
+        </tr>
+        <tr><td>red</td><td>Axon of a presynaptic neuron that inhibits</td></tr>
+        <tr>
+          <td>violet, pink</td>
+          <td>Dendrites of postsynaptic neurons. They receive signals from the yellow cell.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      There is a <strong>synapse</strong> wherever a synaptic terminal ends close to another cell:
+      six on the left, five on the right. At the start, the needles sit here:
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Device</th><th scope="col">Place of the needle</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pulse generator 1</td><td>turquoise axon, two more needles in the medium</td></tr>
+        <tr><td>Pulse generator 2</td><td>green axon, two more needles in the medium</td></tr>
+        <tr><td>Oscilloscope 1</td><td>dendrite of the yellow cell, close to the cell body</td></tr>
+        <tr>
+          <td>Oscilloscope 2</td>
+          <td>axon hillock, where the axon of the yellow cell begins</td>
+        </tr>
+        <tr><td>Oscilloscope 3</td><td>axon of the yellow cell, further to the right</td></tr>
+        <tr><td>Oscilloscope 4</td><td>violet dendrite</td></tr>
+      </tbody>
+    </table>
+    <p>How to operate the experiment:</p>
+    <ul>
+      <li>
+        Drag the <strong>needles</strong> by their handles. They stimulate or measure as soon as
+        their tip sits in a cell. The snowflake puts all needles into the medium next to the ground.
+      </li>
+      <li>
+        <strong>Start, Pause, Stop:</strong> “Stop” sets the clock to zero and returns all cells to
+        rest. The settings stay.
+      </li>
+      <li>
+        <strong>Slow motion:</strong> At 1000×, one millisecond takes one second. The time per
+        division changes along with the slow motion. Therefore always choose the slow motion first,
+        then the time on the oscilloscopes.
+      </li>
+      <li>
+        <strong>Voltage in color:</strong> colors the cells by their membrane potential. Gray is
+        rest, yellow the threshold, orange an action potential, and blue lies below the resting
+        value. Meanwhile their own colors cannot be seen.
+      </li>
+    </ul>
+
+    <section class="experiment" id="experiment-3">
+      <h4>Experiment 3: Following a signal</h4>
+      <p><strong>Setup:</strong> Reset. Tick “Labels” and “Voltage in color”.</p>
+      <ol>
+        <li>
+          Press the single pulse on pulse generator 2, then “Start”. Watch for about 15 seconds how
+          the color spreads.
+        </li>
+        <li>
+          Press “Stop”. Now press the single pulse on both pulse generators, then “Start”. Watch for
+          about 25 seconds.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Which way does the excitation take in step 1, and where does it end?</li>
+        <li>What is different in step 2?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          In step 1, the excitation runs from the needle to both sides through the green axon. It
+          ends at the synaptic terminal. After that, the dendrites and the cell body of the yellow
+          cell turn yellowish, and in the axon the color fades away: no action potential arises
+          there.
+        </p>
+        <p>
+          In step 2, two signals arrive at the same time. Now an action potential arises at the axon
+          hillock and runs through the whole axon into all five synaptic terminals, and the
+          dendrites on the right respond as well. Part 4 explains why two signals do more than one.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>Part 2: The neuron</h2>
+
+    <h3 id="structure">4 Structure of a neuron</h3>
+    <table>
+      <thead>
+        <tr><th scope="col">Part</th><th scope="col">Function</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Dendrites</td><td>receive signals and pass them on to the cell body</td></tr>
+        <tr>
+          <td>Cell body (soma)</td>
+          <td>contains the nucleus; here the signals come together</td>
+        </tr>
+        <tr>
+          <td>Axon hillock</td>
+          <td>integrates the signals; here the action potential arises</td>
+        </tr>
+        <tr><td>Axon</td><td>conducts action potentials</td></tr>
+        <tr><td>Myelin sheath</td><td>insulates the axon, formed by Schwann cells</td></tr>
+        <tr><td>Node of Ranvier</td><td>gap in the myelin sheath</td></tr>
+        <tr>
+          <td>Synaptic terminal</td>
+          <td>releases a messenger substance, the <strong>neurotransmitter</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-3">
+      <h4>Task 3: The way of a signal</h4>
+      <p>
+        In the simulation, tick “Labels” and “Myelin sheath” and find all the parts from the table.
+        Which stations does a signal pass from the green axon to the violet dendrite?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Green axon, synaptic terminal, synapse, dendrite of the yellow cell, cell body, axon
+          hillock, axon with nodes of Ranvier, synaptic terminal, synapse, violet dendrite.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="resting-potential">5 Resting potential</h3>
+    <section class="experiment" id="experiment-4">
+      <h4>Experiment 4: Pushing the needle into the axon</h4>
+      <p>
+        <strong>Setup:</strong> Reset, then press the snowflake next to the circular arrow. All
+        needles now sit in the medium. The pulse generators stay off.
+      </p>
+      <ol>
+        <li>Press “Start” and read the voltage on oscilloscope 2.</li>
+        <li>
+          Let the clock run on. Push the needle of oscilloscope 2 (blue cable) straight down into
+          the yellow axon. After about 10 seconds, press “Pause” and read again.
+        </li>
+        <li>
+          Press “Start”. For comparison, push the needle of oscilloscope 3 into the yellow cell body
+          and that of oscilloscope 1 into the green axon.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>What does oscilloscope 2 show before and after the needle goes in?</li>
+        <li>How does the voltage change with time after that?</li>
+        <li>How do the three places differ?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          Before the needle goes in, it is 0&nbsp;mV, because both measuring points lie in the
+          medium. When it goes in, the curve jumps to −70&nbsp;mV and stays there as long as no
+          stimulus comes. At the other places the value is the same.
+        </p>
+        <p class="key">
+          At rest, the inside of a neuron is negatively charged compared with the outside, usually
+          about −70&nbsp;mV. This is the <strong>resting potential</strong>.
+        </p>
+      </details>
+    </section>
+    <p>
+      Where does this voltage come from? The ions are distributed unequally inside and outside.
+      Typical values for neurons, in mmol/l:
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Ion</th><th scope="col">outside</th><th scope="col">inside</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>sodium, Na⁺</td><td>145</td><td>12</td></tr>
+        <tr><td>potassium, K⁺</td><td>4</td><td>155</td></tr>
+        <tr><td>chloride, Cl⁻</td><td>120</td><td>4</td></tr>
+        <tr><td>organic anions</td><td>hardly any</td><td>100</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>
+        At rest, the membrane mainly lets K⁺ through: there are many more open leak channels for K⁺
+        than for Na⁺. K⁺ flows out along its concentration gradient, while the large organic anions
+        stay behind. This makes the inside negative.
+      </li>
+      <li>
+        The more negative the inside becomes, the more strongly K⁺ is held back. In this way a
+        voltage is reached that stays the same.
+      </li>
+      <li>
+        A little Na⁺ keeps leaking in. The <strong>sodium-potassium pump</strong> uses ATP to move
+        three Na⁺ out and two K⁺ in at a time. This maintains the differences.
+      </li>
+    </ul>
+    <section class="task" id="task-4">
+      <h4>Task 4: The pump fails</h4>
+      <p>
+        A poison blocks the sodium-potassium pump. What happens over time to the differences in
+        concentration, and what to the resting potential?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Through the leak channels, the concentrations gradually become equal. The resting
+          potential disappears with them, and in the end the cell can no longer be excited. The
+          simulation does not show this: its concentrations always stay the same.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="action-potential">6 Action potential</h3>
+    <section class="experiment" id="experiment-5">
+      <h4>Experiment 5: How strong must a stimulus be?</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Put the needle of oscilloscope 1 into the green axon, to the
+        right of the needle of pulse generator 2. Slow motion 100×, then time 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>Set the voltage on pulse generator 2 to 100&nbsp;mV and press “Start”.</li>
+        <li>Press the single pulse and note the highest value on oscilloscope 1.</li>
+        <li>
+          Repeat with 70, 50, 30, 25, 20 and 10&nbsp;mV. Wait for half a width of the screen between
+          two pulses.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>From which voltage on the pulse generator does a large deflection appear?</li>
+        <li>How does its height depend on the strength of the stimulus?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          Up to 25&nbsp;mV, the curve rises by only a few millivolts. From 30&nbsp;mV on, an
+          <strong>action potential</strong> arises. It always reaches about +40&nbsp;mV, whether the
+          stimulus is 30 or 100&nbsp;mV strong.
+        </p>
+        <p class="key">
+          An action potential only arises when the membrane is depolarized to the
+          <strong>threshold</strong>. Then it always runs completely: the <strong>all-or-none
+          principle</strong>.
+        </p>
+        <p>
+          The voltage on the control is not the membrane potential. Textbooks give about −55&nbsp;mV
+          as the threshold. With such a short stimulus, the membrane at the needle has to rise a
+          little higher in the simulation, because part of the charge immediately flows off into the
+          neighboring section.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-6">
+      <h4>Experiment 6: Measuring an action potential precisely</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Put the needle of oscilloscope 1 into the green axon as in
+        experiment 5. Set the time to 1&nbsp;ms/Div; the slow motion stays at 1000×.
+      </p>
+      <ol>
+        <li>Press the single pulse on pulse generator 2, then “Start”.</li>
+        <li>
+          When the action potential is in the middle of the picture, press “Pause” and read the
+          values.
+        </li>
+        <li>Set the time to 2&nbsp;ms/Div and let the clock run for about another 20&nbsp;ms.</li>
+      </ol>
+      <ol class="questions">
+        <li>
+          What are the resting potential, the highest and the lowest value? How long does it take
+          from the steep rise until the voltage is back at −70&nbsp;mV?
+        </li>
+        <li>
+          The action potential has four sections: rest, rise, fall and the time below the resting
+          value. What belongs where: Na⁺ channels open; K⁺ channels open and Na⁺ channels
+          inactivated; only leak channels open; K⁺ channels not all closed yet?
+        </li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          Resting potential −70&nbsp;mV, highest value about +40&nbsp;mV, lowest value about
+          −80&nbsp;mV. From the steep rise until the voltage is back at −70&nbsp;mV, it takes around
+          2&nbsp;ms. Afterwards the voltage stays a little below the resting value for about
+          20&nbsp;ms.
+        </p>
+        <figure>
+      <svg viewBox="0 -8 620 353" role="img" aria-label="
+        Course of an action potential with four numbered phases, threshold and resting
+        potential.">
+        <rect class="phase phase-1" x="80" y="20" width="68" height="272" />
+        <rect class="phase phase-2" x="148" y="20" width="59" height="272" />
+        <rect class="phase phase-3" x="207" y="20" width="90" height="272" />
+        <rect class="phase phase-4" x="297" y="20" width="304" height="272" />
+        <path class="axis" d="M 80 20 V 292 H 601" />
+        <path class="axis" d="M 74 54 h 6" />
+        <text x="70" y="59" text-anchor="end">+40</text>
+        <path class="axis" d="M 74 122 h 6" />
+        <text x="70" y="127" text-anchor="end">0</text>
+        <path class="axis" d="M 74 190 h 6" />
+        <text x="70" y="195" text-anchor="end">−40</text>
+        <path class="axis" d="M 74 258 h 6" />
+        <text x="70" y="263" text-anchor="end">−80</text>
+        <path class="axis" d="M 204 292 v 6" />
+        <text x="204" y="313" text-anchor="middle">2</text>
+        <path class="axis" d="M 328 292 v 6" />
+        <text x="328" y="313" text-anchor="middle">4</text>
+        <path class="axis" d="M 452 292 v 6" />
+        <text x="452" y="313" text-anchor="middle">6</text>
+        <path class="axis" d="M 576 292 v 6" />
+        <text x="576" y="313" text-anchor="middle">8</text>
+        <path class="level-line" d="M 80 215.5 H 601 M 80 241 H 601" />
+        <text x="597" y="210.5" text-anchor="end">Threshold</text>
+        <text x="597" y="236" text-anchor="end">Resting potential</text>
+        <path class="curve" d="
+          M 83 241 L 89 241 L 96 241 L 102 241 L 108 241 L 114 241 L 120 240.8 L 127 240.7
+          L 133 240.2 L 139 239.3 L 145 238.1 L 151 236.4 L 158 234 L 164 229.9
+          L 170 222.8 L 176 210.7 L 182 190.7 L 189 157.2 L 195 107.9 L 201 67.4
+          L 207 55.4 L 213 56.2 L 220 62.7 L 226 72.9 L 232 85.3 L 238 99 L 244 113.3
+          L 251 127.6 L 257 141.4 L 263 154.8 L 269 168.1 L 275 182.2 L 282 198
+          L 288 215.3 L 294 231.3 L 300 242.2 L 306 249 L 313 253.2 L 319 255.8
+          L 325 257.7 L 331 258.7 L 337 259.4 L 344 259.9 L 350 260 L 356 260.2
+          L 362 260.4 L 368 260.4 L 375 260.4 L 381 260.4 L 387 260.4 L 393 260.2
+          L 399 260.2 L 406 260.2 L 412 260 L 418 260 L 424 259.9 L 430 259.9 L 437 259.7
+          L 443 259.5 L 449 259.5 L 455 259.4 L 461 259.4 L 468 259.2 L 474 259
+          L 480 258.9 L 486 258.9 L 492 258.7 L 499 258.5 L 505 258.3 L 511 258.3
+          L 517 258.2 L 523 258 L 530 257.8 L 536 257.7 L 542 257.5 L 548 257.5
+          L 554 257.3 L 561 257.1 L 567 257 L 573 256.8 L 579 256.6 L 585 256.5
+          L 592 256.3 L 598 256.3
+        " />
+        <circle class="number" cx="114" cy="36" r="11" />
+        <text x="114" y="41" text-anchor="middle" class="number">1</text>
+        <circle class="number" cx="177.5" cy="36" r="11" />
+        <text x="177.5" y="41" text-anchor="middle" class="number">2</text>
+        <circle class="number" cx="252" cy="36" r="11" />
+        <text x="252" y="41" text-anchor="middle" class="number">3</text>
+        <circle class="number" cx="449" cy="36" r="11" />
+        <text x="449" y="41" text-anchor="middle" class="number">4</text>
+        <text x="80" y="12" text-anchor="middle">Voltage in mV</text>
+        <text x="601" y="334" text-anchor="end">Time in ms</text>
+      </svg>
+          <figcaption>
+            Figure 4: Action potential from the simulation with its four phases.
+          </figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Phase</th>
+              <th scope="col">Channels</th>
+              <th scope="col">Ions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 Resting potential</td>
+              <td>only leak channels open, voltage-gated channels closed</td>
+              <td>some K⁺ out, very little Na⁺ in</td>
+            </tr>
+            <tr>
+              <td>2 Depolarization</td>
+              <td>voltage-gated Na⁺ channels open all at once</td>
+              <td>Na⁺ flows in</td>
+            </tr>
+            <tr>
+              <td>3 Repolarization</td>
+              <td>Na⁺ channels are inactivated, K⁺ channels open</td>
+              <td>K⁺ flows out</td>
+            </tr>
+            <tr>
+              <td>4 Hyperpolarization</td>
+              <td>K⁺ channels close only gradually</td>
+              <td>still some K⁺ out</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-7">
+      <h4>Experiment 7: How fast can an axon fire?</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Put the needle of oscilloscope 1 into the green axon as in
+        experiment 5. Slow motion 100×, then time 2&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Set the gap between pulses on pulse generator 2 to 5&nbsp;ms, switch it on and press
+          “Start”. After two widths of the screen, press “Pause”.
+        </li>
+        <li>
+          Compare with the strip at the bottom: does an action potential follow every pulse? Measure
+          the distance between two action potentials.
+        </li>
+        <li>Press “Start” and repeat with gaps of 2&nbsp;ms and 1&nbsp;ms.</li>
+        <li>At the gap of 1&nbsp;ms, raise the voltage to 150&nbsp;mV and measure once more.</li>
+      </ol>
+      <ol class="questions">
+        <li>At which gap do pulses get lost?</li>
+        <li>
+          What is the shortest distance between two action potentials at 70 and at 150&nbsp;mV?
+        </li>
+        <li>How can this be explained by the state of the ion channels?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          With a gap of 5&nbsp;ms, an action potential follows every pulse, with 2&nbsp;ms only
+          every second and with 1&nbsp;ms only every third. At 70&nbsp;mV there are always 6&nbsp;ms
+          between two action potentials, at 150&nbsp;mV only 4&nbsp;ms.
+        </p>
+        <p>
+          2&nbsp;ms after an action potential, even the strong stimulus does not help: the Na⁺
+          channels are still inactivated. This is the <strong>absolute refractory period</strong>.
+          After 4&nbsp;ms only the strong stimulus succeeds, because K⁺ is still flowing out and
+          works against the depolarization. This is the <strong>relative refractory period</strong>.
+          After 6&nbsp;ms the weaker stimulus is enough again.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-5">
+      <h4>Task 5: Strong and weak stimuli</h4>
+      <p>
+        All action potentials are equally high. How can a neuron still report that a stimulus is
+        strong? Why is there an upper limit?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Through the frequency: a strong stimulus triggers more action potentials per second than a
+          weak one. The refractory period limits it. With a distance of 4&nbsp;ms, at most 1000 / 4
+          = 250 per second are possible.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="conduction">7 Conduction</h3>
+    <section class="experiment" id="experiment-8">
+      <h4>Experiment 8: Conduction without a myelin sheath</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Move the needle of pulse generator 1 from the turquoise axon
+        into the cell body of the yellow cell. Tick “Voltage in color”. Set the time to
+        0.5&nbsp;ms/Div; the slow motion stays at 1000×.
+      </p>
+      <ol>
+        <li>Press the single pulse on pulse generator 1, then “Start”.</li>
+        <li>
+          Press “Pause” as soon as oscilloscope 3 also shows the peak of the action potential.
+        </li>
+        <li>
+          Measure how much later the peak appears on oscilloscope 3 than on oscilloscope 2. Both
+          pictures run exactly alike.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>How long does the action potential take from the axon hillock to oscilloscope 3?</li>
+        <li>Does it become smaller on the way?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          There are just under 7 divisions between the peaks, so about 3.5&nbsp;ms. The action
+          potential does not become smaller on the way.
+        </p>
+        <p>
+          The Na⁺ that flows in spreads inside the axon and depolarizes the neighboring section to
+          the threshold. A new action potential arises there, then in the next section and so on:
+          <strong>continuous conduction</strong>.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-9">
+      <h4>Experiment 9: Conduction with a myelin sheath</h4>
+      <p>
+        <strong>Setup:</strong> as in experiment 8, so do not reset. Press “Stop” and tick “Myelin
+        sheath”.
+      </p>
+      <ol>
+        <li>Press the single pulse again, then “Start”, and watch the color in the axon.</li>
+        <li>Press “Pause” as soon as both peaks can be seen, and measure the distance.</li>
+      </ol>
+      <ol class="questions">
+        <li>How much faster is conduction with a myelin sheath?</li>
+        <li>
+          Suppose the two needles were 2&nbsp;mm apart: how fast is conduction without and with a
+          myelin sheath in m/s?
+        </li>
+        <li>How does the color spread in the axon?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          Now it is only a little more than 1 division, about 0.7&nbsp;ms. Conduction is around five
+          times as fast. With a distance of 2&nbsp;mm it would be 2&nbsp;mm / 3.5&nbsp;ms ≈
+          0.6&nbsp;m/s without a myelin sheath and 2&nbsp;mm / 0.7&nbsp;ms ≈ 2.9&nbsp;m/s with one.
+        </p>
+        <p>
+          The myelin sheath insulates the axon. Only at the nodes of Ranvier are there many Na⁺
+          channels, and only there does an action potential arise. The excitation jumps from node to
+          node: <strong>saltatory conduction</strong>.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-10">
+      <h4>Experiment 10: In which direction?</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Put the needle of pulse generator 1 into the middle of the
+        yellow axon, between the needles of oscilloscopes 2 and 3. Tick “Voltage in color”.
+      </p>
+      <ol>
+        <li>Press the single pulse on pulse generator 1, then “Start”.</li>
+      </ol>
+      <ol class="questions">
+        <li>In which direction does the action potential run?</li>
+        <li>
+          Normally it arises at the axon hillock. Why does it then only run to the synaptic
+          terminals and not turn back on the way?
+        </li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          It runs from the needle in both directions; oscilloscope 2 shows it as well. So an axon
+          can conduct in both directions.
+        </p>
+        <p>
+          When the excitation begins at the axon hillock, the section it comes from is still
+          refractory. No new action potential can arise there at that moment, so it only moves
+          forward.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-6">
+      <h4>Task 6: When the myelin sheath is missing</h4>
+      <p>
+        In the disease multiple sclerosis, myelin sheaths are destroyed. After experiments 8 and 9,
+        what can be expected for conduction?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          The action potentials are conducted more slowly, because current is lost through the
+          membrane that is no longer insulated. Signals arrive late. The simulation only shows this
+          roughly: without the myelin sheath, its axon has Na⁺ channels everywhere, whereas a
+          damaged nerve fiber has them only at the nodes.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>Part 3: The synapse</h2>
+
+    <h3 id="synapse">8 The excitatory chemical synapse</h3>
+    <p>
+      There is a gap between the green synaptic terminal and the yellow dendrite. Even so, the
+      yellow cell responded in experiment 3. How does the signal get across? First we measure which
+      properties the synapse has, then the explanation follows.
+    </p>
+
+    <section class="experiment" id="experiment-11">
+      <h4>Experiment 11: In front of and behind the synapse</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Put the needle of oscilloscope 1 into the green synaptic
+        terminal, and the needle of oscilloscope 2 into the yellow dendrite directly below it, where
+        it forks. Slow motion 100×, then time 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Press the single pulse on pulse generator 2, then “Start”. After one width of the screen,
+          press “Pause”.
+        </li>
+        <li>
+          To read precisely, set the center on oscilloscope 2 to −60&nbsp;mV and the voltage to
+          5&nbsp;mV/Div. Measure the height and duration of both signals.
+        </li>
+        <li>
+          Press “Stop”. Slow motion 1000×, time 0.5&nbsp;ms/Div. Press the single pulse and “Start”
+          once more. Measure how much later the signal in the dendrite begins.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>How do the signals before and after the synapse differ?</li>
+        <li>How long is the delay? What could be happening during this time?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Synaptic terminal</th>
+              <th scope="col">Dendrite</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Signal</th><td>action potential</td><td>EPSP</td></tr>
+            <tr><th scope="row">Height</th><td>about 110&nbsp;mV</td><td>about 12&nbsp;mV</td></tr>
+            <tr>
+              <th scope="row">Duration</th>
+              <td>about 2&nbsp;ms</td>
+              <td>more than 50&nbsp;ms</td>
+            </tr>
+            <tr>
+              <th scope="row">Shape</th>
+              <td>steeply up and down, then below the resting value</td>
+              <td>fast rise, slow fall, never below the resting value</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          The signal in the dendrite is called an <strong>excitatory postsynaptic potential
+          (EPSP)</strong>. It raises the voltage towards the threshold.
+        </p>
+        <p>
+          It begins a good half millisecond after the action potential. The explanation after
+          experiment 13 shows what happens during this time.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-12">
+      <h4>Experiment 12: What arrives at the axon hillock?</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Put the needle of oscilloscope 1 into the yellow dendrite
+        below the green synaptic terminal again, and that of oscilloscope 3 into the cell body.
+        Oscilloscope 2 already measures at the axon hillock. On all three, set the center to
+        −60&nbsp;mV and the voltage to 5&nbsp;mV/Div. Slow motion 100×, then time 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Press the single pulse on pulse generator 2, then “Start”. After one width of the screen,
+          press “Pause” and read the highest values.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>How does the signal change on its way from the dendrite to the axon hillock?</li>
+        <li>What is different with the action potential in experiment 8, and why?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          The EPSP becomes smaller with distance: about 12&nbsp;mV in the dendrite, 9&nbsp;mV in the
+          cell body, 6&nbsp;mV at the axon hillock. Part of the charge is lost through the membrane
+          on the way, and the EPSP is not renewed. An action potential, in contrast, arises anew in
+          every section of the axon and therefore stays equally high.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-13">
+      <h4>Experiment 13: A one-way street?</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Put the needle of pulse generator 1 into the yellow cell
+        body, and that of oscilloscope 1 into the green axon. Slow motion 100×, then time
+        5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Press the single pulse on pulse generator 1, then “Start”. After one width of the screen,
+          press “Pause”.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>What do oscilloscopes 1 (green), 3 (yellow) and 4 (violet) show?</li>
+        <li>In what way could the two sides of the synapse differ?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          The yellow cell forms an action potential, and the violet dendrite responds with an EPSP.
+          The green axon stays at −70&nbsp;mV, although it lies close to the excited yellow cell.
+        </p>
+        <p class="key">A chemical synapse conducts in one direction only, like a valve.</p>
+      </details>
+    </section>
+
+    <h4 id="synapse-explained">Explanation: How the synapse works</h4>
+    <p>
+      At a chemical synapse, the cells do not touch. Between the synaptic terminal and the
+      postsynaptic cell lies the <strong>synaptic cleft</strong>. A neurotransmitter carries the
+      signal across it. An important example is <strong>acetylcholine (ACh)</strong>:
+    </p>
+    <figure>
+      <svg viewBox="0 0 620 420" role="img" aria-label="
+        Diagram of an excitatory synapse with seven numbered steps.">
+        <rect class="medium" width="620" height="420" rx="10" />
+        <path class="presynaptic" d="M 275 0 V 45 C 275 80, 165 75, 145 130 C 132 170, 145 200, 180 200
+          H 450 C 485 200, 498 170, 485 130 C 465 75, 355 80, 355 45 V 0" />
+        <path class="postsynaptic" d="M 70 285 H 560 V 400 H 70 Z" />
+        <path class="membrane" d="M 70 285 H 560" />
+        <path class="arrow" d="M 315 8 V 52 M 307 42 L 315 54 L 323 42" />
+        <circle class="number" cx="340" cy="30" r="12" />
+        <text x="340" y="35" text-anchor="middle" class="number">1</text>
+        <path class="voltage-gated" d="M 182 185 h 9 v 30 h -9 z M 199 185 h 9 v 30 h -9 z" />
+        <path class="arrow" d="M 195 248 V 160 M 187 171 L 195 158 L 203 171" />
+        <text x="205" y="246">Ca²⁺</text>
+        <circle class="number" cx="168" cy="168" r="12" />
+        <text x="168" y="173" text-anchor="middle" class="number">2</text>
+        <circle class="vesicle" cx="262" cy="120" r="17" />
+        <path class="transmitter" d="M 256 114 h 0 M 268 115 h 0 M 262 121 h 0 M 256 127 h 0 M 269 127 h 0" />
+        <circle class="vesicle" cx="330" cy="108" r="17" />
+        <path class="transmitter" d="M 324 102 h 0 M 336 103 h 0 M 330 109 h 0 M 324 115 h 0 M 337 115 h 0" />
+        <circle class="vesicle" cx="392" cy="128" r="17" />
+        <path class="transmitter" d="M 386 122 h 0 M 398 123 h 0 M 392 129 h 0 M 386 135 h 0 M 399 135 h 0" />
+        <circle class="vesicle" cx="345" cy="158" r="17" />
+        <path class="transmitter" d="M 339 152 h 0 M 351 153 h 0 M 345 159 h 0 M 339 165 h 0 M 352 165 h 0" />
+        <path class="vesicle" d="M 277 200 C 268 190, 270 168, 287 168 C 304 168, 306 190, 297 200" />
+        <path class="transmitter" d="M 281 180 h 0 M 292 178 h 0 M 287 188 h 0 M 284 206 h 0 M 292 214 h 0 M 280 222 h 0 M 296 228 h 0 M 288 238 h 0" />
+        <circle class="number" cx="262" cy="160" r="12" />
+        <text x="262" y="165" text-anchor="middle" class="number">3</text>
+        <path class="leader" d="M 405 118 L 470 70" />
+        <text x="474" y="68">Vesicle with ACh</text>
+        <path class="ligand-gated" d="M 277 270 h 9 v 30 h -9 z M 294 270 h 9 v 30 h -9 z" />
+        <path class="ligand-gated" d="M 367 270 h 9 v 30 h -9 z M 384 270 h 9 v 30 h -9 z" />
+        <path class="transmitter" d="M 279 264 h 0 M 301 264 h 0 M 369 264 h 0" />
+        <path class="arrow" d="M 290 258 V 338 M 282 327 L 290 340 L 298 327" />
+        <text x="302" y="340">Na⁺</text>
+        <circle class="number" cx="336" cy="262" r="12" />
+        <text x="336" y="267" text-anchor="middle" class="number">4</text>
+        <circle class="number" cx="264" cy="330" r="12" />
+        <text x="264" y="335" text-anchor="middle" class="number">5</text>
+        <path class="enzyme" d="M 448 270 L 462 256 A 20 20 0 1 0 462 284 Z" />
+        <path class="transmitter" d="M 466 270 h 0" />
+        <circle class="number" cx="418" cy="262" r="12" />
+        <text x="418" y="267" text-anchor="middle" class="number">6</text>
+        <path class="arrow" d="M 482 262 C 505 235, 500 205, 468 178 M 471 192 L 466 176 L 482 180" />
+        <circle class="number" cx="512" cy="228" r="12" />
+        <text x="512" y="233" text-anchor="middle" class="number">7</text>
+        <text x="12" y="120">Synaptic terminal</text>
+        <text x="12" y="246">Synaptic cleft</text>
+        <text x="84" y="390">Dendrite of the postsynaptic cell</text>
+      </svg>
+      <figcaption>
+        Figure 5: An excitatory synapse with acetylcholine. Orange: voltage-gated Ca²⁺ channel,
+        violet: ligand-gated channels, red dots: ACh, gray: acetylcholinesterase.
+      </figcaption>
+    </figure>
+    <ol>
+      <li>An action potential reaches the synaptic terminal and depolarizes its membrane.</li>
+      <li>Voltage-gated Ca²⁺ channels open, and Ca²⁺ flows in.</li>
+      <li>This makes vesicles fuse with the membrane and release ACh into the synaptic cleft.</li>
+      <li>
+        ACh binds to receptors of the postsynaptic cell. These receptors are ion channels at the
+        same time, and they open.
+      </li>
+      <li>Na⁺ flows in and depolarizes the membrane a little: the EPSP arises.</li>
+      <li>
+        The enzyme acetylcholinesterase splits ACh into choline and acetate. The channels close.
+      </li>
+      <li>The synaptic terminal takes up choline again and makes new ACh from it.</li>
+    </ol>
+
+    <p>This explains the measurements:</p>
+    <ul>
+      <li>
+        <strong>Delay (experiment 11):</strong> Steps 2 to 4 take time: inflow of Ca²⁺, release, way
+        across the cleft and binding of ACh. The simulation does not calculate them one by one but
+        as a fixed delay.
+      </li>
+      <li>
+        <strong>Long signal (experiment 11):</strong> The channels in the dendrite close only
+        gradually. That is why the EPSP fades slowly.
+      </li>
+      <li>
+        <strong>One-way street (experiment 13):</strong> Only the synaptic terminal has vesicles
+        with neurotransmitter, and only the membrane opposite has the matching receptors.
+      </li>
+    </ul>
+
+    <h3 id="channels">9 Two kinds of ion channels</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">voltage-gated</th>
+          <th scope="col">ligand-gated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">opens</th>
+          <td>when the membrane is depolarized</td>
+          <td>when a matching substance binds, the ligand</td>
+        </tr>
+        <tr>
+          <th scope="row">Examples</th>
+          <td>Na⁺ and K⁺ channels in the axon, Ca²⁺ channels in the synaptic terminal</td>
+          <td>acetylcholine receptor, GABA receptor</td>
+        </tr>
+        <tr>
+          <th scope="row">Signal</th>
+          <td>action potential: all or none</td>
+          <td>postsynaptic potential: graded, depending on the amount of neurotransmitter</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-7">
+      <h4>Task 7: Which channel sits where?</h4>
+      <p>
+        Which channels are decisive at these places: axon hillock, node of Ranvier, synaptic
+        terminal, dendrite at the synapse? What happens there when they open?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <ul>
+          <li>
+            Axon hillock and node: voltage-gated Na⁺ and K⁺ channels. An action potential arises.
+          </li>
+          <li>
+            Synaptic terminal: voltage-gated Ca²⁺ channels. Ca²⁺ flows in, and vesicles release
+            neurotransmitter.
+          </li>
+          <li>Dendrite at the synapse: ligand-gated channels. A postsynaptic potential arises.</li>
+        </ul>
+      </details>
+    </section>
+
+    <h3 id="muscle">10 The neuromuscular synapse</h3>
+    <p>
+      Muscles are controlled through synapses as well: a motor neuron ends at a muscle fiber. The
+      contact site on the muscle fiber is called the <strong>motor end plate</strong>, and the
+      neurotransmitter is acetylcholine. The steps are the same as in figure 5, but two things are
+      special:
+    </p>
+    <ul>
+      <li>
+        The EPSP is called the <strong>end-plate potential</strong> here and is very large, about
+        50&nbsp;mV. About 30&nbsp;mV would be enough for the threshold. Normally, every action
+        potential that arrives therefore also triggers one in the muscle fiber.
+      </li>
+      <li>
+        The action potential of the muscle fiber releases Ca²⁺ that is stored inside it. The muscle
+        fiber contracts.
+      </li>
+    </ul>
+    <section class="task" id="task-8">
+      <h4>Task 8: Comparing muscle and neuron</h4>
+      <p>
+        How large, in comparison, is an EPSP in the cell body of the yellow cell (experiment 12)?
+        What follows from this? Why does it make sense that every signal gets through at the muscle?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          In the yellow cell body it is only about 9&nbsp;mV. One signal alone does not trigger an
+          action potential, so the cell can weigh many signals against each other. At the muscle
+          there is nothing left to weigh: the nervous system has already decided whether it should
+          contract, and this command has to arrive reliably.
+        </p>
+      </details>
+    </section>
+
+    <h2>Part 4: Integration of signals <span class="level">advanced level</span></h2>
+
+    <h3 id="spatial-summation">11 Spatial summation</h3>
+    <p>
+      Experiment 3 has already shown it: two signals do more than one. What happens at the axon
+      hillock?
+    </p>
+    <section class="experiment" id="experiment-14">
+      <h4>Experiment 14: Two axons, one target</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Slow motion 100×, then time 5&nbsp;ms/Div. Before each
+        measurement, press “Stop”, then the single pulses, then “Start”. This way the pulses begin
+        at exactly the same time.
+      </p>
+      <ol>
+        <li>
+          Only pulse generator 1 (turquoise). Note the highest values on oscilloscopes 1 and 2.
+        </li>
+        <li>Only pulse generator 2 (green). Read again.</li>
+        <li>Both together. Also look at oscilloscopes 3 and 4.</li>
+        <li>
+          Slow motion 1000×, then time 2&nbsp;ms/Div. Trigger only pulse generator 1 and press
+          “Start”. When the clock shows 5&nbsp;ms, trigger pulse generator 2. Then do the same with
+          20&nbsp;ms.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>When does an action potential arise at the axon hillock, and when not?</li>
+        <li>How close together in time must the two signals be?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Stimulus</th>
+              <th scope="col">Oscilloscope 1 (dendrite)</th>
+              <th scope="col">Oscilloscope 2 (axon hillock)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>only turquoise</td><td>−59&nbsp;mV</td><td>−63&nbsp;mV</td></tr>
+            <tr><td>only green</td><td>−61&nbsp;mV</td><td>−64&nbsp;mV</td></tr>
+            <tr><td>both at once</td><td colspan="2">action potential</td></tr>
+            <tr><td>green 5&nbsp;ms later</td><td colspan="2">action potential</td></tr>
+            <tr><td>green 20&nbsp;ms later</td><td colspan="2">no action potential</td></tr>
+          </tbody>
+        </table>
+        <p class="key">
+          <strong>Spatial summation:</strong> EPSPs from different synapses add up if they arrive at
+          about the same time. If the sum reaches the threshold at the axon hillock, an action
+          potential arises.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="temporal-summation">12 Temporal summation</h3>
+    <p>Can one axon alone make the yellow cell fire as well?</p>
+    <section class="experiment" id="experiment-15">
+      <h4>Experiment 15: One axon, many pulses</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Slow motion 100×, then time 10&nbsp;ms/Div. Only the green
+        axon is stimulated.
+      </p>
+      <ol>
+        <li>
+          Set the gap between pulses on pulse generator 2 to 50&nbsp;ms, switch it on and press
+          “Start”. After one width of the screen, press “Pause” and note the highest value on
+          oscilloscope 1.
+        </li>
+        <li>Press “Stop” and repeat with gaps of 20, 10 and 5&nbsp;ms.</li>
+      </ol>
+      <ol class="questions">
+        <li>What happens to the EPSPs when the pulses follow each other more quickly?</li>
+        <li>From which gap on does the yellow cell fire, and after how many pulses?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Gap between pulses</th>
+              <th scope="col">highest value on oscilloscope 1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>50&nbsp;ms</td><td>−61&nbsp;mV</td></tr>
+            <tr><td>20&nbsp;ms</td><td>−59&nbsp;mV</td></tr>
+            <tr><td>10&nbsp;ms</td><td>−57&nbsp;mV</td></tr>
+            <tr><td>5&nbsp;ms</td><td>action potentials, the first after the third pulse</td></tr>
+          </tbody>
+        </table>
+        <p class="key">
+          <strong>Temporal summation:</strong> EPSPs at the same synapse add up if they follow each
+          other so quickly that the previous one has not yet faded.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="inhibition">13 The inhibitory synapse</h3>
+    <p>
+      The red axon has an inhibitory synapse. Its neurotransmitter, for example GABA, opens channels
+      for Cl⁻. Cl⁻ flows in, and the inside becomes a little more negative: an <strong>inhibitory
+      postsynaptic potential (IPSP)</strong>.
+    </p>
+    <section class="experiment" id="experiment-16">
+      <h4>Experiment 16: IPSP and EPSP</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Move the needle of pulse generator 1 from the turquoise to
+        the red axon. On oscilloscope 1, set the center to −70&nbsp;mV and the voltage to
+        1&nbsp;mV/Div. Slow motion 100×, then time 5&nbsp;ms/Div. Press “Stop” before each
+        measurement.
+      </p>
+      <ol>
+        <li>Trigger only pulse generator 1 (red) and read the height of the IPSP.</li>
+        <li>
+          Set the voltage on oscilloscope 1 to 2&nbsp;mV/Div. Trigger only pulse generator 2 (green)
+          and read the height of the EPSP.
+        </li>
+        <li>Trigger both at the same time.</li>
+      </ol>
+      <ol class="questions">
+        <li>How do IPSP and EPSP differ?</li>
+        <li>What does the IPSP do to the EPSP?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          The IPSP lowers the voltage by about 2&nbsp;mV, the EPSP raises it by about 9&nbsp;mV.
+          Both together give only about 6&nbsp;mV. So the IPSP costs the EPSP more than its own
+          height: the open Cl⁻ channels dampen the depolarization in addition.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-17">
+      <h4>Experiment 17: Excitation against inhibition</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Slow motion 100×, then time 10&nbsp;ms/Div. On pulse
+        generator 2, set the gap between pulses to 5&nbsp;ms and switch it on. Its three needles
+        stimulate in the same rhythm.
+      </p>
+      <ol>
+        <li>
+          Press “Start”, and “Pause” after two widths of the screen. Count the action potentials on
+          the screen of oscilloscope 2.
+        </li>
+        <li>
+          Put a second needle of pulse generator 2 into the red axon, let the clock run on, and
+          count.
+        </li>
+        <li>Put the third needle of pulse generator 2 into the salmon axon and count again.</li>
+        <li>Drag the needle out of the red axon into the medium and count one last time.</li>
+      </ol>
+      <ol class="questions">
+        <li>How does the inhibition act on one excitatory axon, and how on two?</li>
+        <li>What does the nervous system need inhibitory synapses for?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">stimulated axons</th>
+              <th scope="col">action potentials in 120&nbsp;ms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>green</td><td>about 8</td></tr>
+            <tr><td>green and red</td><td>none</td></tr>
+            <tr><td>green, salmon and red</td><td>about 11</td></tr>
+            <tr><td>green and salmon</td><td>about 13</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Against one excitatory axon, the inhibition is enough: the threshold is no longer reached.
+          Against two, it only lowers the frequency. So whether and how often the cell fires depends
+          on which signals come together. Inhibitory synapses can weaken signals or block them
+          completely, so not every excitation is passed on.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-9">
+      <h4>Task 9: Two sorts of signals</h4>
+      <p>
+        How do an action potential and postsynaptic potentials (EPSP and IPSP) differ? Compare
+        height, duration, spread and threshold. Experiments 5, 11 and 12 help with this.
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Action potential</th>
+              <th scope="col">EPSP and IPSP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Height</th>
+              <td>always the same, all or none</td>
+              <td>graded, depending on the signal</td>
+            </tr>
+            <tr><th scope="row">Duration</th><td>around 2&nbsp;ms</td><td>some tens of ms</td></tr>
+            <tr>
+              <th scope="row">Spread</th>
+              <td>is renewed all the time, stays equally high</td>
+              <td>becomes weaker with distance</td>
+            </tr>
+            <tr><th scope="row">Threshold</th><td>yes</td><td>no</td></tr>
+            <tr>
+              <th scope="row">Summation</th>
+              <td>no, because of the refractory period</td>
+              <td>yes, spatial and temporal</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+
+    <h2>Part 5: Poisons and medicines</h2>
+
+    <h3 id="substances">14 Substances that act at the synapse</h3>
+    <p>Many poisons and medicines act at synapses that use acetylcholine:</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Substance</th>
+          <th scope="col">Origin or use</th>
+          <th scope="col">Effect at the synapse</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Curare</td>
+          <td>arrow poison from South and Central America</td>
+          <td>occupies the ACh receptors without opening them</td>
+        </tr>
+        <tr>
+          <td>Botulinum toxin (“Botox”)</td>
+          <td>poison of a bacterium, also a medicine</td>
+          <td>prevents the synaptic terminal from releasing ACh</td>
+        </tr>
+        <tr>
+          <td>Neostigmine</td>
+          <td>medicine against the muscle weakness myasthenia gravis</td>
+          <td>inhibits acetylcholinesterase</td>
+        </tr>
+        <tr>
+          <td>Sarin</td>
+          <td>chemical weapon, lethal even in tiny amounts</td>
+          <td>inhibits acetylcholinesterase</td>
+        </tr>
+        <tr>
+          <td>Nicotine</td>
+          <td>drug from the tobacco plant</td>
+          <td>binds to some of the ACh receptors and opens them like ACh</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-10">
+      <h4>Task 10: Which substance was it?</h4>
+      <p>
+        The simulation knows no poisons. Figure 6 shows what an oscilloscope behind the synapse
+        would display after an action potential has arrived. Screen A shows the measurement without
+        a substance.
+      </p>
+      <figure>
+      <svg viewBox="0 0 620 132" role="img" aria-label="
+        Four screens. A: EPSP without a substance. B: higher and longer. C: straight line. D:
+        much smaller.">
+        <g transform="translate(4 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 78 L 28 57 L 32 50 L 36 46 L 40 46 L 44 49 L 48 53 L 52 56
+            L 56 60 L 60 63 L 64 65 L 68 67 L 72 69 L 76 71 L 80 72 L 84 73 L 88 74
+            L 92 75 L 96 76 L 100 76 L 104 77 L 108 77 L 112 78 L 116 78 L 120 79 L 124 79
+            L 128 79 L 132 79 L 136 79 L 140 79
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">A</text>
+        </g>
+        <g transform="translate(161 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 80 L 28 78 L 32 61 L 36 43 L 40 34 L 44 28 L 48 23 L 52 20
+            L 56 19 L 60 18 L 64 19 L 68 20 L 72 22 L 76 25 L 80 29 L 84 32 L 88 35
+            L 92 38 L 96 41 L 100 44 L 104 46 L 108 48 L 112 51 L 116 52 L 120 54 L 124 56
+            L 128 58 L 132 59 L 136 60 L 140 62
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">B</text>
+        </g>
+        <g transform="translate(318 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 H 140
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">C</text>
+        </g>
+        <g transform="translate(475 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 79 L 28 73 L 32 70 L 36 69 L 40 69 L 44 70 L 48 71 L 52 72
+            L 56 73 L 60 74 L 64 75 L 68 76 L 72 76 L 76 77 L 80 77 L 84 78 L 88 78
+            L 92 78 L 96 79 L 100 79 L 104 79 L 108 79 L 112 79 L 116 79 L 120 80 L 124 80
+            L 128 80 L 132 80 L 136 80 L 140 80
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">D</text>
+        </g>
+      </svg>
+        <figcaption>
+          Figure 6: Postsynaptic potentials without a substance (A) and with three different
+          substances (B to D). All screens have the same settings.
+        </figcaption>
+      </figure>
+      <ol class="questions">
+        <li>
+          Which curve fits botulinum toxin, which neostigmine, and which a small amount of curare?
+        </li>
+        <li>
+          Curare weakens the signal, sarin prolongs it. Why can both lead to suffocation all the
+          same?
+        </li>
+        <li>What could be measured with nicotine, even if no action potential arrives?</li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>
+            Botulinum toxin: C, without ACh there is no response. Neostigmine: B, ACh is broken down
+            more slowly and acts more strongly and longer. A small amount of curare: D, some of the
+            receptors are occupied. With a lot of curare, the curve would stay flat as in C.
+          </li>
+          <li>
+            Both disturb the synapses of the breathing muscles. With curare, no signal arrives any
+            more; with sarin, it does not stop any more. In both cases the muscles can no longer be
+            controlled.
+          </li>
+          <li>A depolarization like an EPSP, because nicotine itself opens the channels.</li>
+        </ol>
+      </details>
+    </section>
+    <section class="task" id="task-11">
+      <h4>Task 11: An antidote</h4>
+      <p>
+        After an operation, neostigmine can reverse the effect of medicines similar to curare. Why
+        does a substance help that acts at a completely different place?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Curare and ACh compete for the same receptors. When neostigmine inhibits the breakdown,
+          more ACh collects in the cleft. It occupies the free receptors more often, and the
+          end-plate potential reaches the threshold again.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>Part 6: Sensory cells, hormones and learning <span class="level">advanced level</span></h2>
+
+    <h3 id="receptor-potential">15 The receptor potential</h3>
+    <p>
+      Sensory cells translate stimuli such as pressure or scents into a change of their membrane
+      potential. This change is called the <strong>receptor potential</strong>. In the experiment,
+      the topmost dendrite of the yellow cell plays the ending that receives the stimulus. The
+      stimulus comes from the pulse generator: long pulses with a short gap act like a lasting
+      stimulus, and the voltage stands for its strength.
+    </p>
+    <section class="experiment" id="experiment-18">
+      <h4>Experiment 18: From stimulus to frequency</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Put the needle of pulse generator 1 into the tip of the
+        topmost yellow dendrite, above the cell body to the right. Put the needle of oscilloscope 1
+        into the same dendrite just below it. On pulse generator 1, set the pulse duration to
+        10&nbsp;ms and the gap to 1&nbsp;ms. Slow motion 100×; the time sets itself to
+        20&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Set the voltage to 5&nbsp;mV, switch on pulse generator 1 and press “Start”. After one
+          width of the screen, press “Pause”. Read the highest value on oscilloscope 1 and count the
+          action potentials on oscilloscope 3.
+        </li>
+        <li>Press “Stop” and repeat with 10, 20, 30, 50 and 100&nbsp;mV.</li>
+      </ol>
+      <ol class="questions">
+        <li>How does the receptor potential change at 5, 10 and 20&nbsp;mV?</li>
+        <li>What changes on oscilloscope 3 when the stimulus becomes even stronger?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Stimulus</th>
+              <th scope="col">highest value on oscilloscope 1</th>
+              <th scope="col">action potentials in 240&nbsp;ms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>5&nbsp;mV</td><td>−65&nbsp;mV</td><td>none</td></tr>
+            <tr><td>10&nbsp;mV</td><td>−60&nbsp;mV</td><td>none</td></tr>
+            <tr><td>20&nbsp;mV</td><td>−52&nbsp;mV</td><td>none</td></tr>
+            <tr><td>30&nbsp;mV</td><td>action potentials</td><td>about 11</td></tr>
+            <tr><td>50&nbsp;mV</td><td>action potentials</td><td>about 17</td></tr>
+            <tr><td>100&nbsp;mV</td><td>action potentials</td><td>about 25</td></tr>
+          </tbody>
+        </table>
+        <p>
+          The values depend strongly on how far out the needle sits. Closer to the cell body, the
+          action potentials begin with weaker stimuli.
+        </p>
+        <p class="key">
+          The receptor potential is graded: the stronger the stimulus, the higher it is. If it
+          reaches the threshold at the axon hillock, action potentials arise. Their
+          <strong>frequency</strong> rises with the strength of the stimulus.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="sensory-cells">16 Primary and secondary sensory cells</h3>
+    <figure>
+      <svg viewBox="0 0 620 262" role="img" aria-label="
+        Above, a primary sensory cell with its own axon; below, a secondary sensory cell
+        without an axon that excites a neuron through a synapse.">
+        <text x="160" y="20" text-anchor="middle" class="letter">primary sensory cell</text>
+        <path class="arrow" d="M 20 62 H 66 M 55 54 L 68 62 L 55 70" />
+        <text x="42" y="46" text-anchor="middle">Stimulus</text>
+        <path class="nerve" d="M 82 50 H 100 M 78 62 H 100 M 82 74 H 100" />
+        <path class="nerve-cell" d="M 98 48 C 115 48, 125 54, 138 52 C 150 34, 182 34, 192 56
+          H 520 C 530 46, 546 50, 546 62 C 546 74, 530 78, 520 68 H 192
+          C 182 90, 150 90, 138 72 C 125 70, 115 76, 98 76 Z" />
+        <circle class="nucleus" cx="165" cy="62" r="10" />
+        <text x="120" y="112" text-anchor="middle">Receptor potential</text>
+        <text x="370" y="96" text-anchor="middle">Action potentials</text>
+        <text x="370" y="44" text-anchor="middle">Axon</text>
+        <text x="120" y="150" text-anchor="middle" class="letter">secondary sensory cell</text>
+        <path class="arrow" d="M 20 194 H 66 M 55 186 L 68 194 L 55 202" />
+        <text x="42" y="178" text-anchor="middle">Stimulus</text>
+        <path class="nerve" d="M 82 182 H 100 M 78 194 H 100 M 82 206 H 100" />
+        <rect class="sensory-cell" x="98" y="168" width="84" height="52" rx="16" />
+        <circle class="nucleus" cx="135" cy="194" r="10" />
+        <path class="nerve-cell" d="M 194 182 C 215 184, 225 188, 252 186 C 264 168, 296 168, 306 188
+          H 520 C 530 178, 546 182, 546 194 C 546 206, 530 210, 520 200 H 306
+          C 296 222, 264 222, 252 202 C 225 200, 215 204, 194 206 Z" />
+        <circle class="nucleus" cx="279" cy="194" r="10" />
+        <text x="188" y="242" text-anchor="middle">Synapse</text>
+        <path class="leader" d="M 188 228 V 212" />
+        <text x="90" y="242" text-anchor="middle">Receptor potential</text>
+        <text x="420" y="228" text-anchor="middle">Action potentials</text>
+        <text x="420" y="176" text-anchor="middle">Neuron</text>
+      </svg>
+      <figcaption>Figure 7: Two kinds of sensory cells, schematic.</figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">primary sensory cell</th>
+          <th scope="col">secondary sensory cell</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Structure</th><td>neuron with its own axon</td><td>no axon</td></tr>
+        <tr>
+          <th scope="row">forms</th>
+          <td>receptor potential and action potentials</td>
+          <td>only a receptor potential</td>
+        </tr>
+        <tr>
+          <th scope="row">passes the signal on</th>
+          <td>through its own axon</td>
+          <td>
+            through a synapse: depending on the stimulus, it releases more or less neurotransmitter;
+            only the next neuron forms action potentials.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Examples</th>
+          <td>olfactory cells of the nose, touch receptors of the skin</td>
+          <td>taste cells of the tongue, hair cells in the inner ear</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-12">
+      <h4>Task 12: Classify experiment 18</h4>
+      <ol class="questions">
+        <li>Which kind of sensory cell does experiment 18 imitate? How can you tell?</li>
+        <li>Where does the first action potential arise when we taste something?</li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>
+            A primary one: the same cell receives the stimulus and forms action potentials in its
+            own axon.
+          </li>
+          <li>
+            In the neuron behind the synapse. The taste cell itself only releases neurotransmitter.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="hormones">17 Hormones</h3>
+    <p>
+      Neurons release their neurotransmitter at a synapse. Hormone glands release their messenger
+      substances, the <strong>hormones</strong>, into the blood. In this way hormones reach the
+      whole body, but they only act on <strong>target cells</strong> with matching receptors. This
+      is usually slower than excitation through nerves. There are two ways into the target cell:
+    </p>
+    <ul>
+      <li>
+        <strong>Water-soluble hormones</strong> such as adrenaline cannot pass through the membrane.
+        They bind to a receptor on the outside. Inside the cell, a second messenger passes the
+        signal on, often cAMP, and activates enzymes.
+      </li>
+      <li>
+        <strong>Steroid hormones</strong> such as cortisol cross the membrane and bind to their
+        receptor inside. Together they control which genes are read.
+      </li>
+    </ul>
+    <p>
+      Hormones and the nervous system work together. Under stress, the hypothalamus, a part of the
+      brain, uses both ways:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">fast, through nerves</th>
+          <th scope="col">slow, through hormones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            The hypothalamus excites neurons of the sympathetic nervous system through the spinal
+            cord.
+          </td>
+          <td>The hypothalamus releases the hormone CRH.</td>
+        </tr>
+        <tr>
+          <td>They release acetylcholine at the adrenal medulla.</td>
+          <td>In response, the pituitary gland releases the hormone ACTH into the blood.</td>
+        </tr>
+        <tr>
+          <td>The adrenal medulla releases adrenaline and noradrenaline into the blood.</td>
+          <td>In response, the adrenal cortex releases cortisol into the blood.</td>
+        </tr>
+        <tr>
+          <td>Heart rate, blood pressure and blood sugar rise quickly.</td>
+          <td>
+            During longer stress, stored nutrients are broken down, and the immune system is
+            dampened.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      A lot of cortisol in the blood slows down the hypothalamus and the pituitary gland: this is
+      <strong>negative feedback</strong>.
+    </p>
+    <section class="task" id="task-13">
+      <h4>Task 13: Nerves and hormones</h4>
+      <ol class="questions">
+        <li>At which place does the signal of a neuron become a hormone in the blood?</li>
+        <li>
+          Why does adrenaline act on many organs at once, but a neurotransmitter only on one cell?
+        </li>
+        <li>How can adrenaline activate enzymes in a cell although it stays outside?</li>
+        <li>What would happen to the cortisol level if the feedback failed?</li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>
+            In the adrenal medulla: there, acetylcholine from neurons triggers the release of
+            adrenaline, again at a synapse as in part 3. The hypothalamus is such a place too; it
+            releases CRH.
+          </li>
+          <li>
+            Adrenaline gets everywhere with the blood, and many organs have matching receptors. A
+            neurotransmitter only crosses the narrow synaptic cleft to the neighboring cell.
+          </li>
+          <li>
+            It binds to a receptor in the membrane. Inside, this triggers the formation of a second
+            messenger such as cAMP, which activates enzymes.
+          </li>
+          <li>
+            It would keep rising, because CRH and ACTH would not be slowed down despite a lot of
+            cortisol.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="learning">18 Learning at the synapse</h3>
+    <section class="experiment" id="experiment-19">
+      <h4>Experiment 19: Does the simulation learn?</h4>
+      <p>
+        <strong>Setup:</strong> Reset. Put the needle of oscilloscope 1 into the yellow dendrite
+        below the green synaptic terminal. Set the center there to −60&nbsp;mV and the voltage to
+        2&nbsp;mV/Div. Slow motion 100×, then time 5&nbsp;ms/Div. On pulse generator 2, set the gap
+        between pulses to 5&nbsp;ms.
+      </p>
+      <ol>
+        <li>Press “Start”, press the single pulse and measure the height of the EPSP.</li>
+        <li>Switch pulse generator 2 on for about 200&nbsp;ms and off again.</li>
+        <li>
+          Wait for two widths of the screen, press the single pulse once more and measure the EPSP.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Have the many signals changed the EPSP?</li>
+      </ol>
+      <details>
+        <summary>Evaluation</summary>
+        <p>
+          No, it is about 12&nbsp;mV before and after. The synapses of the simulation do not learn.
+        </p>
+      </details>
+    </section>
+    <p>
+      In real neurons, a synapse can become stronger for hours, days or longer after many signals in
+      quick succession: <strong>long-term potentiation (LTP)</strong>. It has been studied well in
+      the hippocampus, a part of the brain that is important for memory. The neurotransmitter there
+      is glutamate. It binds to two kinds of receptors:
+    </p>
+    <ol>
+      <li>
+        <strong>AMPA receptors</strong> let Na⁺ in, and an EPSP arises. <strong>NMDA
+        receptors</strong> at first stay blocked by Mg²⁺.
+      </li>
+      <li>
+        With many signals in quick succession, the membrane is strongly depolarized. Mg²⁺ comes off,
+        and Ca²⁺ flows in through the NMDA receptors.
+      </li>
+      <li>
+        Ca²⁺ causes more AMPA receptors to be inserted into the membrane. The same amount of
+        glutamate now triggers a larger EPSP.
+      </li>
+      <li>
+        For the strengthening to last for days, the cell makes new proteins. New synapses arise as
+        well.
+      </li>
+    </ol>
+    <p>
+      If a synapse is only used weakly, it can also become weaker. Such changes in synaptic strength
+      are regarded as the basis of learning and memory.
+    </p>
+    <section class="task" id="task-14">
+      <h4>Task 14: A learning synapse</h4>
+      <ol class="questions">
+        <li>What would be measured in experiment 19 at a synapse that shows LTP?</li>
+        <li>
+          What could this change in experiment 14, where the green axon alone does not trigger an
+          action potential?
+        </li>
+        <li>Why does LTP depend on temporal summation?</li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>After the pulse train, the EPSP would be higher than before, even hours later.</li>
+          <li>
+            With a larger EPSP, the green axon could reach the threshold on its own. A signal that
+            triggered nothing before would now get through.
+          </li>
+          <li>
+            Only when many EPSPs add up is the membrane depolarized so strongly that Mg²⁺ leaves the
+            NMDA receptors.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="limits">19 Limits of the model</h3>
+    <p>
+      A simulation always leaves something out. What is simplified here is described on the page
+      <a href="../about/en.html">Background</a> under “Simplifications”.
+    </p>
+    <section class="task" id="task-15">
+      <h4>Task 15: Model and reality</h4>
+      <ol class="questions">
+        <li>
+          What in these experiments would not be possible with a real neuron? Give three examples.
+        </li>
+        <li>What advantages does the simulation have over a real experiment?</li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>
+            For example: switching the myelin sheath on and off with a checkbox; stopping time or
+            resetting the cell; stimulating the cell as often as you like without it changing.
+          </li>
+          <li>
+            For example: processes that take a few milliseconds can be watched in slow motion; every
+            experiment can be repeated exactly; only what was adjusted changes; no animals are
+            needed.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+
+    <h2>Sources</h2>
+    <p>
+      The readings come from the simulation. The division into basic and advanced level follows the
+      curriculum of Hesse, Germany.
+    </p>
+    <ul>
+      <li>
+        Hessisches Ministerium für Kultus, Bildung und Chancen: Kerncurriculum gymnasiale Oberstufe,
+        Biologie, Ausgabe 2024, topic Q2.3 “Neurobiologie” (in German).
+        <a href="https://kultus.hessen.de/sites/kultus.hessen.de/files/2025-10/kerncurriculum_gymnasiale_oberstufe-biologie.pdf">PDF</a>
+      </li>
+      <li>
+        OpenStax: Biology 2e.
+        <a href="https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells">35.1</a>
+        structure of a neuron,
+        <a href="https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate">35.2</a>
+        distribution of ions, action potential, synapse, LTP,
+        <a href="https://openstax.org/books/biology-2e/pages/36-1-sensory-processes">36.1</a>
+        receptor potential
+      </li>
+      <li>
+        OpenStax: Anatomy and Physiology 2e.
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle">10.2</a>
+        motor end plate,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">12.4</a>
+        measuring the membrane potential, action potential,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">12.5</a>
+        synapse and summation,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception">14.1</a>
+        sensory cells,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system">17.1</a>
+        and
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones">17.2</a>
+        hormones,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands">17.6</a>
+        adrenal gland and stress
+      </li>
+      <li>
+        OpenStax: Introduction to Behavioral Neuroscience.
+        <a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-4-synaptic-mechanisms-of-long-term-memory">18.4</a>
+        long-term potentiation
+      </li>
+      <li>
+        J. H. Byrne: Neuroscience Online, UTHealth Houston.
+        <a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter01.html">Chapter 1</a> measuring
+        with microelectrodes,
+        <a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter04.html">chapter 4</a> end-plate
+        potential, curare and neostigmine
+      </li>
+      <li>
+        Wikipedia: <a href="https://en.wikipedia.org/wiki/Resting_potential">Resting potential</a>,
+        <a href="https://en.wikipedia.org/wiki/Chemical_synapse">Chemical synapse</a>,
+        <a href="https://en.wikipedia.org/wiki/Acetylcholine">Acetylcholine</a>,
+        <a href="https://en.wikipedia.org/wiki/Nicotinic_acetylcholine_receptor">Nicotinic
+        acetylcholine receptor</a>, <a href="https://en.wikipedia.org/wiki/Curare">Curare</a>,
+        <a href="https://en.wikipedia.org/wiki/Acetylcholinesterase_inhibitor">Acetylcholinesterase
+        inhibitor</a>, <a href="https://en.wikipedia.org/wiki/Botulinum_toxin">Botulinum toxin</a>,
+        <a href="https://en.wikipedia.org/wiki/Sarin">Sarin</a>,
+        <a href="https://en.wikipedia.org/wiki/Chromaffin_cell">Chromaffin cell</a>
+      </li>
+      <li>
+        Wikipedia (in German):
+        <a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische Endplatte</a>, also
+        breakdown of ACh and uptake of choline;
+        <a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>, primary and secondary
+        sensory cells
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../about/en.html">Background</a>
+      &middot; <a href="../legal/impressum.html">Legal notice</a>
+      &middot; <a href="../legal/privacy.html">Privacy</a>
+    </footer>
+
+  </main>
+</body>
+</html>

@@ -155,6 +155,300 @@ body {
 
 
 /* ==================================================================
+   Tutorial (tutorial/*.html): experiments, tasks, tables and figures,
+   colors taken from neuron.svg
+   ================================================================== */
+.tutorial h2 {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 2px solid #d3dee5;
+}
+
+.tutorial h3 {
+  margin: 28px 0 8px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.tutorial h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.tutorial main > h4 {
+  margin-top: 28px;
+}
+
+.tutorial a {
+  color: #2f6690;
+}
+
+/* Mark for the parts that only the advanced course needs */
+.tutorial .level {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #2f6690;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.tutorial .contents {
+  margin: 20px 0;
+  padding: 12px 16px;
+  background: #eef2f5;
+}
+
+.tutorial .contents ul {
+  margin: 0 0 8px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.tutorial .contents li {
+  margin-bottom: 2px;
+}
+
+.tutorial .contents p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.tutorial .experiment,
+.tutorial .task {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-left: 5px solid #2f6690;
+  background: #f2fafe;
+}
+
+.tutorial .task {
+  border-left-color: #f3b95c;
+  background: #fdf8ee;
+}
+
+.tutorial .questions {
+  list-style-type: lower-alpha;
+}
+
+.tutorial details {
+  padding-top: 8px;
+  border-top: 1px solid #c3ced5;
+}
+
+.tutorial summary {
+  color: #2f6690;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tutorial details[open] > summary {
+  margin-bottom: 8px;
+}
+
+.tutorial details > :last-child {
+  margin-bottom: 4px;
+}
+
+/* The sentence to remember */
+.tutorial .key {
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #fdeab8;
+}
+
+.tutorial table {
+  width: 100%;
+  margin: 0 0 14px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.tutorial th,
+.tutorial td {
+  padding: 5px 8px;
+  border: 1px solid #c3ced5;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tutorial th {
+  background: #eef2f5;
+}
+
+.tutorial figure {
+  margin: 16px 0;
+}
+
+.tutorial figure svg {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.tutorial figcaption {
+  margin-top: 6px;
+  color: #55636b;
+  font-size: 14px;
+}
+
+.tutorial svg text {
+  fill: #212529;
+  font-size: 15px;
+}
+
+.tutorial svg .letter {
+  font-weight: bold;
+}
+
+.tutorial svg path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Screens of oscilloscopes, as in the simulation */
+.tutorial svg .screen {
+  fill: #10251f;
+  stroke: #55636b;
+  stroke-width: 2;
+}
+
+.tutorial svg .grid {
+  stroke: #3f6d60;
+}
+
+.tutorial svg .zero {
+  stroke: #8fc7b7;
+  stroke-width: 2;
+}
+
+.tutorial svg .trace {
+  stroke: #4cc48c;
+  stroke-width: 3;
+}
+
+/* Diagrams */
+.tutorial svg .curve {
+  stroke: #2f6690;
+  stroke-width: 3;
+}
+
+.tutorial svg .axis {
+  stroke: #3a4750;
+  stroke-width: 1.5;
+}
+
+.tutorial svg .measure,
+.tutorial svg .leader {
+  stroke: #55636b;
+  stroke-width: 1.5;
+}
+
+.tutorial svg .measure.light {
+  stroke: #e3f3ee;
+}
+
+.tutorial svg .level-line {
+  stroke: #55636b;
+  stroke-dasharray: 5 5;
+}
+
+.tutorial svg .phase-1 {
+  fill: #eef2f5;
+}
+
+.tutorial svg .phase-2 {
+  fill: #fdeab8;
+}
+
+.tutorial svg .phase-3 {
+  fill: #fbd9c9;
+}
+
+.tutorial svg .phase-4 {
+  fill: #d9e6f7;
+}
+
+.tutorial svg circle.number {
+  fill: #2f6690;
+}
+
+.tutorial svg text.number {
+  fill: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Synapse and sensory cells */
+.tutorial svg .medium {
+  fill: #f2fafe;
+}
+
+.tutorial svg .presynaptic,
+.tutorial svg .vesicle,
+.tutorial svg .nerve-cell,
+.tutorial svg .sensory-cell {
+  stroke: #3b2f2a;
+  stroke-width: 2.5;
+}
+
+.tutorial svg .presynaptic,
+.tutorial svg .sensory-cell {
+  fill: #a9cf8f;
+}
+
+.tutorial svg .postsynaptic,
+.tutorial svg .nerve-cell {
+  fill: #f9cf7c;
+}
+
+.tutorial svg .membrane,
+.tutorial svg .nerve {
+  stroke: #3b2f2a;
+  stroke-width: 2.5;
+}
+
+.tutorial svg .vesicle {
+  fill: #f2fafe;
+}
+
+.tutorial svg .transmitter {
+  stroke: #c73535;
+  stroke-width: 7;
+}
+
+.tutorial svg .voltage-gated {
+  fill: #e08a00;
+  stroke: #3b2f2a;
+}
+
+.tutorial svg .ligand-gated {
+  fill: #8d5aa5;
+  stroke: #3b2f2a;
+}
+
+.tutorial svg .enzyme {
+  fill: #8fa5b2;
+  stroke: #3b2f2a;
+}
+
+.tutorial svg .nucleus {
+  fill: #8d5aa5;
+}
+
+.tutorial svg .arrow {
+  stroke: #2f6690;
+  stroke-width: 3;
+}
+
+
+/* ==================================================================
    Print
    ================================================================== */
 @media print {
@@ -165,5 +459,17 @@ body {
   /* Drawing and footer as wide as the page */
   .simulation {
     --drawing-width: 100%;
+  }
+
+  .tutorial .experiment,
+  .tutorial .task,
+  .tutorial figure,
+  .tutorial tr {
+    break-inside: avoid;
+  }
+
+  .tutorial h3,
+  .tutorial h4 {
+    break-after: avoid;
   }
 }

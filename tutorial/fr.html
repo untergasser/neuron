@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutoriel - Neurone</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text tutorial">
+  <main>
+
+    <nav class="languages" aria-label="Langue">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr" aria-current="page">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Tutoriel&nbsp;: neurone et synapse</h1>
+    <p>
+      Ce tutoriel parcourt la simulation en 19 petites expériences&nbsp;: d’abord les appareils,
+      puis le neurone, la synapse et l’intégration des signaux. Le mieux est de mesurer et de
+      résoudre les exercices d’abord, puis d’ouvrir le résultat.
+    </p>
+    <ul>
+      <li>
+        Ouvrir la <a href="../index.html" target="_blank">simulation</a> dans sa propre fenêtre et
+        la placer à côté du tutoriel.
+      </li>
+      <li>
+        Chaque expérience commence par <strong>Réinitialiser</strong>, le bouton à la flèche
+        circulaire en bas à droite du boîtier de commande. Les aiguilles, les réglages et l’horloge
+        reviennent alors au départ.
+      </li>
+      <li>
+        Les mesures personnelles peuvent différer un peu du résultat. Elles dépendent de l’endroit
+        exact où se trouve l’aiguille.
+      </li>
+      <li>
+        Les parties marquées <span class="level">niveau approfondi</span> s’adressent seulement au
+        cours approfondi, toutes les autres au cours de base et au cours approfondi.
+      </li>
+    </ul>
+
+    <nav class="contents" aria-label="Sommaire">
+      <p>Partie 1&nbsp;: les appareils</p>
+      <ul>
+        <li><a href="#oscilloscope">1 L’oscilloscope</a></li>
+        <li><a href="#generator">2 Le stimulateur</a></li>
+        <li><a href="#setup">3 Le dispositif expérimental</a></li>
+      </ul>
+      <p>Partie 2&nbsp;: le neurone</p>
+      <ul>
+        <li><a href="#structure">4 Structure d’un neurone</a></li>
+        <li><a href="#resting-potential">5 Potentiel de repos</a></li>
+        <li><a href="#action-potential">6 Potentiel d’action</a></li>
+        <li><a href="#conduction">7 Conduction de l’influx</a></li>
+      </ul>
+      <p>Partie 3&nbsp;: la synapse</p>
+      <ul>
+        <li><a href="#synapse">8 La synapse chimique excitatrice</a></li>
+        <li><a href="#channels">9 Deux types de canaux ioniques</a></li>
+        <li><a href="#muscle">10 La synapse neuromusculaire</a></li>
+      </ul>
+      <p>Partie 4&nbsp;: intégration des signaux <span class="level">niveau approfondi</span></p>
+      <ul>
+        <li><a href="#spatial-summation">11 Sommation spatiale</a></li>
+        <li><a href="#temporal-summation">12 Sommation temporelle</a></li>
+        <li><a href="#inhibition">13 La synapse inhibitrice</a></li>
+      </ul>
+      <p>Partie 5&nbsp;: poisons et médicaments</p>
+      <ul>
+        <li><a href="#substances">14 Substances qui agissent à la synapse</a></li>
+      </ul>
+      <p>
+        Partie 6&nbsp;: cellules sensorielles, hormones et apprentissage <span class="level">niveau
+        approfondi</span>
+      </p>
+      <ul>
+        <li><a href="#receptor-potential">15 Le potentiel récepteur</a></li>
+        <li><a href="#sensory-cells">16 Cellules sensorielles primaires et secondaires</a></li>
+        <li><a href="#hormones">17 Hormones</a></li>
+        <li><a href="#learning">18 Apprentissage à la synapse</a></li>
+        <li><a href="#limits">19 Limites du modèle</a></li>
+      </ul>
+    </nav>
+
+
+    <h2>Partie 1&nbsp;: les appareils</h2>
+
+    <h3 id="oscilloscope">1 L’oscilloscope</h3>
+    <p>
+      Un oscilloscope mesure une tension électrique et dessine son évolution&nbsp;: vers la droite
+      s’écoule le temps, vers le haut monte la tension. La mesure se fait toujours entre deux
+      points, ici entre la pointe de l’aiguille et la <strong>masse</strong>, une électrode dans le
+      milieu. Si l’aiguille est dans une cellule, l’oscilloscope affiche la tension de l’intérieur
+      par rapport à l’extérieur&nbsp;: le <strong>potentiel de membrane</strong>.
+    </p>
+    <p>
+      L’écran compte 12 × 12 carreaux. Sur les réglages, un carreau s’appelle «&nbsp;Div&nbsp;», de
+      l’anglais <i lang="en">division</i>. Trois réglages déterminent ce que l’on voit&nbsp;:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Réglage</th>
+          <th scope="col">Signification</th>
+          <th scope="col">Au départ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tension</td>
+          <td>Nombre de millivolts que représente une division vers le haut.</td>
+          <td>20&nbsp;mV/Div</td>
+        </tr>
+        <tr>
+          <td>Temps</td>
+          <td>Nombre de millisecondes que représente une division vers la droite.</td>
+          <td>2&nbsp;ms/Div</td>
+        </tr>
+        <tr>
+          <td>Centre</td>
+          <td>Cette tension se trouve à mi-hauteur de l’écran.</td>
+          <td>−20&nbsp;mV</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      La ligne horizontale plus claire se trouve à 0&nbsp;mV. Les réglages ne changent que l’image,
+      jamais le signal. Les boutons «&nbsp;Impulsion 1&nbsp;» et «&nbsp;Impulsion 2&nbsp;» affichent
+      en bas de l’écran une bande étroite&nbsp;: elle montre quand les stimulateurs envoient une
+      impulsion. Sa hauteur n’est pas une mesure.
+    </p>
+    <p>Deux cases du boîtier de commande valent pour les quatre oscilloscopes&nbsp;:</p>
+    <ul>
+      <li>
+        <strong>Image défilante&nbsp;:</strong> les nouvelles valeurs apparaissent au bord droit, et
+        l’image se déplace vers la gauche. Si la case n’est pas cochée, un faisceau balaie l’écran
+        de gauche à droite et écrase l’image précédente.
+      </li>
+      <li>
+        <strong>Même temps sur tous les oscilloscopes&nbsp;:</strong> si l’on change le temps sur un
+        oscilloscope, il change sur tous.
+      </li>
+    </ul>
+
+    <p>Voici comment lire une courbe&nbsp;:</p>
+    <ol>
+      <li>Regarder les trois réglages&nbsp;: que représente une division&nbsp;?</li>
+      <li>
+        <strong>Tension&nbsp;:</strong> compter les divisions de la ligne de 0&nbsp;mV jusqu’à la
+        courbe et multiplier par la valeur par division. Sous la ligne, la tension est négative.
+      </li>
+      <li>
+        <strong>Hauteur d’un signal&nbsp;:</strong> compter les divisions de la valeur de départ
+        jusqu’au point le plus haut.
+      </li>
+      <li>
+        <strong>Durée&nbsp;:</strong> compter les divisions vers la droite et multiplier par le
+        temps par division. C’est plus facile quand l’horloge est arrêtée avec «&nbsp;Pause&nbsp;».
+      </li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 620 300" role="img" aria-label="
+        Écran d’un oscilloscope de 12 divisions sur 12. Le signal saute de −60 mV à +20 mV, y
+        reste pendant 3 divisions et revient.">
+        <g transform="translate(170 14)">
+          <rect class="screen" width="240" height="240" />
+          <path class="grid" d="
+            M 20 0 V 240 M 40 0 V 240 M 60 0 V 240 M 80 0 V 240 M 100 0 V 240
+            M 120 0 V 240 M 140 0 V 240 M 160 0 V 240 M 180 0 V 240 M 200 0 V 240
+            M 220 0 V 240 M 0 20 H 240 M 0 40 H 240 M 0 60 H 240 M 0 80 H 240
+            M 0 100 H 240 M 0 120 H 240 M 0 140 H 240 M 0 160 H 240 M 0 180 H 240
+            M 0 200 H 240 M 0 220 H 240
+          " />
+          <path class="zero" d="M 0 100 H 240" />
+          <path class="trace" d="M 0 160 H 80 V 80 H 140 V 160 H 240" />
+          <path class="measure light" d="M 160 80 L 160 160 M 155 80 h 10 M 155 160 h 10" />
+          <path class="measure light" d="M 80 180 L 140 180 M 80 175 v 10 M 140 175 v 10" />
+        </g>
+        <text x="160" y="99" text-anchor="end">+20 mV</text>
+        <text x="160" y="119" text-anchor="end">0 mV</text>
+        <text x="160" y="139" text-anchor="end">Centre&nbsp;: −20 mV</text>
+        <text x="160" y="179" text-anchor="end">−60 mV</text>
+        <path class="leader" d="M 335 134 H 420" />
+        <text x="426" y="130">Hauteur&nbsp;: 4 divisions</text>
+        <text x="426" y="149">4 × 20 mV = 80 mV</text>
+        <path class="leader" d="M 280 199 V 262" />
+        <text x="280" y="278" text-anchor="middle">Durée&nbsp;: 3 divisions, 3 × 2 ms = 6 ms</text>
+      </svg>
+      <figcaption>
+        Figure 1&nbsp;: exemple avec 20&nbsp;mV/Div, 2&nbsp;ms/Div et centre −20&nbsp;mV. Le signal
+        saute de −60&nbsp;mV à +20&nbsp;mV et revient après 6&nbsp;ms.
+      </figcaption>
+    </figure>
+
+    <section class="task" id="task-1">
+      <h4>Exercice 1&nbsp;: s’entraîner à lire</h4>
+      <figure>
+      <svg viewBox="0 0 620 268" role="img" aria-label="
+        Écran d’un oscilloscope. Le signal se trouve 7 divisions sous la ligne de 0 mV, monte
+        de 3 divisions, y reste pendant 4 divisions et redescend.">
+        <g transform="translate(170 14)">
+          <rect class="screen" width="240" height="240" />
+          <path class="grid" d="
+            M 20 0 V 240 M 40 0 V 240 M 60 0 V 240 M 80 0 V 240 M 100 0 V 240
+            M 120 0 V 240 M 140 0 V 240 M 160 0 V 240 M 180 0 V 240 M 200 0 V 240
+            M 220 0 V 240 M 0 20 H 240 M 0 40 H 240 M 0 60 H 240 M 0 80 H 240
+            M 0 100 H 240 M 0 120 H 240 M 0 140 H 240 M 0 160 H 240 M 0 180 H 240
+            M 0 200 H 240 M 0 220 H 240
+          " />
+          <path class="zero" d="M 0 20 H 240" />
+          <path class="trace" d="M 0 160 H 60 V 100 H 140 V 160 H 240" />
+        </g>
+        <text x="420" y="39">ligne plus claire&nbsp;: 0 mV</text>
+        <text x="420" y="112">Tension&nbsp;: 10 mV/Div</text>
+        <text x="420" y="134">Temps&nbsp;: 5 ms/Div</text>
+        <text x="420" y="156">Centre&nbsp;: −50 mV</text>
+      </svg>
+        <figcaption>Figure 2&nbsp;: un autre signal, d’autres réglages.</figcaption>
+      </figure>
+      <p>
+        Quelle est la tension avant le signal&nbsp;? Jusqu’à quelle valeur monte-t-elle&nbsp;?
+        Combien de temps dure le signal&nbsp;?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Avant le signal, la courbe se trouve 7 divisions sous la ligne de 0&nbsp;mV&nbsp;: 7 ×
+          10&nbsp;mV, donc −70&nbsp;mV. Le signal a une hauteur de 3 divisions, donc 30&nbsp;mV, et
+          atteint −40&nbsp;mV. Il dure 4 divisions&nbsp;: 4 × 5&nbsp;ms = 20&nbsp;ms.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-1">
+      <h4>Expérience 1&nbsp;: mesurer à l’intérieur et à l’extérieur</h4>
+      <p><strong>Montage&nbsp;:</strong> Réinitialiser. L’horloge reste arrêtée.</p>
+      <ol>
+        <li>
+          Lire la tension sur l’oscilloscope 1. Son aiguille (câble vert) se trouve dans une
+          dendrite de la cellule jaune.
+        </li>
+        <li>
+          Saisir l’aiguille par le manche et la tirer dans le milieu, à un endroit sans cellule.
+          Lire de nouveau.
+        </li>
+        <li>
+          Remettre l’aiguille dans la cellule jaune. Régler «&nbsp;Centre&nbsp;» sur −70&nbsp;mV,
+          puis «&nbsp;Tension&nbsp;» sur 5&nbsp;mV/Div.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Que montre l’oscilloscope dans la cellule, et que montre-t-il dans le milieu&nbsp;?</li>
+        <li>Comment expliquer la valeur dans le milieu&nbsp;?</li>
+        <li>Qu’est-ce qui change à l’étape 3, et qu’est-ce qui reste pareil&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Dans la cellule, la courbe se trouve 3,5 divisions sous la ligne de 0&nbsp;mV&nbsp;:
+          −70&nbsp;mV. Dans le milieu, on lit 0&nbsp;mV, car les deux points de mesure sont alors à
+          l’extérieur, et il n’y a pas de tension entre eux. Dans les vraies expériences, l’aiguille
+          est une microélectrode&nbsp;: sa pointe ne mesure qu’environ un millième de millimètre.
+        </p>
+        <p>
+          À l’étape 3, la courbe passe au milieu de l’écran, et la ligne de 0&nbsp;mV disparaît. La
+          mesure reste −70&nbsp;mV. Les petites variations paraissent maintenant quatre fois plus
+          grandes.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="generator">2 Le stimulateur</h3>
+    <p>
+      Un stimulateur excite une cellule artificiellement&nbsp;: pendant une impulsion, un courant
+      passe par son aiguille dans la cellule. Chacun des deux stimulateurs possède trois aiguilles,
+      qui envoient les mêmes impulsions en même temps. Les aiguilles qui se trouvent seulement dans
+      le milieu n’ont aucun effet.
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Commande</th><th scope="col">Signification</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tension</td>
+          <td>Hauteur de l’impulsion. Une valeur négative inverse sa polarité.</td>
+        </tr>
+        <tr><td>Durée d’impulsion</td><td>Temps que dure une impulsion</td></tr>
+        <tr>
+          <td>Pause entre impulsions</td>
+          <td>Pause de la fin d’une impulsion au début de la suivante</td>
+        </tr>
+        <tr>
+          <td>Impulsion unique (éclair)</td>
+          <td>
+            Envoie une seule impulsion. Si l’horloge est arrêtée, elle part dès que l’horloge
+            tourne.
+          </td>
+        </tr>
+        <tr><td>Marche/arrêt</td><td>Met en marche et arrête un train d’impulsions.</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <svg viewBox="0 0 620 185" role="img" aria-label="
+        Trois impulsions rectangulaires. La tension, la durée d’impulsion, la pause entre
+        impulsions et la période sont indiquées.">
+        <path class="curve" d="M 100 135 H 150 V 55 H 210 V 135 H 320 V 55 H 380 V 135 H 490 V 55 H 550 V 135 H 600" />
+        <path class="measure" d="M 135 135 L 135 55 M 130 135 h 10 M 130 55 h 10" />
+        <text x="126" y="100" text-anchor="end">Tension</text>
+        <path class="measure" d="M 150 40 L 210 40 M 150 35 v 10 M 210 35 v 10" />
+        <text x="180" y="28" text-anchor="middle">Durée d’impulsion</text>
+        <path class="measure" d="M 210 150 L 320 150 M 210 145 v 10 M 320 145 v 10" />
+        <text x="265" y="172" text-anchor="middle">Pause entre impulsions</text>
+        <path class="measure" d="M 320 40 L 490 40 M 320 35 v 10 M 490 35 v 10" />
+        <text x="405" y="28" text-anchor="middle">Période</text>
+      </svg>
+      <figcaption>
+        Figure 3&nbsp;: un train d’impulsions. La période est la durée d’impulsion plus la pause
+        entre impulsions.
+      </figcaption>
+    </figure>
+    <p>
+      La <strong>fréquence</strong> indique combien d’impulsions arrivent en une seconde. Au départ,
+      une impulsion dure 1&nbsp;ms et la pause 20&nbsp;ms. La période est donc de 21&nbsp;ms, et une
+      seconde contient 1000&nbsp;ms / 21&nbsp;ms ≈ 48 impulsions&nbsp;: la fréquence est de 48 hertz
+      (Hz).
+    </p>
+
+    <section class="task" id="task-2">
+      <h4>Exercice 2&nbsp;: calculer la fréquence</h4>
+      <p>
+        Quelle est la fréquence d’un train d’impulsions avec une durée d’impulsion de 5&nbsp;ms et
+        une pause de 5&nbsp;ms&nbsp;? Combien de divisions séparent les débuts de deux impulsions à
+        5&nbsp;ms/Div&nbsp;?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          La période est de 10&nbsp;ms, la fréquence de 1000&nbsp;ms / 10&nbsp;ms = 100&nbsp;Hz. Les
+          débuts de deux impulsions sont séparés de 2 divisions.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-2">
+      <h4>Expérience 2&nbsp;: rendre les impulsions visibles</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Choisir le ralenti 100× dans le boîtier de
+        commande, puis régler le temps de l’oscilloscope 1 sur 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Mettre en marche le stimulateur 1 et appuyer sur «&nbsp;Démarrer&nbsp;» (triangle) dans le
+          boîtier de commande. Après une largeur d’écran, appuyer sur «&nbsp;Pause&nbsp;».
+        </li>
+        <li>
+          Lire sur la bande rouge du bas combien de divisions séparent les débuts de deux
+          impulsions.
+        </li>
+        <li>
+          Appuyer sur «&nbsp;Arrêter&nbsp;» (carré). Régler la durée d’impulsion et la pause sur
+          5&nbsp;ms et mesurer de nouveau.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Les périodes mesurées correspondent-elles aux valeurs réglées&nbsp;?</li>
+        <li>Que fait la courbe au-dessus de la bande après chaque impulsion&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          D’abord un peu plus de 4 divisions, donc 21&nbsp;ms, puis 2 divisions, donc 10&nbsp;ms.
+          Cela correspond à la durée d’impulsion plus la pause.
+        </p>
+        <p>
+          La courbe monte après chaque impulsion&nbsp;: la cellule jaune répond, bien que l’aiguille
+          du stimulateur soit dans l’axone turquoise. La partie 3 montre comment c’est possible.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="setup">3 Le dispositif expérimental</h3>
+    <p>
+      Le neurone jaune se trouve dans une boîte remplie de liquide, le <strong>milieu</strong>. De
+      ses voisins, on ne voit que les parties qui le touchent. Le pôle négatif de chaque appareil
+      est relié à la masse, la tige de métal en haut du milieu, le pôle positif aux aiguilles. Le
+      circuit est ainsi fermé&nbsp;: appareil, aiguille, cellule, milieu, masse et retour à
+      l’appareil.
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Couleur</th><th scope="col">Cellule</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>jaune</td><td>le neurone du milieu, celui que l’on étudie</td></tr>
+        <tr>
+          <td>vert, saumon, turquoise</td>
+          <td>
+            Axones de neurones présynaptiques. Ils excitent la cellule jaune&nbsp;: le vert et le
+            saumon par une synapse chacun, le turquoise par trois.
+          </td>
+        </tr>
+        <tr><td>rouge</td><td>Axone d’un neurone présynaptique qui inhibe</td></tr>
+        <tr>
+          <td>violet, rose</td>
+          <td>
+            Dendrites de neurones postsynaptiques. Elles reçoivent des signaux de la cellule jaune.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Il y a une <strong>synapse</strong> partout où un bouton synaptique se termine tout près d’une
+      autre cellule&nbsp;: six à gauche, cinq à droite. Au départ, les aiguilles se trouvent
+      ici&nbsp;:
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Appareil</th><th scope="col">Place de l’aiguille</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Stimulateur 1</td>
+          <td>axone turquoise, deux autres aiguilles dans le milieu</td>
+        </tr>
+        <tr><td>Stimulateur 2</td><td>axone vert, deux autres aiguilles dans le milieu</td></tr>
+        <tr>
+          <td>Oscilloscope 1</td>
+          <td>dendrite de la cellule jaune, près du corps cellulaire</td>
+        </tr>
+        <tr>
+          <td>Oscilloscope 2</td>
+          <td>cône axonique, où commence l’axone de la cellule jaune</td>
+        </tr>
+        <tr><td>Oscilloscope 3</td><td>axone de la cellule jaune, plus à droite</td></tr>
+        <tr><td>Oscilloscope 4</td><td>dendrite violette</td></tr>
+      </tbody>
+    </table>
+    <p>Voici comment manipuler l’expérience&nbsp;:</p>
+    <ul>
+      <li>
+        Tirer les <strong>aiguilles</strong> par le manche. Elles stimulent ou mesurent dès que leur
+        pointe est dans une cellule. Le flocon de neige place toutes les aiguilles dans le milieu,
+        près de la masse.
+      </li>
+      <li>
+        <strong>Démarrer, Pause, Arrêter&nbsp;:</strong> «&nbsp;Arrêter&nbsp;» remet l’horloge à
+        zéro et toutes les cellules au repos. Les réglages restent.
+      </li>
+      <li>
+        <strong>Ralenti&nbsp;:</strong> à 1000×, une milliseconde dure une seconde. Le temps par
+        division change de lui-même avec le ralenti. Il faut donc toujours choisir d’abord le
+        ralenti, puis le temps sur les oscilloscopes.
+      </li>
+      <li>
+        <strong>Tension en couleur&nbsp;:</strong> colore les cellules selon leur potentiel de
+        membrane. Le gris correspond au repos, le jaune au seuil, l’orange à un potentiel d’action,
+        et le bleu se trouve sous la valeur de repos. Pendant ce temps, leurs propres couleurs ne
+        sont pas visibles.
+      </li>
+    </ul>
+
+    <section class="experiment" id="experiment-3">
+      <h4>Expérience 3&nbsp;: suivre un signal</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Cocher «&nbsp;Légendes&nbsp;» et
+        «&nbsp;Tension en couleur&nbsp;».
+      </p>
+      <ol>
+        <li>
+          Appuyer sur l’impulsion unique du stimulateur 2, puis sur «&nbsp;Démarrer&nbsp;». Observer
+          pendant environ 15 secondes comment la couleur se propage.
+        </li>
+        <li>
+          Appuyer sur «&nbsp;Arrêter&nbsp;». Appuyer maintenant sur l’impulsion unique des deux
+          stimulateurs, puis sur «&nbsp;Démarrer&nbsp;». Observer pendant environ 25 secondes.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Quel chemin prend l’excitation à l’étape 1, et où s’arrête-t-elle&nbsp;?</li>
+        <li>Qu’est-ce qui est différent à l’étape 2&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          À l’étape 1, l’excitation part de l’aiguille des deux côtés dans l’axone vert. Elle
+          s’arrête au bouton synaptique. Ensuite, les dendrites et le corps cellulaire de la cellule
+          jaune deviennent jaunâtres, et la couleur se perd dans l’axone&nbsp;: aucun potentiel
+          d’action n’y naît.
+        </p>
+        <p>
+          À l’étape 2, deux signaux arrivent en même temps. Un potentiel d’action naît maintenant au
+          cône axonique, parcourt tout l’axone jusqu’aux cinq boutons synaptiques, et les dendrites
+          de droite répondent aussi. La partie 4 explique pourquoi deux signaux font plus qu’un
+          seul.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>Partie 2&nbsp;: le neurone</h2>
+
+    <h3 id="structure">4 Structure d’un neurone</h3>
+    <table>
+      <thead>
+        <tr><th scope="col">Partie</th><th scope="col">Fonction</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Dendrites</td>
+          <td>reçoivent des signaux et les conduisent au corps cellulaire</td>
+        </tr>
+        <tr>
+          <td>Corps cellulaire (soma)</td>
+          <td>contient le noyau&nbsp;; c’est là que les signaux se rejoignent</td>
+        </tr>
+        <tr>
+          <td>Cône axonique</td>
+          <td>intègre les signaux&nbsp;; c’est là que naît le potentiel d’action</td>
+        </tr>
+        <tr><td>Axone</td><td>conduit les potentiels d’action</td></tr>
+        <tr><td>Gaine de myéline</td><td>isole l’axone, formée par des cellules de Schwann</td></tr>
+        <tr><td>Nœud de Ranvier</td><td>interruption de la gaine de myéline</td></tr>
+        <tr>
+          <td>Bouton synaptique</td>
+          <td>libère une substance messagère, le <strong>neurotransmetteur</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-3">
+      <h4>Exercice 3&nbsp;: le chemin d’un signal</h4>
+      <p>
+        Dans la simulation, cocher «&nbsp;Légendes&nbsp;» et «&nbsp;Gaine de myéline&nbsp;» et
+        chercher toutes les parties du tableau. Par quelles étapes passe un signal de l’axone vert à
+        la dendrite violette&nbsp;?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Axone vert, bouton synaptique, synapse, dendrite de la cellule jaune, corps cellulaire,
+          cône axonique, axone avec nœuds de Ranvier, bouton synaptique, synapse, dendrite violette.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="resting-potential">5 Potentiel de repos</h3>
+    <section class="experiment" id="experiment-4">
+      <h4>Expérience 4&nbsp;: piquer l’aiguille dans l’axone</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser, puis appuyer sur le flocon de neige à côté de
+        la flèche circulaire. Toutes les aiguilles se trouvent maintenant dans le milieu. Les
+        stimulateurs restent arrêtés.
+      </p>
+      <ol>
+        <li>Appuyer sur «&nbsp;Démarrer&nbsp;» et lire la tension sur l’oscilloscope 2.</li>
+        <li>
+          Laisser tourner l’horloge. Piquer l’aiguille de l’oscilloscope 2 (câble bleu) tout droit
+          vers le bas dans l’axone jaune. Après environ 10 secondes, appuyer sur «&nbsp;Pause&nbsp;»
+          et lire de nouveau.
+        </li>
+        <li>
+          Appuyer sur «&nbsp;Démarrer&nbsp;». Pour comparer, piquer l’aiguille de l’oscilloscope 3
+          dans le corps cellulaire jaune et celle de l’oscilloscope 1 dans l’axone vert.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Que montre l’oscilloscope 2 avant et après la piqûre&nbsp;?</li>
+        <li>Comment la tension change-t-elle ensuite avec le temps&nbsp;?</li>
+        <li>En quoi les trois endroits diffèrent-ils&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Avant la piqûre, on lit 0&nbsp;mV, car les deux points de mesure se trouvent dans le
+          milieu. Au moment de la piqûre, la courbe saute à −70&nbsp;mV et y reste tant qu’aucun
+          stimulus n’arrive. Aux autres endroits, la valeur est la même.
+        </p>
+        <p class="key">
+          Au repos, l’intérieur d’un neurone est chargé négativement par rapport à l’extérieur, en
+          général d’environ −70&nbsp;mV. C’est le <strong>potentiel de repos</strong>.
+        </p>
+      </details>
+    </section>
+    <p>
+      D’où vient cette tension&nbsp;? Les ions sont répartis inégalement à l’intérieur et à
+      l’extérieur. Valeurs typiques pour des neurones, en mmol/l&nbsp;:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ion</th>
+          <th scope="col">extérieur</th>
+          <th scope="col">intérieur</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>sodium, Na⁺</td><td>145</td><td>12</td></tr>
+        <tr><td>potassium, K⁺</td><td>4</td><td>155</td></tr>
+        <tr><td>chlorure, Cl⁻</td><td>120</td><td>4</td></tr>
+        <tr><td>anions organiques</td><td>presque pas</td><td>100</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>
+        Au repos, la membrane laisse surtout passer le K⁺&nbsp;: il y a beaucoup plus de canaux de
+        fuite ouverts pour le K⁺ que pour le Na⁺. Le K⁺ sort en suivant son gradient de
+        concentration, les grands anions organiques restent. L’intérieur devient ainsi négatif.
+      </li>
+      <li>
+        Plus l’intérieur devient négatif, plus le K⁺ est retenu. Il s’établit ainsi une tension qui
+        ne change plus.
+      </li>
+      <li>
+        Un peu de Na⁺ entre en permanence. La <strong>pompe sodium-potassium</strong> consomme de
+        l’ATP pour faire sortir chaque fois trois Na⁺ et entrer deux K⁺. Les différences se
+        maintiennent ainsi.
+      </li>
+    </ul>
+    <section class="task" id="task-4">
+      <h4>Exercice 4&nbsp;: la pompe tombe en panne</h4>
+      <p>
+        Un poison bloque la pompe sodium-potassium. Que deviennent avec le temps les différences de
+        concentration et le potentiel de repos&nbsp;?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Par les canaux de fuite, les concentrations s’égalisent peu à peu. Le potentiel de repos
+          disparaît avec elles, et la cellule finit par ne plus pouvoir être excitée. La simulation
+          ne le montre pas&nbsp;: ses concentrations restent toujours les mêmes.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="action-potential">6 Potentiel d’action</h3>
+    <section class="experiment" id="experiment-5">
+      <h4>Expérience 5&nbsp;: quelle doit être la force d’un stimulus&nbsp;?</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Placer l’aiguille de l’oscilloscope 1 dans
+        l’axone vert, à droite de l’aiguille du stimulateur 2. Ralenti 100×, puis temps
+        5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Régler la tension du stimulateur 2 sur 100&nbsp;mV et appuyer sur «&nbsp;Démarrer&nbsp;».
+        </li>
+        <li>
+          Appuyer sur l’impulsion unique et noter la valeur la plus haute sur l’oscilloscope 1.
+        </li>
+        <li>
+          Répéter avec 70, 50, 30, 25, 20 et 10&nbsp;mV. Attendre une demi-largeur d’écran entre
+          deux impulsions.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>À partir de quelle tension du stimulateur une grande déviation apparaît-elle&nbsp;?</li>
+        <li>Comment sa hauteur dépend-elle de la force du stimulus&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Jusqu’à 25&nbsp;mV, la courbe ne monte que de quelques millivolts. À partir de 30&nbsp;mV
+          naît un <strong>potentiel d’action</strong>. Il atteint toujours environ +40&nbsp;mV, que
+          le stimulus soit de 30 ou de 100&nbsp;mV.
+        </p>
+        <p class="key">
+          Un potentiel d’action ne naît que si la membrane est dépolarisée jusqu’au
+          <strong>seuil</strong>. Il se déroule alors toujours entièrement&nbsp;: <strong>loi du
+          tout ou rien</strong>.
+        </p>
+        <p>
+          La tension du réglage n’est pas le potentiel de membrane. Les manuels donnent un seuil
+          d’environ −55&nbsp;mV. Avec un stimulus aussi court, la membrane doit monter un peu plus
+          haut près de l’aiguille dans la simulation, car une partie de la charge s’écoule aussitôt
+          vers le segment voisin.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-6">
+      <h4>Expérience 6&nbsp;: mesurer précisément un potentiel d’action</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Placer l’aiguille de l’oscilloscope 1 dans
+        l’axone vert comme dans l’expérience 5. Régler le temps sur 1&nbsp;ms/Div&nbsp;; le ralenti
+        reste à 1000×.
+      </p>
+      <ol>
+        <li>Appuyer sur l’impulsion unique du stimulateur 2, puis sur «&nbsp;Démarrer&nbsp;».</li>
+        <li>
+          Quand le potentiel d’action est au milieu de l’image, appuyer sur «&nbsp;Pause&nbsp;» et
+          lire les valeurs.
+        </li>
+        <li>
+          Régler le temps sur 2&nbsp;ms/Div et laisser tourner l’horloge encore environ 20&nbsp;ms.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>
+          Que valent le potentiel de repos, la valeur la plus haute et la plus basse&nbsp;? Combien
+          de temps s’écoule entre la montée raide et le retour à −70&nbsp;mV&nbsp;?
+        </li>
+        <li>
+          Le potentiel d’action a quatre parties&nbsp;: repos, montée, descente et le temps sous la
+          valeur de repos. Que faut-il placer où&nbsp;: canaux Na⁺ ouverts&nbsp;; canaux K⁺ ouverts
+          et canaux Na⁺ inactivés&nbsp;; seuls les canaux de fuite ouverts&nbsp;; canaux K⁺ pas
+          encore tous fermés&nbsp;?
+        </li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Potentiel de repos −70&nbsp;mV, valeur la plus haute environ +40&nbsp;mV, valeur la plus
+          basse environ −80&nbsp;mV. Entre la montée raide et le retour à −70&nbsp;mV, il s’écoule
+          environ 2&nbsp;ms. Ensuite, la tension reste un peu sous la valeur de repos pendant
+          environ 20&nbsp;ms.
+        </p>
+        <figure>
+      <svg viewBox="0 -8 620 353" role="img" aria-label="
+        Courbe d’un potentiel d’action avec quatre phases numérotées, le seuil et le
+        potentiel de repos.">
+        <rect class="phase phase-1" x="80" y="20" width="68" height="272" />
+        <rect class="phase phase-2" x="148" y="20" width="59" height="272" />
+        <rect class="phase phase-3" x="207" y="20" width="90" height="272" />
+        <rect class="phase phase-4" x="297" y="20" width="304" height="272" />
+        <path class="axis" d="M 80 20 V 292 H 601" />
+        <path class="axis" d="M 74 54 h 6" />
+        <text x="70" y="59" text-anchor="end">+40</text>
+        <path class="axis" d="M 74 122 h 6" />
+        <text x="70" y="127" text-anchor="end">0</text>
+        <path class="axis" d="M 74 190 h 6" />
+        <text x="70" y="195" text-anchor="end">−40</text>
+        <path class="axis" d="M 74 258 h 6" />
+        <text x="70" y="263" text-anchor="end">−80</text>
+        <path class="axis" d="M 204 292 v 6" />
+        <text x="204" y="313" text-anchor="middle">2</text>
+        <path class="axis" d="M 328 292 v 6" />
+        <text x="328" y="313" text-anchor="middle">4</text>
+        <path class="axis" d="M 452 292 v 6" />
+        <text x="452" y="313" text-anchor="middle">6</text>
+        <path class="axis" d="M 576 292 v 6" />
+        <text x="576" y="313" text-anchor="middle">8</text>
+        <path class="level-line" d="M 80 215.5 H 601 M 80 241 H 601" />
+        <text x="597" y="210.5" text-anchor="end">Seuil</text>
+        <text x="597" y="236" text-anchor="end">Potentiel de repos</text>
+        <path class="curve" d="
+          M 83 241 L 89 241 L 96 241 L 102 241 L 108 241 L 114 241 L 120 240.8 L 127 240.7
+          L 133 240.2 L 139 239.3 L 145 238.1 L 151 236.4 L 158 234 L 164 229.9
+          L 170 222.8 L 176 210.7 L 182 190.7 L 189 157.2 L 195 107.9 L 201 67.4
+          L 207 55.4 L 213 56.2 L 220 62.7 L 226 72.9 L 232 85.3 L 238 99 L 244 113.3
+          L 251 127.6 L 257 141.4 L 263 154.8 L 269 168.1 L 275 182.2 L 282 198
+          L 288 215.3 L 294 231.3 L 300 242.2 L 306 249 L 313 253.2 L 319 255.8
+          L 325 257.7 L 331 258.7 L 337 259.4 L 344 259.9 L 350 260 L 356 260.2
+          L 362 260.4 L 368 260.4 L 375 260.4 L 381 260.4 L 387 260.4 L 393 260.2
+          L 399 260.2 L 406 260.2 L 412 260 L 418 260 L 424 259.9 L 430 259.9 L 437 259.7
+          L 443 259.5 L 449 259.5 L 455 259.4 L 461 259.4 L 468 259.2 L 474 259
+          L 480 258.9 L 486 258.9 L 492 258.7 L 499 258.5 L 505 258.3 L 511 258.3
+          L 517 258.2 L 523 258 L 530 257.8 L 536 257.7 L 542 257.5 L 548 257.5
+          L 554 257.3 L 561 257.1 L 567 257 L 573 256.8 L 579 256.6 L 585 256.5
+          L 592 256.3 L 598 256.3
+        " />
+        <circle class="number" cx="114" cy="36" r="11" />
+        <text x="114" y="41" text-anchor="middle" class="number">1</text>
+        <circle class="number" cx="177.5" cy="36" r="11" />
+        <text x="177.5" y="41" text-anchor="middle" class="number">2</text>
+        <circle class="number" cx="252" cy="36" r="11" />
+        <text x="252" y="41" text-anchor="middle" class="number">3</text>
+        <circle class="number" cx="449" cy="36" r="11" />
+        <text x="449" y="41" text-anchor="middle" class="number">4</text>
+        <text x="80" y="12" text-anchor="middle">Tension en mV</text>
+        <text x="601" y="334" text-anchor="end">Temps en ms</text>
+      </svg>
+          <figcaption>
+            Figure 4&nbsp;: potentiel d’action de la simulation avec ses quatre phases.
+          </figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr><th scope="col">Phase</th><th scope="col">Canaux</th><th scope="col">Ions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 Potentiel de repos</td>
+              <td>
+                seuls les canaux de fuite sont ouverts, les canaux voltage-dépendants sont fermés
+              </td>
+              <td>un peu de K⁺ sort, très peu de Na⁺ entre</td>
+            </tr>
+            <tr>
+              <td>2 Dépolarisation</td>
+              <td>les canaux Na⁺ voltage-dépendants s’ouvrent d’un coup</td>
+              <td>le Na⁺ entre</td>
+            </tr>
+            <tr>
+              <td>3 Repolarisation</td>
+              <td>les canaux Na⁺ sont inactivés, les canaux K⁺ ouverts</td>
+              <td>le K⁺ sort</td>
+            </tr>
+            <tr>
+              <td>4 Hyperpolarisation</td>
+              <td>les canaux K⁺ ne se ferment que peu à peu</td>
+              <td>un peu de K⁺ sort encore</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-7">
+      <h4>Expérience 7&nbsp;: à quelle vitesse un axone peut-il décharger&nbsp;?</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Placer l’aiguille de l’oscilloscope 1 dans
+        l’axone vert comme dans l’expérience 5. Ralenti 100×, puis temps 2&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Régler la pause entre impulsions du stimulateur 2 sur 5&nbsp;ms, le mettre en marche et
+          appuyer sur «&nbsp;Démarrer&nbsp;». Après deux largeurs d’écran, appuyer sur
+          «&nbsp;Pause&nbsp;».
+        </li>
+        <li>
+          Comparer avec la bande du bas&nbsp;: chaque impulsion est-elle suivie d’un potentiel
+          d’action&nbsp;? Mesurer la distance entre deux potentiels d’action.
+        </li>
+        <li>
+          Appuyer sur «&nbsp;Démarrer&nbsp;» et répéter avec des pauses de 2&nbsp;ms et de
+          1&nbsp;ms.
+        </li>
+        <li>
+          Avec la pause de 1&nbsp;ms, augmenter la tension à 150&nbsp;mV et mesurer encore une fois.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Avec quelle pause des impulsions se perdent-elles&nbsp;?</li>
+        <li>
+          Quelle est la plus courte distance entre deux potentiels d’action à 70 et à
+          150&nbsp;mV&nbsp;?
+        </li>
+        <li>Comment l’expliquer par l’état des canaux ioniques&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Avec une pause de 5&nbsp;ms, chaque impulsion est suivie d’un potentiel d’action, avec
+          2&nbsp;ms seulement une sur deux, avec 1&nbsp;ms seulement une sur trois. À 70&nbsp;mV, il
+          y a toujours 6&nbsp;ms entre deux potentiels d’action, à 150&nbsp;mV seulement 4&nbsp;ms.
+        </p>
+        <p>
+          2&nbsp;ms après un potentiel d’action, même le stimulus fort n’y fait rien&nbsp;: les
+          canaux Na⁺ sont encore inactivés. C’est la <strong>période réfractaire absolue</strong>.
+          Après 4&nbsp;ms, seul le stimulus fort y parvient, car le K⁺ sort encore et s’oppose à la
+          dépolarisation. C’est la <strong>période réfractaire relative</strong>. Après 6&nbsp;ms,
+          le stimulus plus faible suffit de nouveau.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-5">
+      <h4>Exercice 5&nbsp;: stimulus forts et faibles</h4>
+      <p>
+        Tous les potentiels d’action ont la même hauteur. Comment un neurone peut-il quand même
+        signaler qu’un stimulus est fort&nbsp;? Pourquoi y a-t-il une limite supérieure&nbsp;?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Par la fréquence&nbsp;: un stimulus fort déclenche plus de potentiels d’action par seconde
+          qu’un stimulus faible. La période réfractaire la limite. Avec une distance de 4&nbsp;ms,
+          il y en a au plus 1000 / 4 = 250 par seconde.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="conduction">7 Conduction de l’influx</h3>
+    <section class="experiment" id="experiment-8">
+      <h4>Expérience 8&nbsp;: conduction sans gaine de myéline</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Déplacer l’aiguille du stimulateur 1 de
+        l’axone turquoise dans le corps cellulaire de la cellule jaune. Cocher «&nbsp;Tension en
+        couleur&nbsp;». Régler le temps sur 0,5&nbsp;ms/Div&nbsp;; le ralenti reste à 1000×.
+      </p>
+      <ol>
+        <li>Appuyer sur l’impulsion unique du stimulateur 1, puis sur «&nbsp;Démarrer&nbsp;».</li>
+        <li>
+          Appuyer sur «&nbsp;Pause&nbsp;» dès que l’oscilloscope 3 montre lui aussi le pic du
+          potentiel d’action.
+        </li>
+        <li>
+          Mesurer de combien le pic apparaît plus tard sur l’oscilloscope 3 que sur l’oscilloscope
+          2. Les deux images défilent exactement de la même façon.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>
+          Combien de temps met le potentiel d’action du cône axonique jusqu’à l’oscilloscope
+          3&nbsp;?
+        </li>
+        <li>Devient-il plus petit en chemin&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Les pics sont séparés de presque 7 divisions, donc d’environ 3,5&nbsp;ms. Le potentiel
+          d’action ne devient pas plus petit en chemin.
+        </p>
+        <p>
+          Le Na⁺ qui entre se répand dans l’axone et dépolarise le segment voisin jusqu’au seuil. Un
+          nouveau potentiel d’action y naît, puis dans le segment suivant, et ainsi de suite&nbsp;:
+          <strong>conduction continue</strong>.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-9">
+      <h4>Expérience 9&nbsp;: conduction avec gaine de myéline</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> comme dans l’expérience 8, donc sans réinitialiser. Appuyer
+        sur «&nbsp;Arrêter&nbsp;» et cocher «&nbsp;Gaine de myéline&nbsp;».
+      </p>
+      <ol>
+        <li>
+          Appuyer de nouveau sur l’impulsion unique, puis sur «&nbsp;Démarrer&nbsp;», et observer la
+          couleur dans l’axone.
+        </li>
+        <li>
+          Appuyer sur «&nbsp;Pause&nbsp;» dès que les deux pics sont visibles, et mesurer la
+          distance.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>De combien la conduction est-elle plus rapide avec une gaine de myéline&nbsp;?</li>
+        <li>
+          Supposons que les deux aiguilles soient distantes de 2&nbsp;mm&nbsp;: quelle est la
+          vitesse de conduction sans et avec gaine de myéline en m/s&nbsp;?
+        </li>
+        <li>Comment la couleur se propage-t-elle dans l’axone&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Il n’y a plus qu’un peu plus de 1 division, environ 0,7&nbsp;ms. La conduction est environ
+          cinq fois plus rapide. Avec une distance de 2&nbsp;mm, on obtiendrait 2&nbsp;mm /
+          3,5&nbsp;ms ≈ 0,6&nbsp;m/s sans gaine de myéline et 2&nbsp;mm / 0,7&nbsp;ms ≈ 2,9&nbsp;m/s
+          avec elle.
+        </p>
+        <p>
+          La gaine de myéline isole l’axone. Il n’y a beaucoup de canaux Na⁺ qu’aux nœuds de
+          Ranvier, et c’est seulement là que naît un potentiel d’action. L’excitation saute de nœud
+          en nœud&nbsp;: <strong>conduction saltatoire</strong>.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-10">
+      <h4>Expérience 10&nbsp;: dans quel sens&nbsp;?</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Placer l’aiguille du stimulateur 1 au milieu
+        de l’axone jaune, entre les aiguilles des oscilloscopes 2 et 3. Cocher «&nbsp;Tension en
+        couleur&nbsp;».
+      </p>
+      <ol>
+        <li>Appuyer sur l’impulsion unique du stimulateur 1, puis sur «&nbsp;Démarrer&nbsp;».</li>
+      </ol>
+      <ol class="questions">
+        <li>Dans quel sens le potentiel d’action se propage-t-il&nbsp;?</li>
+        <li>
+          Normalement, il naît au cône axonique. Pourquoi ne se propage-t-il alors que vers les
+          boutons synaptiques, sans faire demi-tour en chemin&nbsp;?
+        </li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Il part de l’aiguille dans les deux sens&nbsp;; l’oscilloscope 2 le montre aussi. Un axone
+          peut donc conduire dans les deux sens.
+        </p>
+        <p>
+          Si l’excitation commence au cône axonique, le segment d’où elle vient est encore
+          réfractaire. Aucun nouveau potentiel d’action ne peut y naître à ce moment-là, elle ne va
+          donc que vers l’avant.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-6">
+      <h4>Exercice 6&nbsp;: quand la gaine de myéline manque</h4>
+      <p>
+        Dans la maladie appelée sclérose en plaques, des gaines de myéline sont détruites. D’après
+        les expériences 8 et 9, à quoi faut-il s’attendre pour la conduction&nbsp;?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Les potentiels d’action sont conduits plus lentement, car du courant se perd à travers la
+          membrane qui n’est plus isolée. Les signaux arrivent en retard. La simulation ne le montre
+          qu’approximativement&nbsp;: sans gaine de myéline, son axone a des canaux Na⁺ partout,
+          alors qu’une fibre nerveuse endommagée n’en a qu’aux nœuds.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>Partie 3&nbsp;: la synapse</h2>
+
+    <h3 id="synapse">8 La synapse chimique excitatrice</h3>
+    <p>
+      Il y a un espace entre le bouton synaptique vert et la dendrite jaune. Pourtant, la cellule
+      jaune a répondu dans l’expérience 3. Comment le signal passe-t-il de l’autre côté&nbsp;? On
+      mesure d’abord les propriétés de la synapse, puis l’explication suit.
+    </p>
+
+    <section class="experiment" id="experiment-11">
+      <h4>Expérience 11&nbsp;: devant et derrière la synapse</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Placer l’aiguille de l’oscilloscope 1 dans le
+        bouton synaptique vert et celle de l’oscilloscope 2 dans la dendrite jaune juste en dessous,
+        là où elle se divise. Ralenti 100×, puis temps 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Appuyer sur l’impulsion unique du stimulateur 2, puis sur «&nbsp;Démarrer&nbsp;». Après
+          une largeur d’écran, appuyer sur «&nbsp;Pause&nbsp;».
+        </li>
+        <li>
+          Pour lire précisément, régler sur l’oscilloscope 2 le centre sur −60&nbsp;mV et la tension
+          sur 5&nbsp;mV/Div. Mesurer la hauteur et la durée des deux signaux.
+        </li>
+        <li>
+          Appuyer sur «&nbsp;Arrêter&nbsp;». Ralenti 1000×, temps 0,5&nbsp;ms/Div. Appuyer encore
+          une fois sur l’impulsion unique et sur «&nbsp;Démarrer&nbsp;». Mesurer de combien le
+          signal commence plus tard dans la dendrite.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>En quoi les signaux avant et après la synapse diffèrent-ils&nbsp;?</li>
+        <li>
+          Quelle est la durée du délai&nbsp;? Que pourrait-il se passer pendant ce temps&nbsp;?
+        </li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Bouton synaptique</th>
+              <th scope="col">Dendrite</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Signal</th><td>potentiel d’action</td><td>PPSE</td></tr>
+            <tr>
+              <th scope="row">Hauteur</th>
+              <td>environ 110&nbsp;mV</td>
+              <td>environ 12&nbsp;mV</td>
+            </tr>
+            <tr><th scope="row">Durée</th><td>environ 2&nbsp;ms</td><td>plus de 50&nbsp;ms</td></tr>
+            <tr>
+              <th scope="row">Forme</th>
+              <td>montée et descente raides, puis sous la valeur de repos</td>
+              <td>montée rapide, descente lente, jamais sous la valeur de repos</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Le signal dans la dendrite s’appelle <strong>potentiel postsynaptique excitateur
+          (PPSE)</strong>. Il rapproche la tension du seuil.
+        </p>
+        <p>
+          Il commence un peu plus d’une demi-milliseconde après le potentiel d’action. L’explication
+          qui suit l’expérience 13 montre ce qui se passe pendant ce temps.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-12">
+      <h4>Expérience 12&nbsp;: qu’est-ce qui arrive au cône axonique&nbsp;?</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Placer l’aiguille de l’oscilloscope 1 de
+        nouveau dans la dendrite jaune sous le bouton synaptique vert, et celle de l’oscilloscope 3
+        dans le corps cellulaire. L’oscilloscope 2 mesure déjà au cône axonique. Sur les trois,
+        régler le centre sur −60&nbsp;mV et la tension sur 5&nbsp;mV/Div. Ralenti 100×, puis temps
+        5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Appuyer sur l’impulsion unique du stimulateur 2, puis sur «&nbsp;Démarrer&nbsp;». Après
+          une largeur d’écran, appuyer sur «&nbsp;Pause&nbsp;» et lire les valeurs les plus hautes.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Comment le signal change-t-il sur le chemin de la dendrite au cône axonique&nbsp;?</li>
+        <li>
+          Qu’est-ce qui est différent pour le potentiel d’action de l’expérience 8, et
+          pourquoi&nbsp;?
+        </li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Le PPSE diminue avec la distance&nbsp;: environ 12&nbsp;mV dans la dendrite, 9&nbsp;mV
+          dans le corps cellulaire, 6&nbsp;mV au cône axonique. Une partie de la charge se perd en
+          chemin à travers la membrane, et le PPSE n’est pas renouvelé. Un potentiel d’action, au
+          contraire, naît de nouveau dans chaque segment de l’axone et garde donc la même hauteur.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-13">
+      <h4>Expérience 13&nbsp;: un sens unique&nbsp;?</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Placer l’aiguille du stimulateur 1 dans le
+        corps cellulaire jaune et celle de l’oscilloscope 1 dans l’axone vert. Ralenti 100×, puis
+        temps 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Appuyer sur l’impulsion unique du stimulateur 1, puis sur «&nbsp;Démarrer&nbsp;». Après
+          une largeur d’écran, appuyer sur «&nbsp;Pause&nbsp;».
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Que montrent les oscilloscopes 1 (vert), 3 (jaune) et 4 (violet)&nbsp;?</li>
+        <li>En quoi les deux côtés de la synapse pourraient-ils différer&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          La cellule jaune produit un potentiel d’action, la dendrite violette répond par un PPSE.
+          L’axone vert reste à −70&nbsp;mV, bien qu’il soit tout près de la cellule jaune excitée.
+        </p>
+        <p class="key">Une synapse chimique ne conduit que dans un seul sens, comme une valve.</p>
+      </details>
+    </section>
+
+    <h4 id="synapse-explained">Explication&nbsp;: comment fonctionne la synapse</h4>
+    <p>
+      À une synapse chimique, les cellules ne se touchent pas. Entre le bouton synaptique et la
+      cellule postsynaptique se trouve la <strong>fente synaptique</strong>. Un neurotransmetteur y
+      transporte le signal. Un exemple important est l’<strong>acétylcholine (ACh)</strong>&nbsp;:
+    </p>
+    <figure>
+      <svg viewBox="0 0 620 420" role="img" aria-label="
+        Schéma d’une synapse excitatrice avec sept étapes numérotées.">
+        <rect class="medium" width="620" height="420" rx="10" />
+        <path class="presynaptic" d="M 275 0 V 45 C 275 80, 165 75, 145 130 C 132 170, 145 200, 180 200
+          H 450 C 485 200, 498 170, 485 130 C 465 75, 355 80, 355 45 V 0" />
+        <path class="postsynaptic" d="M 70 285 H 560 V 400 H 70 Z" />
+        <path class="membrane" d="M 70 285 H 560" />
+        <path class="arrow" d="M 315 8 V 52 M 307 42 L 315 54 L 323 42" />
+        <circle class="number" cx="340" cy="30" r="12" />
+        <text x="340" y="35" text-anchor="middle" class="number">1</text>
+        <path class="voltage-gated" d="M 182 185 h 9 v 30 h -9 z M 199 185 h 9 v 30 h -9 z" />
+        <path class="arrow" d="M 195 248 V 160 M 187 171 L 195 158 L 203 171" />
+        <text x="205" y="246">Ca²⁺</text>
+        <circle class="number" cx="168" cy="168" r="12" />
+        <text x="168" y="173" text-anchor="middle" class="number">2</text>
+        <circle class="vesicle" cx="262" cy="120" r="17" />
+        <path class="transmitter" d="M 256 114 h 0 M 268 115 h 0 M 262 121 h 0 M 256 127 h 0 M 269 127 h 0" />
+        <circle class="vesicle" cx="330" cy="108" r="17" />
+        <path class="transmitter" d="M 324 102 h 0 M 336 103 h 0 M 330 109 h 0 M 324 115 h 0 M 337 115 h 0" />
+        <circle class="vesicle" cx="392" cy="128" r="17" />
+        <path class="transmitter" d="M 386 122 h 0 M 398 123 h 0 M 392 129 h 0 M 386 135 h 0 M 399 135 h 0" />
+        <circle class="vesicle" cx="345" cy="158" r="17" />
+        <path class="transmitter" d="M 339 152 h 0 M 351 153 h 0 M 345 159 h 0 M 339 165 h 0 M 352 165 h 0" />
+        <path class="vesicle" d="M 277 200 C 268 190, 270 168, 287 168 C 304 168, 306 190, 297 200" />
+        <path class="transmitter" d="M 281 180 h 0 M 292 178 h 0 M 287 188 h 0 M 284 206 h 0 M 292 214 h 0 M 280 222 h 0 M 296 228 h 0 M 288 238 h 0" />
+        <circle class="number" cx="262" cy="160" r="12" />
+        <text x="262" y="165" text-anchor="middle" class="number">3</text>
+        <path class="leader" d="M 405 118 L 470 70" />
+        <text x="474" y="68">Vésicule avec ACh</text>
+        <path class="ligand-gated" d="M 277 270 h 9 v 30 h -9 z M 294 270 h 9 v 30 h -9 z" />
+        <path class="ligand-gated" d="M 367 270 h 9 v 30 h -9 z M 384 270 h 9 v 30 h -9 z" />
+        <path class="transmitter" d="M 279 264 h 0 M 301 264 h 0 M 369 264 h 0" />
+        <path class="arrow" d="M 290 258 V 338 M 282 327 L 290 340 L 298 327" />
+        <text x="302" y="340">Na⁺</text>
+        <circle class="number" cx="336" cy="262" r="12" />
+        <text x="336" y="267" text-anchor="middle" class="number">4</text>
+        <circle class="number" cx="264" cy="330" r="12" />
+        <text x="264" y="335" text-anchor="middle" class="number">5</text>
+        <path class="enzyme" d="M 448 270 L 462 256 A 20 20 0 1 0 462 284 Z" />
+        <path class="transmitter" d="M 466 270 h 0" />
+        <circle class="number" cx="418" cy="262" r="12" />
+        <text x="418" y="267" text-anchor="middle" class="number">6</text>
+        <path class="arrow" d="M 482 262 C 505 235, 500 205, 468 178 M 471 192 L 466 176 L 482 180" />
+        <circle class="number" cx="512" cy="228" r="12" />
+        <text x="512" y="233" text-anchor="middle" class="number">7</text>
+        <text x="12" y="120">Bouton synaptique</text>
+        <text x="12" y="246">Fente synaptique</text>
+        <text x="84" y="390">Dendrite de la cellule postsynaptique</text>
+      </svg>
+      <figcaption>
+        Figure 5&nbsp;: une synapse excitatrice avec acétylcholine. Orange&nbsp;: canal Ca²⁺
+        voltage-dépendant&nbsp;; violet&nbsp;: canaux ligand-dépendants&nbsp;; points rouges&nbsp;:
+        ACh&nbsp;; gris&nbsp;: acétylcholinestérase.
+      </figcaption>
+    </figure>
+    <ol>
+      <li>Un potentiel d’action atteint le bouton synaptique et dépolarise sa membrane.</li>
+      <li>Des canaux Ca²⁺ voltage-dépendants s’ouvrent, le Ca²⁺ entre.</li>
+      <li>
+        Des vésicules fusionnent alors avec la membrane et libèrent l’ACh dans la fente synaptique.
+      </li>
+      <li>
+        L’ACh se fixe sur des récepteurs de la cellule postsynaptique. Ces récepteurs sont en même
+        temps des canaux ioniques et s’ouvrent.
+      </li>
+      <li>Le Na⁺ entre et dépolarise un peu la membrane&nbsp;: le PPSE naît.</li>
+      <li>
+        L’enzyme acétylcholinestérase coupe l’ACh en choline et en acétate. Les canaux se ferment.
+      </li>
+      <li>Le bouton synaptique reprend la choline et en fait de nouvelle ACh.</li>
+    </ol>
+
+    <p>Cela permet d’expliquer les mesures&nbsp;:</p>
+    <ul>
+      <li>
+        <strong>Délai (expérience 11)&nbsp;:</strong> les étapes 2 à 4 prennent du temps&nbsp;:
+        entrée du Ca²⁺, libération, trajet dans la fente et fixation de l’ACh. La simulation ne les
+        calcule pas une par une, mais comme un délai fixe.
+      </li>
+      <li>
+        <strong>Signal long (expérience 11)&nbsp;:</strong> les canaux de la dendrite ne se ferment
+        que peu à peu. C’est pourquoi le PPSE s’éteint lentement.
+      </li>
+      <li>
+        <strong>Sens unique (expérience 13)&nbsp;:</strong> seul le bouton synaptique possède des
+        vésicules avec du neurotransmetteur, seule la membrane d’en face possède les récepteurs
+        adaptés.
+      </li>
+    </ul>
+
+    <h3 id="channels">9 Deux types de canaux ioniques</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">voltage-dépendant</th>
+          <th scope="col">ligand-dépendant</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">s’ouvre</th>
+          <td>quand la membrane est dépolarisée</td>
+          <td>quand une substance adaptée se fixe, le ligand</td>
+        </tr>
+        <tr>
+          <th scope="row">Exemples</th>
+          <td>canaux Na⁺ et K⁺ de l’axone, canaux Ca²⁺ du bouton synaptique</td>
+          <td>récepteur de l’acétylcholine, récepteur du GABA</td>
+        </tr>
+        <tr>
+          <th scope="row">Signal</th>
+          <td>potentiel d’action&nbsp;: tout ou rien</td>
+          <td>potentiel postsynaptique&nbsp;: gradué, selon la quantité de neurotransmetteur</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-7">
+      <h4>Exercice 7&nbsp;: où se trouve chaque canal&nbsp;?</h4>
+      <p>
+        Quels canaux sont décisifs à ces endroits&nbsp;: cône axonique, nœud de Ranvier, bouton
+        synaptique, dendrite à la synapse&nbsp;? Que se passe-t-il quand ils s’ouvrent&nbsp;?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <ul>
+          <li>
+            Cône axonique et nœud&nbsp;: canaux Na⁺ et K⁺ voltage-dépendants. Un potentiel d’action
+            naît.
+          </li>
+          <li>
+            Bouton synaptique&nbsp;: canaux Ca²⁺ voltage-dépendants. Le Ca²⁺ entre, des vésicules
+            libèrent du neurotransmetteur.
+          </li>
+          <li>
+            Dendrite à la synapse&nbsp;: canaux ligand-dépendants. Un potentiel postsynaptique naît.
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <h3 id="muscle">10 La synapse neuromusculaire</h3>
+    <p>
+      Les muscles aussi sont commandés par des synapses&nbsp;: un neurone moteur se termine sur une
+      fibre musculaire. Le point de contact de la fibre musculaire s’appelle <strong>plaque
+      motrice</strong>, et le neurotransmetteur est l’acétylcholine. Les étapes sont les mêmes que
+      sur la figure 5, avec deux particularités&nbsp;:
+    </p>
+    <ul>
+      <li>
+        Le PPSE s’appelle ici <strong>potentiel de plaque motrice</strong> et il est très grand,
+        environ 50&nbsp;mV. Pour le seuil, environ 30&nbsp;mV suffiraient. Normalement, chaque
+        potentiel d’action qui arrive en déclenche donc aussi un dans la fibre musculaire.
+      </li>
+      <li>
+        Le potentiel d’action de la fibre musculaire libère le Ca²⁺ stocké à l’intérieur de
+        celle-ci. La fibre musculaire se contracte.
+      </li>
+    </ul>
+    <section class="task" id="task-8">
+      <h4>Exercice 8&nbsp;: comparer muscle et neurone</h4>
+      <p>
+        Quelle est, en comparaison, la taille d’un PPSE dans le corps cellulaire de la cellule jaune
+        (expérience 12)&nbsp;? Que peut-on en déduire&nbsp;? Pourquoi est-il utile que chaque signal
+        passe au niveau du muscle&nbsp;?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Dans le corps cellulaire jaune, il ne mesure qu’environ 9&nbsp;mV. Un signal seul ne
+          déclenche pas de potentiel d’action, la cellule peut donc mettre en balance de nombreux
+          signaux. Au niveau du muscle, il n’y a plus rien à mettre en balance&nbsp;: le système
+          nerveux a déjà décidé s’il doit se contracter, et cet ordre doit arriver à coup sûr.
+        </p>
+      </details>
+    </section>
+
+    <h2>Partie 4&nbsp;: intégration des signaux <span class="level">niveau approfondi</span></h2>
+
+    <h3 id="spatial-summation">11 Sommation spatiale</h3>
+    <p>
+      L’expérience 3 l’a déjà montré&nbsp;: deux signaux font plus qu’un seul. Que se passe-t-il
+      alors au cône axonique&nbsp;?
+    </p>
+    <section class="experiment" id="experiment-14">
+      <h4>Expérience 14&nbsp;: deux axones, une cible</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Ralenti 100×, puis temps 5&nbsp;ms/Div. Avant
+        chaque mesure, appuyer sur «&nbsp;Arrêter&nbsp;», puis sur les impulsions uniques, puis sur
+        «&nbsp;Démarrer&nbsp;». Les impulsions commencent ainsi exactement en même temps.
+      </p>
+      <ol>
+        <li>
+          Seulement le stimulateur 1 (turquoise). Noter les valeurs les plus hautes sur les
+          oscilloscopes 1 et 2.
+        </li>
+        <li>Seulement le stimulateur 2 (vert). Lire de nouveau.</li>
+        <li>Les deux ensemble. Regarder aussi les oscilloscopes 3 et 4.</li>
+        <li>
+          Ralenti 1000×, puis temps 2&nbsp;ms/Div. Déclencher seulement le stimulateur 1 et appuyer
+          sur «&nbsp;Démarrer&nbsp;». Quand l’horloge indique 5&nbsp;ms, déclencher le stimulateur
+          2. Puis faire de même avec 20&nbsp;ms.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Quand un potentiel d’action naît-il au cône axonique, et quand non&nbsp;?</li>
+        <li>À quel point les deux signaux doivent-ils être proches dans le temps&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Stimulus</th>
+              <th scope="col">Oscilloscope 1 (dendrite)</th>
+              <th scope="col">Oscilloscope 2 (cône axonique)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>seulement turquoise</td><td>−59&nbsp;mV</td><td>−63&nbsp;mV</td></tr>
+            <tr><td>seulement vert</td><td>−61&nbsp;mV</td><td>−64&nbsp;mV</td></tr>
+            <tr><td>les deux à la fois</td><td colspan="2">potentiel d’action</td></tr>
+            <tr><td>vert 5&nbsp;ms plus tard</td><td colspan="2">potentiel d’action</td></tr>
+            <tr>
+              <td>vert 20&nbsp;ms plus tard</td>
+              <td colspan="2">pas de potentiel d’action</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="key">
+          <strong>Sommation spatiale&nbsp;:</strong> les PPSE de différentes synapses s’additionnent
+          s’ils arrivent à peu près en même temps. Si la somme atteint le seuil au cône axonique, un
+          potentiel d’action naît.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="temporal-summation">12 Sommation temporelle</h3>
+    <p>Un axone seul peut-il aussi faire décharger la cellule jaune&nbsp;?</p>
+    <section class="experiment" id="experiment-15">
+      <h4>Expérience 15&nbsp;: un axone, beaucoup d’impulsions</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Ralenti 100×, puis temps 10&nbsp;ms/Div. Seul
+        l’axone vert est stimulé.
+      </p>
+      <ol>
+        <li>
+          Régler la pause entre impulsions du stimulateur 2 sur 50&nbsp;ms, le mettre en marche et
+          appuyer sur «&nbsp;Démarrer&nbsp;». Après une largeur d’écran, appuyer sur
+          «&nbsp;Pause&nbsp;» et noter la valeur la plus haute sur l’oscilloscope 1.
+        </li>
+        <li>
+          Appuyer sur «&nbsp;Arrêter&nbsp;» et répéter avec des pauses de 20, 10 et 5&nbsp;ms.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Que deviennent les PPSE quand les impulsions se suivent plus vite&nbsp;?</li>
+        <li>
+          À partir de quelle pause la cellule jaune décharge-t-elle, et après combien
+          d’impulsions&nbsp;?
+        </li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Pause entre impulsions</th>
+              <th scope="col">valeur la plus haute sur l’oscilloscope 1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>50&nbsp;ms</td><td>−61&nbsp;mV</td></tr>
+            <tr><td>20&nbsp;ms</td><td>−59&nbsp;mV</td></tr>
+            <tr><td>10&nbsp;ms</td><td>−57&nbsp;mV</td></tr>
+            <tr>
+              <td>5&nbsp;ms</td>
+              <td>potentiels d’action, le premier après la troisième impulsion</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="key">
+          <strong>Sommation temporelle&nbsp;:</strong> les PPSE d’une même synapse s’additionnent
+          s’ils se suivent si vite que le précédent n’a pas encore disparu.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="inhibition">13 La synapse inhibitrice</h3>
+    <p>
+      L’axone rouge a une synapse inhibitrice. Son neurotransmetteur, par exemple le GABA, ouvre des
+      canaux Cl⁻. Le Cl⁻ entre, et l’intérieur devient un peu plus négatif&nbsp;: un
+      <strong>potentiel postsynaptique inhibiteur (PPSI)</strong>.
+    </p>
+    <section class="experiment" id="experiment-16">
+      <h4>Expérience 16&nbsp;: PPSI et PPSE</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Déplacer l’aiguille du stimulateur 1 de
+        l’axone turquoise dans l’axone rouge. Sur l’oscilloscope 1, régler le centre sur −70&nbsp;mV
+        et la tension sur 1&nbsp;mV/Div. Ralenti 100×, puis temps 5&nbsp;ms/Div. Avant chaque
+        mesure, appuyer sur «&nbsp;Arrêter&nbsp;».
+      </p>
+      <ol>
+        <li>Déclencher seulement le stimulateur 1 (rouge) et lire la hauteur du PPSI.</li>
+        <li>
+          Régler la tension de l’oscilloscope 1 sur 2&nbsp;mV/Div. Déclencher seulement le
+          stimulateur 2 (vert) et lire la hauteur du PPSE.
+        </li>
+        <li>Déclencher les deux en même temps.</li>
+      </ol>
+      <ol class="questions">
+        <li>En quoi le PPSI et le PPSE diffèrent-ils&nbsp;?</li>
+        <li>Que fait le PPSI au PPSE&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Le PPSI abaisse la tension d’environ 2&nbsp;mV, le PPSE l’élève d’environ 9&nbsp;mV. Les
+          deux ensemble ne donnent plus qu’environ 6&nbsp;mV. Le PPSI coûte donc au PPSE plus que sa
+          propre hauteur&nbsp;: les canaux Cl⁻ ouverts amortissent en plus la dépolarisation.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-17">
+      <h4>Expérience 17&nbsp;: excitation contre inhibition</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Ralenti 100×, puis temps 10&nbsp;ms/Div. Sur
+        le stimulateur 2, régler la pause entre impulsions sur 5&nbsp;ms et le mettre en marche. Ses
+        trois aiguilles stimulent au même rythme.
+      </p>
+      <ol>
+        <li>
+          Appuyer sur «&nbsp;Démarrer&nbsp;» et, après deux largeurs d’écran, sur
+          «&nbsp;Pause&nbsp;». Compter les potentiels d’action sur l’écran de l’oscilloscope 2.
+        </li>
+        <li>
+          Placer une deuxième aiguille du stimulateur 2 dans l’axone rouge, laisser tourner
+          l’horloge et compter.
+        </li>
+        <li>
+          Placer la troisième aiguille du stimulateur 2 dans l’axone saumon et compter de nouveau.
+        </li>
+        <li>Tirer l’aiguille de l’axone rouge dans le milieu et compter une dernière fois.</li>
+      </ol>
+      <ol class="questions">
+        <li>Comment l’inhibition agit-elle sur un axone excitateur, et comment sur deux&nbsp;?</li>
+        <li>À quoi servent les synapses inhibitrices au système nerveux&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">axones stimulés</th>
+              <th scope="col">potentiels d’action en 120&nbsp;ms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>vert</td><td>environ 8</td></tr>
+            <tr><td>vert et rouge</td><td>aucun</td></tr>
+            <tr><td>vert, saumon et rouge</td><td>environ 11</td></tr>
+            <tr><td>vert et saumon</td><td>environ 13</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Contre un axone excitateur, l’inhibition suffit&nbsp;: le seuil n’est plus atteint. Contre
+          deux, elle ne fait que baisser la fréquence. Le fait que la cellule décharge, et à quelle
+          fréquence, dépend donc des signaux qui se rencontrent. Les synapses inhibitrices peuvent
+          affaiblir des signaux ou les bloquer complètement&nbsp;; ainsi, chaque excitation n’est
+          pas transmise.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-9">
+      <h4>Exercice 9&nbsp;: deux sortes de signaux</h4>
+      <p>
+        En quoi le potentiel d’action et les potentiels postsynaptiques (PPSE et PPSI)
+        diffèrent-ils&nbsp;? Comparer la hauteur, la durée, la propagation et le seuil. Les
+        expériences 5, 11 et 12 sont utiles.
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Potentiel d’action</th>
+              <th scope="col">PPSE et PPSI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Hauteur</th>
+              <td>toujours la même, tout ou rien</td>
+              <td>graduée, selon le signal</td>
+            </tr>
+            <tr>
+              <th scope="row">Durée</th>
+              <td>environ 2&nbsp;ms</td>
+              <td>quelques dizaines de ms</td>
+            </tr>
+            <tr>
+              <th scope="row">Propagation</th>
+              <td>sans cesse renouvelé, garde la même hauteur</td>
+              <td>s’affaiblit avec la distance</td>
+            </tr>
+            <tr><th scope="row">Seuil</th><td>oui</td><td>non</td></tr>
+            <tr>
+              <th scope="row">Sommation</th>
+              <td>non, à cause de la période réfractaire</td>
+              <td>oui, spatiale et temporelle</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+
+    <h2>Partie 5&nbsp;: poisons et médicaments</h2>
+
+    <h3 id="substances">14 Substances qui agissent à la synapse</h3>
+    <p>Beaucoup de poisons et de médicaments agissent aux synapses à acétylcholine&nbsp;:</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Substance</th>
+          <th scope="col">Origine ou usage</th>
+          <th scope="col">Effet à la synapse</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Curare</td>
+          <td>poison de flèche d’Amérique du Sud et d’Amérique centrale</td>
+          <td>occupe les récepteurs de l’ACh sans les ouvrir</td>
+        </tr>
+        <tr>
+          <td>Toxine botulique («&nbsp;botox&nbsp;»)</td>
+          <td>poison d’une bactérie, aussi médicament</td>
+          <td>empêche le bouton synaptique de libérer l’ACh</td>
+        </tr>
+        <tr>
+          <td>Néostigmine</td>
+          <td>médicament contre la faiblesse musculaire myasthénie grave</td>
+          <td>inhibe l’acétylcholinestérase</td>
+        </tr>
+        <tr>
+          <td>Sarin</td>
+          <td>arme chimique, mortelle même en quantité infime</td>
+          <td>inhibe l’acétylcholinestérase</td>
+        </tr>
+        <tr>
+          <td>Nicotine</td>
+          <td>drogue issue du tabac</td>
+          <td>se fixe sur une partie des récepteurs de l’ACh et les ouvre comme l’ACh</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-10">
+      <h4>Exercice 10&nbsp;: quelle substance était-ce&nbsp;?</h4>
+      <p>
+        La simulation ne connaît pas de poisons. La figure 6 montre ce qu’afficherait un
+        oscilloscope derrière la synapse après l’arrivée d’un potentiel d’action. L’écran A montre
+        la mesure sans substance.
+      </p>
+      <figure>
+      <svg viewBox="0 0 620 132" role="img" aria-label="
+        Quatre écrans. A : PPSE sans substance. B : plus haut et plus long. C : ligne droite.
+        D : nettement plus petit.">
+        <g transform="translate(4 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 78 L 28 57 L 32 50 L 36 46 L 40 46 L 44 49 L 48 53 L 52 56
+            L 56 60 L 60 63 L 64 65 L 68 67 L 72 69 L 76 71 L 80 72 L 84 73 L 88 74
+            L 92 75 L 96 76 L 100 76 L 104 77 L 108 77 L 112 78 L 116 78 L 120 79 L 124 79
+            L 128 79 L 132 79 L 136 79 L 140 79
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">A</text>
+        </g>
+        <g transform="translate(161 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 80 L 28 78 L 32 61 L 36 43 L 40 34 L 44 28 L 48 23 L 52 20
+            L 56 19 L 60 18 L 64 19 L 68 20 L 72 22 L 76 25 L 80 29 L 84 32 L 88 35
+            L 92 38 L 96 41 L 100 44 L 104 46 L 108 48 L 112 51 L 116 52 L 120 54 L 124 56
+            L 128 58 L 132 59 L 136 60 L 140 62
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">B</text>
+        </g>
+        <g transform="translate(318 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 H 140
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">C</text>
+        </g>
+        <g transform="translate(475 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 79 L 28 73 L 32 70 L 36 69 L 40 69 L 44 70 L 48 71 L 52 72
+            L 56 73 L 60 74 L 64 75 L 68 76 L 72 76 L 76 77 L 80 77 L 84 78 L 88 78
+            L 92 78 L 96 79 L 100 79 L 104 79 L 108 79 L 112 79 L 116 79 L 120 80 L 124 80
+            L 128 80 L 132 80 L 136 80 L 140 80
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">D</text>
+        </g>
+      </svg>
+        <figcaption>
+          Figure 6&nbsp;: potentiels postsynaptiques sans substance (A) et avec trois substances
+          différentes (B à D). Tous les écrans ont les mêmes réglages.
+        </figcaption>
+      </figure>
+      <ol class="questions">
+        <li>
+          Quelle courbe correspond à la toxine botulique, laquelle à la néostigmine et laquelle à
+          une petite quantité de curare&nbsp;?
+        </li>
+        <li>
+          Le curare affaiblit le signal, le sarin le prolonge. Pourquoi les deux peuvent-ils quand
+          même provoquer l’asphyxie&nbsp;?
+        </li>
+        <li>
+          Que pourrait-on mesurer avec la nicotine, même si aucun potentiel d’action n’arrive&nbsp;?
+        </li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>
+            Toxine botulique&nbsp;: C, sans ACh il n’y a pas de réponse. Néostigmine&nbsp;: B, l’ACh
+            est dégradée plus lentement et agit plus fort et plus longtemps. Curare en petite
+            quantité&nbsp;: D, une partie des récepteurs est occupée. Avec beaucoup de curare, la
+            courbe resterait plate comme en C.
+          </li>
+          <li>
+            Les deux perturbent les synapses des muscles respiratoires. Avec le curare, plus aucun
+            signal n’arrive&nbsp;; avec le sarin, il ne s’arrête plus. Dans les deux cas, les
+            muscles ne peuvent plus être commandés.
+          </li>
+          <li>
+            Une dépolarisation comme celle d’un PPSE, car la nicotine ouvre elle-même les canaux.
+          </li>
+        </ol>
+      </details>
+    </section>
+    <section class="task" id="task-11">
+      <h4>Exercice 11&nbsp;: un antidote</h4>
+      <p>
+        Après une opération, la néostigmine peut annuler l’effet de médicaments proches du curare.
+        Pourquoi une substance qui agit à un tout autre endroit est-elle utile&nbsp;?
+      </p>
+      <details>
+        <summary>Solution</summary>
+        <p>
+          Le curare et l’ACh sont en concurrence pour les mêmes récepteurs. Si la néostigmine inhibe
+          la dégradation, davantage d’ACh s’accumule dans la fente. Elle occupe plus souvent les
+          récepteurs libres, et le potentiel de plaque motrice atteint de nouveau le seuil.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>
+      Partie 6&nbsp;: cellules sensorielles, hormones et apprentissage <span class="level">niveau
+      approfondi</span>
+    </h2>
+
+    <h3 id="receptor-potential">15 Le potentiel récepteur</h3>
+    <p>
+      Les cellules sensorielles traduisent des stimulus comme la pression ou les odeurs en une
+      variation de leur potentiel de membrane. Cette variation s’appelle <strong>potentiel
+      récepteur</strong>. Dans l’expérience, la dendrite la plus haute de la cellule jaune joue la
+      terminaison qui reçoit le stimulus. Le stimulus vient du stimulateur&nbsp;: de longues
+      impulsions avec une courte pause agissent comme un stimulus permanent, et la tension
+      représente sa force.
+    </p>
+    <section class="experiment" id="experiment-18">
+      <h4>Expérience 18&nbsp;: du stimulus à la fréquence</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Placer l’aiguille du stimulateur 1 dans la
+        pointe de la dendrite jaune la plus haute, à droite au-dessus du corps cellulaire. Placer
+        l’aiguille de l’oscilloscope 1 juste en dessous dans la même dendrite. Sur le stimulateur 1,
+        régler la durée d’impulsion sur 10&nbsp;ms et la pause sur 1&nbsp;ms. Ralenti 100×&nbsp;; le
+        temps passe de lui-même à 20&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Régler la tension sur 5&nbsp;mV, mettre en marche le stimulateur 1 et appuyer sur
+          «&nbsp;Démarrer&nbsp;». Après une largeur d’écran, appuyer sur «&nbsp;Pause&nbsp;». Lire
+          la valeur la plus haute sur l’oscilloscope 1 et compter les potentiels d’action sur
+          l’oscilloscope 3.
+        </li>
+        <li>Appuyer sur «&nbsp;Arrêter&nbsp;» et répéter avec 10, 20, 30, 50 et 100&nbsp;mV.</li>
+      </ol>
+      <ol class="questions">
+        <li>Comment le potentiel récepteur change-t-il à 5, 10 et 20&nbsp;mV&nbsp;?</li>
+        <li>
+          Qu’est-ce qui change sur l’oscilloscope 3 quand le stimulus devient encore plus
+          fort&nbsp;?
+        </li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Stimulus</th>
+              <th scope="col">valeur la plus haute sur l’oscilloscope 1</th>
+              <th scope="col">potentiels d’action en 240&nbsp;ms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>5&nbsp;mV</td><td>−65&nbsp;mV</td><td>aucun</td></tr>
+            <tr><td>10&nbsp;mV</td><td>−60&nbsp;mV</td><td>aucun</td></tr>
+            <tr><td>20&nbsp;mV</td><td>−52&nbsp;mV</td><td>aucun</td></tr>
+            <tr><td>30&nbsp;mV</td><td>potentiels d’action</td><td>environ 11</td></tr>
+            <tr><td>50&nbsp;mV</td><td>potentiels d’action</td><td>environ 17</td></tr>
+            <tr><td>100&nbsp;mV</td><td>potentiels d’action</td><td>environ 25</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Les valeurs dépendent fortement de la distance entre l’aiguille et le corps cellulaire.
+          Plus près de celui-ci, les potentiels d’action commencent déjà avec des stimulus plus
+          faibles.
+        </p>
+        <p class="key">
+          Le potentiel récepteur est gradué&nbsp;: plus le stimulus est fort, plus il est haut. S’il
+          atteint le seuil au cône axonique, des potentiels d’action naissent. Leur
+          <strong>fréquence</strong> augmente avec la force du stimulus.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="sensory-cells">16 Cellules sensorielles primaires et secondaires</h3>
+    <figure>
+      <svg viewBox="0 0 620 262" role="img" aria-label="
+        En haut, une cellule sensorielle primaire avec son propre axone ; en bas, une cellule
+        sensorielle secondaire sans axone qui excite un neurone par une synapse.">
+        <text x="160" y="20" text-anchor="middle" class="letter">cellule sensorielle primaire</text>
+        <path class="arrow" d="M 20 62 H 66 M 55 54 L 68 62 L 55 70" />
+        <text x="42" y="46" text-anchor="middle">Stimulus</text>
+        <path class="nerve" d="M 82 50 H 100 M 78 62 H 100 M 82 74 H 100" />
+        <path class="nerve-cell" d="M 98 48 C 115 48, 125 54, 138 52 C 150 34, 182 34, 192 56
+          H 520 C 530 46, 546 50, 546 62 C 546 74, 530 78, 520 68 H 192
+          C 182 90, 150 90, 138 72 C 125 70, 115 76, 98 76 Z" />
+        <circle class="nucleus" cx="165" cy="62" r="10" />
+        <text x="120" y="112" text-anchor="middle">Potentiel récepteur</text>
+        <text x="370" y="96" text-anchor="middle">Potentiels d’action</text>
+        <text x="370" y="44" text-anchor="middle">Axone</text>
+        <text x="120" y="150" text-anchor="middle" class="letter">cellule sensorielle secondaire</text>
+        <path class="arrow" d="M 20 194 H 66 M 55 186 L 68 194 L 55 202" />
+        <text x="42" y="178" text-anchor="middle">Stimulus</text>
+        <path class="nerve" d="M 82 182 H 100 M 78 194 H 100 M 82 206 H 100" />
+        <rect class="sensory-cell" x="98" y="168" width="84" height="52" rx="16" />
+        <circle class="nucleus" cx="135" cy="194" r="10" />
+        <path class="nerve-cell" d="M 194 182 C 215 184, 225 188, 252 186 C 264 168, 296 168, 306 188
+          H 520 C 530 178, 546 182, 546 194 C 546 206, 530 210, 520 200 H 306
+          C 296 222, 264 222, 252 202 C 225 200, 215 204, 194 206 Z" />
+        <circle class="nucleus" cx="279" cy="194" r="10" />
+        <text x="188" y="242" text-anchor="middle">Synapse</text>
+        <path class="leader" d="M 188 228 V 212" />
+        <text x="90" y="242" text-anchor="middle">Potentiel récepteur</text>
+        <text x="420" y="228" text-anchor="middle">Potentiels d’action</text>
+        <text x="420" y="176" text-anchor="middle">Neurone</text>
+      </svg>
+      <figcaption>Figure 7&nbsp;: deux types de cellules sensorielles, schéma.</figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">cellule sensorielle primaire</th>
+          <th scope="col">cellule sensorielle secondaire</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Structure</th>
+          <td>neurone avec son propre axone</td>
+          <td>pas d’axone</td>
+        </tr>
+        <tr>
+          <th scope="row">produit</th>
+          <td>potentiel récepteur et potentiels d’action</td>
+          <td>seulement un potentiel récepteur</td>
+        </tr>
+        <tr>
+          <th scope="row">transmet le signal</th>
+          <td>par son propre axone</td>
+          <td>
+            par une synapse&nbsp;: selon le stimulus, elle libère plus ou moins de
+            neurotransmetteur&nbsp;; seul le neurone suivant produit des potentiels d’action.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Exemples</th>
+          <td>cellules olfactives du nez, récepteurs du toucher de la peau</td>
+          <td>cellules gustatives de la langue, cellules ciliées de l’oreille interne</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-12">
+      <h4>Exercice 12&nbsp;: classer l’expérience 18</h4>
+      <ol class="questions">
+        <li>
+          Quel type de cellule sensorielle l’expérience 18 imite-t-elle&nbsp;? À quoi le
+          reconnaît-on&nbsp;?
+        </li>
+        <li>Où naît le premier potentiel d’action quand on goûte quelque chose&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>
+            Une cellule primaire&nbsp;: la même cellule reçoit le stimulus et produit des potentiels
+            d’action dans son propre axone.
+          </li>
+          <li>
+            Dans le neurone derrière la synapse. La cellule gustative elle-même ne fait que libérer
+            du neurotransmetteur.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="hormones">17 Hormones</h3>
+    <p>
+      Les neurones libèrent leur neurotransmetteur à une synapse. Les glandes hormonales libèrent
+      leurs substances messagères, les <strong>hormones</strong>, dans le sang. Les hormones
+      atteignent ainsi tout le corps, mais n’agissent que sur des <strong>cellules cibles</strong>
+      aux récepteurs adaptés. C’est en général plus lent que l’excitation par les nerfs. Il y a deux
+      voies vers l’intérieur de la cellule cible&nbsp;:
+    </p>
+    <ul>
+      <li>
+        Les <strong>hormones hydrosolubles</strong> comme l’adrénaline ne traversent pas la
+        membrane. Elles se fixent à l’extérieur sur un récepteur. Dans la cellule, un second
+        messager, souvent l’AMPc, transmet le signal et active des enzymes.
+      </li>
+      <li>
+        Les <strong>hormones stéroïdes</strong> comme le cortisol traversent la membrane et se
+        fixent à l’intérieur sur leur récepteur. Ensemble, ils déterminent quels gènes sont lus.
+      </li>
+    </ul>
+    <p>
+      Les hormones et le système nerveux travaillent ensemble. En cas de stress, l’hypothalamus, une
+      partie du cerveau, utilise les deux voies&nbsp;:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">rapide, par les nerfs</th>
+          <th scope="col">lente, par les hormones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            L’hypothalamus excite, par la moelle épinière, des neurones du système nerveux
+            sympathique.
+          </td>
+          <td>L’hypothalamus libère l’hormone CRH.</td>
+        </tr>
+        <tr>
+          <td>Ils libèrent de l’acétylcholine à la médullosurrénale.</td>
+          <td>L’hypophyse libère alors l’hormone ACTH dans le sang.</td>
+        </tr>
+        <tr>
+          <td>La médullosurrénale libère de l’adrénaline et de la noradrénaline dans le sang.</td>
+          <td>La corticosurrénale libère alors du cortisol dans le sang.</td>
+        </tr>
+        <tr>
+          <td>Le rythme cardiaque, la pression artérielle et la glycémie augmentent rapidement.</td>
+          <td>
+            En cas de stress prolongé, des réserves sont dégradées et le système immunitaire est
+            affaibli.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Beaucoup de cortisol dans le sang freine l’hypothalamus et l’hypophyse&nbsp;: c’est un
+      <strong>rétrocontrôle négatif</strong>.
+    </p>
+    <section class="task" id="task-13">
+      <h4>Exercice 13&nbsp;: nerfs et hormones</h4>
+      <ol class="questions">
+        <li>À quel endroit le signal d’un neurone devient-il une hormone dans le sang&nbsp;?</li>
+        <li>
+          Pourquoi l’adrénaline agit-elle sur beaucoup d’organes à la fois, et un neurotransmetteur
+          sur une seule cellule&nbsp;?
+        </li>
+        <li>
+          Comment l’adrénaline peut-elle activer des enzymes dans une cellule alors qu’elle reste à
+          l’extérieur&nbsp;?
+        </li>
+        <li>Que deviendrait le taux de cortisol si le rétrocontrôle ne fonctionnait plus&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>
+            Dans la médullosurrénale&nbsp;: l’acétylcholine des neurones y déclenche la libération
+            d’adrénaline, là encore à une synapse comme dans la partie 3. L’hypothalamus est aussi
+            un tel endroit, il libère la CRH.
+          </li>
+          <li>
+            L’adrénaline arrive partout avec le sang, et beaucoup d’organes ont des récepteurs
+            adaptés. Un neurotransmetteur ne traverse que l’étroite fente synaptique jusqu’à la
+            cellule voisine.
+          </li>
+          <li>
+            Elle se fixe sur un récepteur de la membrane. Celui-ci déclenche à l’intérieur la
+            formation d’un second messager comme l’AMPc, qui active des enzymes.
+          </li>
+          <li>
+            Il continuerait d’augmenter, car la CRH et l’ACTH ne seraient pas freinées malgré
+            beaucoup de cortisol.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="learning">18 Apprentissage à la synapse</h3>
+    <section class="experiment" id="experiment-19">
+      <h4>Expérience 19&nbsp;: la simulation apprend-elle&nbsp;?</h4>
+      <p>
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Placer l’aiguille de l’oscilloscope 1 dans la
+        dendrite jaune sous le bouton synaptique vert. Y régler le centre sur −60&nbsp;mV et la
+        tension sur 2&nbsp;mV/Div. Ralenti 100×, puis temps 5&nbsp;ms/Div. Sur le stimulateur 2,
+        régler la pause entre impulsions sur 5&nbsp;ms.
+      </p>
+      <ol>
+        <li>
+          Appuyer sur «&nbsp;Démarrer&nbsp;», puis sur l’impulsion unique, et mesurer la hauteur du
+          PPSE.
+        </li>
+        <li>Mettre en marche le stimulateur 2 pendant environ 200&nbsp;ms, puis l’arrêter.</li>
+        <li>
+          Attendre deux largeurs d’écran, appuyer encore une fois sur l’impulsion unique et mesurer
+          le PPSE.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Les nombreux signaux ont-ils modifié le PPSE&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Résultat</summary>
+        <p>
+          Non, il mesure environ 12&nbsp;mV avant et après. Les synapses de la simulation
+          n’apprennent pas.
+        </p>
+      </details>
+    </section>
+    <p>
+      Dans les vrais neurones, une synapse peut devenir plus forte pendant des heures, des jours ou
+      plus après de nombreux signaux rapprochés&nbsp;: <strong>potentialisation à long terme
+      (LTP)</strong>. Elle est bien étudiée dans l’hippocampe, une partie du cerveau importante pour
+      la mémoire. Le neurotransmetteur y est le glutamate. Il se fixe sur deux types de
+      récepteurs&nbsp;:
+    </p>
+    <ol>
+      <li>
+        Les <strong>récepteurs AMPA</strong> laissent entrer le Na⁺, un PPSE naît. Les
+        <strong>récepteurs NMDA</strong> restent d’abord bloqués par le Mg²⁺.
+      </li>
+      <li>
+        Avec de nombreux signaux rapprochés, la membrane est fortement dépolarisée. Le Mg²⁺ se
+        détache, et le Ca²⁺ entre par les récepteurs NMDA.
+      </li>
+      <li>
+        Le Ca²⁺ fait insérer davantage de récepteurs AMPA dans la membrane. La même quantité de
+        glutamate déclenche désormais un PPSE plus grand.
+      </li>
+      <li>
+        Pour que le renforcement dure des jours, la cellule fabrique de nouvelles protéines. De
+        nouvelles synapses apparaissent aussi.
+      </li>
+    </ol>
+    <p>
+      Si une synapse est peu utilisée, elle peut aussi s’affaiblir. Ces variations de la force des
+      synapses sont considérées comme la base de l’apprentissage et de la mémoire.
+    </p>
+    <section class="task" id="task-14">
+      <h4>Exercice 14&nbsp;: une synapse qui apprend</h4>
+      <ol class="questions">
+        <li>Que mesurerait-on dans l’expérience 19 à une synapse qui présente la LTP&nbsp;?</li>
+        <li>
+          Qu’est-ce que cela pourrait changer dans l’expérience 14, où l’axone vert seul ne
+          déclenche pas de potentiel d’action&nbsp;?
+        </li>
+        <li>
+          Pourquoi la sommation temporelle est-elle importante pour que la LTP apparaisse&nbsp;?
+        </li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>
+            Après le train d’impulsions, le PPSE serait plus haut qu’avant, même des heures plus
+            tard.
+          </li>
+          <li>
+            Avec un PPSE plus grand, l’axone vert pourrait atteindre le seuil à lui seul. Un signal
+            qui ne déclenchait rien avant passerait maintenant.
+          </li>
+          <li>
+            C’est seulement si de nombreux PPSE s’additionnent que la membrane est assez dépolarisée
+            pour que le Mg²⁺ libère les récepteurs NMDA.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="limits">19 Limites du modèle</h3>
+    <p>
+      Une simulation laisse toujours quelque chose de côté. Ce qui est simplifié ici est décrit sur
+      la page <a href="../about/fr.html">Contexte</a>, sous «&nbsp;Simplifications&nbsp;».
+    </p>
+    <section class="task" id="task-15">
+      <h4>Exercice 15&nbsp;: modèle et réalité</h4>
+      <ol class="questions">
+        <li>
+          Qu’est-ce qui, dans ces expériences, serait impossible avec un vrai neurone&nbsp;? Donner
+          trois exemples.
+        </li>
+        <li>Quels avantages la simulation a-t-elle par rapport à une vraie expérience&nbsp;?</li>
+      </ol>
+      <details>
+        <summary>Solution</summary>
+        <ol class="questions">
+          <li>
+            Par exemple&nbsp;: activer et désactiver la gaine de myéline par une case à
+            cocher&nbsp;; arrêter le temps ou réinitialiser la cellule&nbsp;; stimuler la cellule
+            aussi souvent que l’on veut sans qu’elle change.
+          </li>
+          <li>
+            Par exemple&nbsp;: des processus de quelques millisecondes se voient au ralenti&nbsp;;
+            chaque expérience peut être répétée exactement&nbsp;; seul change ce que l’on a
+            réglé&nbsp;; aucun animal n’est nécessaire.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+
+    <h2>Sources</h2>
+    <p>
+      Les mesures proviennent de la simulation. La division en niveau de base et niveau approfondi
+      suit le programme scolaire de la Hesse (Allemagne).
+    </p>
+    <ul>
+      <li>
+        Hessisches Ministerium für Kultus, Bildung und Chancen&nbsp;: Kerncurriculum gymnasiale
+        Oberstufe, Biologie, Ausgabe 2024, thème Q2.3 «&nbsp;Neurobiologie&nbsp;» (en allemand).
+        <a href="https://kultus.hessen.de/sites/kultus.hessen.de/files/2025-10/kerncurriculum_gymnasiale_oberstufe-biologie.pdf">PDF</a>
+      </li>
+      <li>
+        OpenStax&nbsp;: Biology 2e (en anglais).
+        <a href="https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells">35.1</a>
+        structure du neurone,
+        <a href="https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate">35.2</a>
+        répartition des ions, potentiel d’action, synapse, LTP,
+        <a href="https://openstax.org/books/biology-2e/pages/36-1-sensory-processes">36.1</a>
+        potentiel récepteur
+      </li>
+      <li>
+        OpenStax&nbsp;: Anatomy and Physiology 2e (en anglais).
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle">10.2</a>
+        plaque motrice,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">12.4</a>
+        mesure du potentiel de membrane, potentiel d’action,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">12.5</a>
+        synapse et sommation,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception">14.1</a>
+        cellules sensorielles,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system">17.1</a>
+        et
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones">17.2</a>
+        hormones,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands">17.6</a>
+        glande surrénale et stress
+      </li>
+      <li>
+        OpenStax&nbsp;: Introduction to Behavioral Neuroscience (en anglais).
+        <a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-4-synaptic-mechanisms-of-long-term-memory">18.4</a>
+        potentialisation à long terme
+      </li>
+      <li>
+        J. H. Byrne&nbsp;: Neuroscience Online, UTHealth Houston (en anglais).
+        <a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter01.html">Chapitre 1</a> mesure avec
+        des microélectrodes,
+        <a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter04.html">chapitre 4</a> potentiel de
+        plaque motrice, curare et néostigmine
+      </li>
+      <li>
+        Wikipédia (en anglais)&nbsp;:
+        <a href="https://en.wikipedia.org/wiki/Resting_potential">Resting potential</a>,
+        <a href="https://en.wikipedia.org/wiki/Chemical_synapse">Chemical synapse</a>,
+        <a href="https://en.wikipedia.org/wiki/Acetylcholine">Acetylcholine</a>,
+        <a href="https://en.wikipedia.org/wiki/Nicotinic_acetylcholine_receptor">Nicotinic
+        acetylcholine receptor</a>, <a href="https://en.wikipedia.org/wiki/Curare">Curare</a>,
+        <a href="https://en.wikipedia.org/wiki/Acetylcholinesterase_inhibitor">Acetylcholinesterase
+        inhibitor</a>, <a href="https://en.wikipedia.org/wiki/Botulinum_toxin">Botulinum toxin</a>,
+        <a href="https://en.wikipedia.org/wiki/Sarin">Sarin</a>,
+        <a href="https://en.wikipedia.org/wiki/Chromaffin_cell">Chromaffin cell</a>
+      </li>
+      <li>
+        Wikipédia (en allemand)&nbsp;:
+        <a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische Endplatte</a>, aussi
+        dégradation de l’ACh et recapture de la choline&nbsp;;
+        <a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>, cellules sensorielles
+        primaires et secondaires
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../about/fr.html">Contexte</a>
+      &middot; <a href="../legal/impressum.html">Mentions légales</a>
+      &middot; <a href="../legal/privacy.html">Confidentialité</a>
+    </footer>
+
+  </main>
+</body>
+</html>

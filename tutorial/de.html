@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial - Nervenzelle</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text tutorial">
+  <main>
+
+    <nav class="languages" aria-label="Sprache">
+      <a href="de.html" lang="de" aria-current="page">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Tutorial: Nervenzelle und Synapse</h1>
+    <p>
+      Dieses Tutorial führt in 19 kleinen Versuchen durch die Simulation: zuerst die Geräte, dann
+      die Nervenzelle, die Synapse und die Verrechnung von Signalen. Am besten erst selbst messen
+      und die Aufgaben lösen, dann die Auswertung aufklappen.
+    </p>
+    <ul>
+      <li>
+        Die <a href="../index.html" target="_blank">Simulation</a> in einem eigenen Fenster öffnen
+        und neben das Tutorial legen.
+      </li>
+      <li>
+        Jeder Versuch beginnt mit <strong>Zurücksetzen</strong>, dem Knopf mit dem Kreispfeil unten
+        rechts in der Steuerbox. Danach stehen Nadeln, Regler und Uhr wieder am Anfang.
+      </li>
+      <li>
+        Eigene Messwerte dürfen etwas von der Auswertung abweichen. Sie hängen davon ab, wo genau
+        die Nadel steckt.
+      </li>
+      <li>
+        Die Teile mit der Marke <span class="level">erhöhtes Niveau</span> sind nur für den
+        Leistungskurs, alle anderen für Grund- und Leistungskurs.
+      </li>
+    </ul>
+
+    <nav class="contents" aria-label="Inhalt">
+      <p>Teil 1: Die Geräte</p>
+      <ul>
+        <li><a href="#oscilloscope">1 Das Oszilloskop</a></li>
+        <li><a href="#generator">2 Der Impulsgenerator</a></li>
+        <li><a href="#setup">3 Der Versuchsaufbau</a></li>
+      </ul>
+      <p>Teil 2: Die Nervenzelle</p>
+      <ul>
+        <li><a href="#structure">4 Bau der Nervenzelle</a></li>
+        <li><a href="#resting-potential">5 Ruhepotenzial</a></li>
+        <li><a href="#action-potential">6 Aktionspotenzial</a></li>
+        <li><a href="#conduction">7 Erregungsleitung</a></li>
+      </ul>
+      <p>Teil 3: Die Synapse</p>
+      <ul>
+        <li><a href="#synapse">8 Die erregende chemische Synapse</a></li>
+        <li><a href="#channels">9 Zwei Arten von Ionenkanälen</a></li>
+        <li><a href="#muscle">10 Die neuromuskuläre Synapse</a></li>
+      </ul>
+      <p>Teil 4: Verrechnung von Signalen <span class="level">erhöhtes Niveau</span></p>
+      <ul>
+        <li><a href="#spatial-summation">11 Räumliche Summation</a></li>
+        <li><a href="#temporal-summation">12 Zeitliche Summation</a></li>
+        <li><a href="#inhibition">13 Die hemmende Synapse</a></li>
+      </ul>
+      <p>Teil 5: Gifte und Medikamente</p>
+      <ul>
+        <li><a href="#substances">14 Stoffe, die an der Synapse wirken</a></li>
+      </ul>
+      <p>Teil 6: Sinneszellen, Hormone und Lernen <span class="level">erhöhtes Niveau</span></p>
+      <ul>
+        <li><a href="#receptor-potential">15 Das Rezeptorpotenzial</a></li>
+        <li><a href="#sensory-cells">16 Primäre und sekundäre Sinneszellen</a></li>
+        <li><a href="#hormones">17 Hormone</a></li>
+        <li><a href="#learning">18 Lernen an der Synapse</a></li>
+        <li><a href="#limits">19 Grenzen des Modells</a></li>
+      </ul>
+    </nav>
+
+
+    <h2>Teil 1: Die Geräte</h2>
+
+    <h3 id="oscilloscope">1 Das Oszilloskop</h3>
+    <p>
+      Ein Oszilloskop misst eine elektrische Spannung und zeichnet ihren Verlauf: Nach rechts läuft
+      die Zeit, nach oben steigt die Spannung. Gemessen wird immer zwischen zwei Punkten, hier
+      zwischen der Spitze der Nadel und der <strong>Masse</strong>, einer Elektrode im Medium.
+      Steckt die Nadel in einer Zelle, zeigt das Oszilloskop die Spannung innen gegenüber außen: das
+      <strong>Membranpotenzial</strong>.
+    </p>
+    <p>
+      Der Schirm hat 12 × 12 Kästchen. Auf den Reglern heißt ein Kästchen „Div“, nach dem englischen
+      <i lang="en">division</i>. Drei Regler legen fest, was zu sehen ist:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Regler</th>
+          <th scope="col">Bedeutung</th>
+          <th scope="col">Am Anfang</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Spannung</td>
+          <td>So viel Millivolt bedeutet ein Kästchen nach oben.</td>
+          <td>20&nbsp;mV/Div</td>
+        </tr>
+        <tr>
+          <td>Zeit</td>
+          <td>So viele Millisekunden bedeutet ein Kästchen nach rechts.</td>
+          <td>2&nbsp;ms/Div</td>
+        </tr>
+        <tr>
+          <td>Mitte</td>
+          <td>Diese Spannung liegt auf halber Höhe des Schirms.</td>
+          <td>−20&nbsp;mV</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Die hellere waagrechte Linie liegt bei 0&nbsp;mV. Die Regler ändern nur das Bild, nie das
+      Signal. Mit den Knöpfen „Impuls 1“ und „Impuls 2“ erscheint unten am Schirm ein schmaler
+      Streifen: Er zeigt, wann die Impulsgeneratoren einen Impuls abgeben. Seine Höhe ist kein
+      Messwert.
+    </p>
+    <p>Zwei Haken in der Steuerbox gelten für alle vier Oszilloskope:</p>
+    <ul>
+      <li>
+        <strong>Bild verschiebt sich:</strong> Neue Werte erscheinen am rechten Rand, das Bild
+        wandert nach links. Ohne Haken läuft ein Strahl von links nach rechts und überschreibt das
+        vorige Bild.
+      </li>
+      <li>
+        <strong>Gleiche Zeit an allen Oszilloskopen:</strong> Wird die Zeit an einem Oszilloskop
+        verstellt, ändert sie sich an allen.
+      </li>
+    </ul>
+
+    <p>So wird eine Kurve abgelesen:</p>
+    <ol>
+      <li>Die drei Regler ansehen: Was bedeutet ein Kästchen?</li>
+      <li>
+        <strong>Spannung:</strong> Kästchen von der 0-mV-Linie bis zur Kurve zählen und mit dem Wert
+        pro Kästchen malnehmen. Unter der Linie ist die Spannung negativ.
+      </li>
+      <li>
+        <strong>Höhe eines Signals:</strong> Kästchen vom Ausgangswert bis zum höchsten Punkt
+        zählen.
+      </li>
+      <li>
+        <strong>Dauer:</strong> Kästchen nach rechts zählen und mit der Zeit pro Kästchen malnehmen.
+        Am leichtesten geht das, solange die Uhr mit „Pause“ angehalten ist.
+      </li>
+    </ol>
+    <figure>
+      <svg viewBox="0 0 620 300" role="img" aria-label="
+        Schirm eines Oszilloskops mit 12 mal 12 Kästchen. Das Signal springt von −60 mV auf
+        +20 mV, bleibt dort 3 Kästchen lang und springt zurück.">
+        <g transform="translate(170 14)">
+          <rect class="screen" width="240" height="240" />
+          <path class="grid" d="
+            M 20 0 V 240 M 40 0 V 240 M 60 0 V 240 M 80 0 V 240 M 100 0 V 240
+            M 120 0 V 240 M 140 0 V 240 M 160 0 V 240 M 180 0 V 240 M 200 0 V 240
+            M 220 0 V 240 M 0 20 H 240 M 0 40 H 240 M 0 60 H 240 M 0 80 H 240
+            M 0 100 H 240 M 0 120 H 240 M 0 140 H 240 M 0 160 H 240 M 0 180 H 240
+            M 0 200 H 240 M 0 220 H 240
+          " />
+          <path class="zero" d="M 0 100 H 240" />
+          <path class="trace" d="M 0 160 H 80 V 80 H 140 V 160 H 240" />
+          <path class="measure light" d="M 160 80 L 160 160 M 155 80 h 10 M 155 160 h 10" />
+          <path class="measure light" d="M 80 180 L 140 180 M 80 175 v 10 M 140 175 v 10" />
+        </g>
+        <text x="160" y="99" text-anchor="end">+20 mV</text>
+        <text x="160" y="119" text-anchor="end">0 mV</text>
+        <text x="160" y="139" text-anchor="end">Mitte: −20 mV</text>
+        <text x="160" y="179" text-anchor="end">−60 mV</text>
+        <path class="leader" d="M 335 134 H 420" />
+        <text x="426" y="130">Höhe: 4 Kästchen</text>
+        <text x="426" y="149">4 × 20 mV = 80 mV</text>
+        <path class="leader" d="M 280 199 V 262" />
+        <text x="280" y="278" text-anchor="middle">Dauer: 3 Kästchen, 3 × 2 ms = 6 ms</text>
+      </svg>
+      <figcaption>
+        Abbildung 1: Beispiel mit 20&nbsp;mV/Div, 2&nbsp;ms/Div und Mitte −20&nbsp;mV. Das Signal
+        springt von −60&nbsp;mV auf +20&nbsp;mV und nach 6&nbsp;ms wieder zurück.
+      </figcaption>
+    </figure>
+
+    <section class="task" id="task-1">
+      <h4>Aufgabe 1: Ablesen üben</h4>
+      <figure>
+      <svg viewBox="0 0 620 268" role="img" aria-label="
+        Schirm eines Oszilloskops. Das Signal liegt 7 Kästchen unter der Linie von 0 mV,
+        steigt um 3 Kästchen, bleibt dort 4 Kästchen lang und fällt zurück.">
+        <g transform="translate(170 14)">
+          <rect class="screen" width="240" height="240" />
+          <path class="grid" d="
+            M 20 0 V 240 M 40 0 V 240 M 60 0 V 240 M 80 0 V 240 M 100 0 V 240
+            M 120 0 V 240 M 140 0 V 240 M 160 0 V 240 M 180 0 V 240 M 200 0 V 240
+            M 220 0 V 240 M 0 20 H 240 M 0 40 H 240 M 0 60 H 240 M 0 80 H 240
+            M 0 100 H 240 M 0 120 H 240 M 0 140 H 240 M 0 160 H 240 M 0 180 H 240
+            M 0 200 H 240 M 0 220 H 240
+          " />
+          <path class="zero" d="M 0 20 H 240" />
+          <path class="trace" d="M 0 160 H 60 V 100 H 140 V 160 H 240" />
+        </g>
+        <text x="420" y="39">hellere Linie: 0 mV</text>
+        <text x="420" y="112">Spannung: 10 mV/Div</text>
+        <text x="420" y="134">Zeit: 5 ms/Div</text>
+        <text x="420" y="156">Mitte: −50 mV</text>
+      </svg>
+        <figcaption>Abbildung 2: Ein anderes Signal, andere Einstellungen.</figcaption>
+      </figure>
+      <p>
+        Welche Spannung liegt vor dem Signal an? Auf welchen Wert steigt sie? Wie lange dauert das
+        Signal?
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <p>
+          Vor dem Signal liegt die Kurve 7 Kästchen unter der 0-mV-Linie: 7 × 10&nbsp;mV, also
+          −70&nbsp;mV. Das Signal ist 3 Kästchen hoch, also 30&nbsp;mV, und erreicht −40&nbsp;mV. Es
+          dauert 4 Kästchen: 4 × 5&nbsp;ms = 20&nbsp;ms.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-1">
+      <h4>Versuch 1: Innen und außen messen</h4>
+      <p><strong>Aufbau:</strong> Zurücksetzen. Die Uhr bleibt stehen.</p>
+      <ol>
+        <li>
+          An Oszilloskop 1 die Spannung ablesen. Seine Nadel (grünes Kabel) steckt in einem
+          Dendriten der gelben Zelle.
+        </li>
+        <li>
+          Die Nadel am Griff fassen und ins Medium ziehen, an eine Stelle ohne Zelle. Wieder
+          ablesen.
+        </li>
+        <li>
+          Die Nadel zurück in die gelbe Zelle setzen. „Mitte“ auf −70&nbsp;mV stellen, dann
+          „Spannung“ auf 5&nbsp;mV/Div.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Was zeigt das Oszilloskop in der Zelle, was im Medium?</li>
+        <li>Wie lässt sich der Wert im Medium erklären?</li>
+        <li>Was ändert sich in Schritt 3, was bleibt gleich?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          In der Zelle liegt die Kurve 3,5 Kästchen unter der 0-mV-Linie: −70&nbsp;mV. Im Medium
+          sind es 0&nbsp;mV, denn dort liegen beide Messpunkte außen, zwischen ihnen gibt es keine
+          Spannung. In echten Versuchen ist die Nadel eine Mikroelektrode: Ihre Spitze ist nur etwa
+          einen Tausendstel Millimeter dick.
+        </p>
+        <p>
+          In Schritt 3 rückt die Kurve in die Mitte des Schirms, und die 0-mV-Linie verschwindet.
+          Der Messwert bleibt −70&nbsp;mV. Kleine Änderungen sind jetzt viermal so groß zu sehen.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="generator">2 Der Impulsgenerator</h3>
+    <p>
+      Ein Impulsgenerator reizt eine Zelle künstlich: Während eines Impulses fließt über seine Nadel
+      Strom in die Zelle. Jeder der beiden Impulsgeneratoren hat drei Nadeln, die gleichzeitig
+      dieselben Impulse abgeben. Nadeln, die nur im Medium stecken, bewirken nichts.
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Bedienelement</th><th scope="col">Bedeutung</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Spannung</td>
+          <td>Höhe des Impulses. Ein negativer Wert polt ihn um.</td>
+        </tr>
+        <tr><td>Impulslänge</td><td>Dauer eines Impulses</td></tr>
+        <tr>
+          <td>Impulsabstand</td>
+          <td>Pause vom Ende eines Impulses bis zum Anfang des nächsten</td>
+        </tr>
+        <tr>
+          <td>Einzelimpuls (Blitz)</td>
+          <td>Gibt einen einzigen Impuls ab. Steht die Uhr, startet er, sobald sie läuft.</td>
+        </tr>
+        <tr><td>Ein/Aus</td><td>Schaltet eine Folge von Impulsen ein und aus.</td></tr>
+      </tbody>
+    </table>
+    <figure>
+      <svg viewBox="0 0 620 185" role="img" aria-label="
+        Drei rechteckige Impulse. Markiert sind Spannung, Impulslänge, Impulsabstand und
+        Periode.">
+        <path class="curve" d="M 100 135 H 150 V 55 H 210 V 135 H 320 V 55 H 380 V 135 H 490 V 55 H 550 V 135 H 600" />
+        <path class="measure" d="M 135 135 L 135 55 M 130 135 h 10 M 130 55 h 10" />
+        <text x="126" y="100" text-anchor="end">Spannung</text>
+        <path class="measure" d="M 150 40 L 210 40 M 150 35 v 10 M 210 35 v 10" />
+        <text x="180" y="28" text-anchor="middle">Impulslänge</text>
+        <path class="measure" d="M 210 150 L 320 150 M 210 145 v 10 M 320 145 v 10" />
+        <text x="265" y="172" text-anchor="middle">Impulsabstand</text>
+        <path class="measure" d="M 320 40 L 490 40 M 320 35 v 10 M 490 35 v 10" />
+        <text x="405" y="28" text-anchor="middle">Periode</text>
+      </svg>
+      <figcaption>
+        Abbildung 3: Eine Impulsfolge. Die Periode ist Impulslänge plus Impulsabstand.
+      </figcaption>
+    </figure>
+    <p>
+      Die <strong>Frequenz</strong> gibt an, wie viele Impulse in einer Sekunde kommen. Am Anfang
+      ist ein Impuls 1&nbsp;ms lang, die Pause 20&nbsp;ms. Die Periode dauert also 21&nbsp;ms, und
+      in eine Sekunde passen 1000&nbsp;ms / 21&nbsp;ms ≈ 48 Impulse: Die Frequenz beträgt 48 Hertz
+      (Hz).
+    </p>
+
+    <section class="task" id="task-2">
+      <h4>Aufgabe 2: Frequenz berechnen</h4>
+      <p>
+        Welche Frequenz hat eine Impulsfolge mit 5&nbsp;ms Impulslänge und 5&nbsp;ms Impulsabstand?
+        Wie viele Kästchen liegen bei 5&nbsp;ms/Div zwischen zwei Impulsanfängen?
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <p>
+          Die Periode dauert 10&nbsp;ms, die Frequenz ist 1000&nbsp;ms / 10&nbsp;ms = 100&nbsp;Hz.
+          Zwischen zwei Impulsanfängen liegen 2 Kästchen.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-2">
+      <h4>Versuch 2: Impulse sichtbar machen</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. In der Steuerbox die Zeitlupe 100× wählen, dann an
+        Oszilloskop 1 die Zeit auf 5&nbsp;ms/Div stellen.
+      </p>
+      <ol>
+        <li>
+          Impulsgenerator 1 einschalten und in der Steuerbox „Start“ drücken (Dreieck). Nach einer
+          Schirmbreite „Pause“ drücken.
+        </li>
+        <li>
+          Am roten Streifen unten ablesen, wie viele Kästchen zwischen zwei Impulsanfängen liegen.
+        </li>
+        <li>
+          „Stop“ drücken (Quadrat). Impulslänge und Impulsabstand auf 5&nbsp;ms stellen und noch
+          einmal messen.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Passen die gemessenen Perioden zu den eingestellten Werten?</li>
+        <li>Was macht die Kurve über dem Streifen nach jedem Impuls?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Zuerst sind es gut 4 Kästchen, also 21&nbsp;ms, dann 2 Kästchen, also 10&nbsp;ms. Das
+          passt zu Impulslänge plus Impulsabstand.
+        </p>
+        <p>
+          Die Kurve steigt nach jedem Impuls: Die gelbe Zelle antwortet, obwohl die Nadel des
+          Impulsgenerators im türkisen Axon steckt. Wie das geht, zeigt Teil 3.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="setup">3 Der Versuchsaufbau</h3>
+    <p>
+      In einer Schale mit Flüssigkeit, dem <strong>Medium</strong>, liegt die gelbe Nervenzelle. Von
+      ihren Nachbarn sind nur die Teile zu sehen, die sie berühren. Der Minuspol jedes Geräts ist
+      mit der Masse verbunden, dem Metallstab oben im Medium, der Pluspol mit den Nadeln. So
+      schließt sich der Stromkreis: Gerät, Nadel, Zelle, Medium, Masse und zurück zum Gerät.
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Farbe</th><th scope="col">Zelle</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>gelb</td><td>Nervenzelle in der Mitte, um sie geht es</td></tr>
+        <tr>
+          <td>grün, lachsfarben, türkis</td>
+          <td>
+            Axone vorgeschalteter Nervenzellen. Sie erregen die gelbe Zelle: grün und lachsfarben
+            über je eine Synapse, türkis über drei.
+          </td>
+        </tr>
+        <tr><td>rot</td><td>Axon einer vorgeschalteten Nervenzelle, die hemmt</td></tr>
+        <tr>
+          <td>violett, rosa</td>
+          <td>Dendriten nachgeschalteter Nervenzellen. Sie empfangen Signale der gelben Zelle.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Eine <strong>Synapse</strong> liegt überall, wo ein Endknöpfchen dicht an einer anderen Zelle
+      endet: links sechs, rechts fünf. Am Anfang stecken die Nadeln hier:
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Gerät</th><th scope="col">Platz der Nadel</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Impulsgenerator 1</td><td>türkises Axon, zwei weitere Nadeln im Medium</td></tr>
+        <tr><td>Impulsgenerator 2</td><td>grünes Axon, zwei weitere Nadeln im Medium</td></tr>
+        <tr><td>Oszilloskop 1</td><td>Dendrit der gelben Zelle, nahe am Zellkörper</td></tr>
+        <tr><td>Oszilloskop 2</td><td>Axonhügel, wo das Axon der gelben Zelle beginnt</td></tr>
+        <tr><td>Oszilloskop 3</td><td>Axon der gelben Zelle, weiter rechts</td></tr>
+        <tr><td>Oszilloskop 4</td><td>violetter Dendrit</td></tr>
+      </tbody>
+    </table>
+    <p>So wird der Versuch bedient:</p>
+    <ul>
+      <li>
+        <strong>Nadeln</strong> am Griff ziehen. Sie wirken oder messen, sobald ihre Spitze in einer
+        Zelle steckt. Die Schneeflocke stellt alle Nadeln ins Medium an die Masse.
+      </li>
+      <li>
+        <strong>Start, Pause, Stop:</strong> „Stop“ stellt die Uhr auf null und bringt alle Zellen
+        in Ruhe. Die Einstellungen bleiben.
+      </li>
+      <li>
+        <strong>Zeitlupe:</strong> Bei 1000× dauert eine Millisekunde eine Sekunde. Mit der Zeitlupe
+        ändert sich die Zeit pro Kästchen von selbst. Deshalb immer erst die Zeitlupe wählen, dann
+        die Zeit an den Oszilloskopen.
+      </li>
+      <li>
+        <strong>Spannung farbig:</strong> färbt die Zellen nach ihrem Membranpotenzial. Grau ist
+        Ruhe, gelb die Schwelle, orange ein Aktionspotenzial, blau liegt unter dem Ruhewert. Ihre
+        eigenen Farben sind solange nicht zu sehen.
+      </li>
+    </ul>
+
+    <section class="experiment" id="experiment-3">
+      <h4>Versuch 3: Einem Signal folgen</h4>
+      <p><strong>Aufbau:</strong> Zurücksetzen. „Beschriftung“ und „Spannung farbig“ anhaken.</p>
+      <ol>
+        <li>
+          An Impulsgenerator 2 den Einzelimpuls drücken, dann „Start“. Etwa 15 Sekunden lang
+          verfolgen, wie sich die Farbe ausbreitet.
+        </li>
+        <li>
+          „Stop“ drücken. Jetzt an beiden Impulsgeneratoren den Einzelimpuls drücken, dann „Start“.
+          Etwa 25 Sekunden lang zusehen.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Welchen Weg nimmt die Erregung in Schritt 1, und wo endet sie?</li>
+        <li>Was ist in Schritt 2 anders?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          In Schritt 1 läuft die Erregung von der Nadel aus nach beiden Seiten durch das grüne Axon.
+          Am Endknöpfchen endet sie. Danach werden Dendriten und Zellkörper der gelben Zelle
+          gelblich, im Axon verliert sich die Farbe: Ein Aktionspotenzial entsteht dort nicht.
+        </p>
+        <p>
+          In Schritt 2 kommen zwei Signale gleichzeitig an. Jetzt entsteht am Axonhügel ein
+          Aktionspotenzial, läuft durch das ganze Axon bis in alle fünf Endknöpfchen, und auch die
+          Dendriten rechts antworten. Warum zwei Signale mehr bewirken als eines, klärt Teil 4.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>Teil 2: Die Nervenzelle</h2>
+
+    <h3 id="structure">4 Bau der Nervenzelle</h3>
+    <table>
+      <thead>
+        <tr><th scope="col">Teil</th><th scope="col">Aufgabe</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Dendriten</td><td>nehmen Signale auf und leiten sie zum Zellkörper</td></tr>
+        <tr>
+          <td>Zellkörper (Soma)</td>
+          <td>enthält den Zellkern, hier laufen die Signale zusammen</td>
+        </tr>
+        <tr>
+          <td>Axonhügel</td>
+          <td>verrechnet die Signale, hier entsteht das Aktionspotenzial</td>
+        </tr>
+        <tr><td>Axon</td><td>leitet Aktionspotenziale weiter</td></tr>
+        <tr><td>Myelinscheide</td><td>isoliert das Axon, gebildet von Schwann’schen Zellen</td></tr>
+        <tr><td>Ranvier’scher Schnürring</td><td>Lücke in der Myelinscheide</td></tr>
+        <tr>
+          <td>Endknöpfchen</td>
+          <td>setzt einen Überträgerstoff frei, den <strong>Transmitter</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-3">
+      <h4>Aufgabe 3: Der Weg eines Signals</h4>
+      <p>
+        In der Simulation „Beschriftung“ und „Myelinscheide“ anhaken und alle Teile aus der Tabelle
+        suchen. Welche Stationen durchläuft ein Signal vom grünen Axon bis zum violetten Dendriten?
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <p>
+          Grünes Axon, Endknöpfchen, Synapse, Dendrit der gelben Zelle, Zellkörper, Axonhügel, Axon
+          mit Ranvier’schen Schnürringen, Endknöpfchen, Synapse, violetter Dendrit.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="resting-potential">5 Ruhepotenzial</h3>
+    <section class="experiment" id="experiment-4">
+      <h4>Versuch 4: In das Axon einstechen</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen, dann die Schneeflocke neben dem Kreispfeil drücken.
+        Jetzt stecken alle Nadeln im Medium. Die Impulsgeneratoren bleiben aus.
+      </p>
+      <ol>
+        <li>„Start“ drücken und die Spannung an Oszilloskop 2 ablesen.</li>
+        <li>
+          Die Uhr weiterlaufen lassen. Die Nadel von Oszilloskop 2 (blaues Kabel) gerade nach unten
+          in das gelbe Axon stechen. Nach etwa 10 Sekunden „Pause“ drücken und wieder ablesen.
+        </li>
+        <li>
+          „Start“ drücken. Zum Vergleich die Nadel von Oszilloskop 3 in den gelben Zellkörper und
+          die von Oszilloskop 1 ins grüne Axon stechen.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Was zeigt Oszilloskop 2 vor und nach dem Einstechen?</li>
+        <li>Wie ändert sich die Spannung danach mit der Zeit?</li>
+        <li>Wie unterscheiden sich die drei Stellen?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Vor dem Einstechen sind es 0&nbsp;mV, denn beide Messpunkte liegen im Medium. Beim
+          Einstechen springt die Kurve auf −70&nbsp;mV und bleibt dort, solange kein Reiz kommt. An
+          den anderen Stellen ist es derselbe Wert.
+        </p>
+        <p class="key">
+          In Ruhe ist das Innere einer Nervenzelle gegenüber außen negativ geladen, meist etwa
+          −70&nbsp;mV. Das ist das <strong>Ruhepotenzial</strong>.
+        </p>
+      </details>
+    </section>
+    <p>
+      Wie kommt diese Spannung zustande? Die Ionen sind innen und außen ungleich verteilt. Typische
+      Werte für Nervenzellen, in mmol/l:
+    </p>
+    <table>
+      <thead>
+        <tr><th scope="col">Ion</th><th scope="col">außen</th><th scope="col">innen</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Natrium, Na⁺</td><td>145</td><td>12</td></tr>
+        <tr><td>Kalium, K⁺</td><td>4</td><td>155</td></tr>
+        <tr><td>Chlorid, Cl⁻</td><td>120</td><td>4</td></tr>
+        <tr><td>organische Anionen</td><td>kaum</td><td>100</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>
+        In Ruhe lässt die Membran vor allem K⁺ durch: Es gibt viel mehr offene Leckkanäle für K⁺ als
+        für Na⁺. K⁺ strömt seinem Konzentrationsgefälle nach hinaus, die großen organischen Anionen
+        bleiben zurück. Dadurch wird es innen negativ.
+      </li>
+      <li>
+        Je negativer es innen wird, desto stärker wird K⁺ zurückgehalten. So stellt sich eine
+        Spannung ein, die gleich bleibt.
+      </li>
+      <li>
+        Etwas Na⁺ sickert ständig ein. Die <strong>Natrium-Kalium-Pumpe</strong> befördert unter
+        Verbrauch von ATP je drei Na⁺ hinaus und zwei K⁺ hinein. So bleiben die Unterschiede
+        bestehen.
+      </li>
+    </ul>
+    <section class="task" id="task-4">
+      <h4>Aufgabe 4: Die Pumpe fällt aus</h4>
+      <p>
+        Ein Gift blockiert die Natrium-Kalium-Pumpe. Was wird mit der Zeit aus den
+        Konzentrationsunterschieden, was aus dem Ruhepotenzial?
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <p>
+          Durch die Leckkanäle gleichen sich die Konzentrationen nach und nach an. Damit schwindet
+          auch das Ruhepotenzial, und die Zelle lässt sich schließlich nicht mehr erregen. Die
+          Simulation zeigt das nicht: In ihr bleiben die Konzentrationen immer gleich.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="action-potential">6 Aktionspotenzial</h3>
+    <section class="experiment" id="experiment-5">
+      <h4>Versuch 5: Wie stark muss ein Reiz sein?</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Oszilloskop 1 ins grüne Axon setzen,
+        rechts neben die Nadel von Impulsgenerator 2. Zeitlupe 100×, dann Zeit 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>An Impulsgenerator 2 die Spannung auf 100&nbsp;mV stellen und „Start“ drücken.</li>
+        <li>Den Einzelimpuls drücken und den höchsten Wert an Oszilloskop 1 notieren.</li>
+        <li>
+          Mit 70, 50, 30, 25, 20 und 10&nbsp;mV wiederholen. Zwischen zwei Impulsen jeweils eine
+          halbe Schirmbreite warten.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Ab welcher Spannung am Impulsgenerator entsteht ein großer Ausschlag?</li>
+        <li>Wie hängt seine Höhe von der Stärke des Reizes ab?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Bis 25&nbsp;mV hebt sich die Kurve nur um wenige Millivolt. Ab 30&nbsp;mV entsteht ein
+          <strong>Aktionspotenzial</strong>. Es erreicht immer etwa +40&nbsp;mV, gleich ob der Reiz
+          30 oder 100&nbsp;mV stark ist.
+        </p>
+        <p class="key">
+          Ein Aktionspotenzial entsteht nur, wenn die Membran bis zur <strong>Schwelle</strong>
+          depolarisiert wird. Dann läuft es immer vollständig ab:
+          <strong>Alles-oder-nichts-Prinzip</strong>.
+        </p>
+        <p>
+          Die Spannung am Regler ist nicht das Membranpotenzial. Als Schwelle nennen Lehrbücher etwa
+          −55&nbsp;mV. Bei einem so kurzen Reiz muss die Membran an der Nadel in der Simulation
+          etwas höher kommen, weil ein Teil der Ladung gleich ins Nachbarstück abfließt.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-6">
+      <h4>Versuch 6: Ein Aktionspotenzial genau vermessen</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Oszilloskop 1 wie in Versuch 5 ins
+        grüne Axon setzen. Zeit auf 1&nbsp;ms/Div stellen, die Zeitlupe bleibt bei 1000×.
+      </p>
+      <ol>
+        <li>An Impulsgenerator 2 den Einzelimpuls drücken, dann „Start“.</li>
+        <li>Steht das Aktionspotenzial mitten im Bild, „Pause“ drücken und ablesen.</li>
+        <li>
+          Die Zeit auf 2&nbsp;ms/Div stellen und die Uhr noch etwa 20&nbsp;ms weiterlaufen lassen.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>
+          Wie groß sind Ruhepotenzial, höchster und tiefster Wert? Wie lange dauert es vom steilen
+          Anstieg bis zurück auf −70&nbsp;mV?
+        </li>
+        <li>
+          Das Aktionspotenzial hat vier Abschnitte: Ruhe, Anstieg, Abfall und die Zeit unter dem
+          Ruhewert. Was passt wohin: Na⁺-Kanäle offen; K⁺-Kanäle offen und Na⁺-Kanäle inaktiviert;
+          nur Leckkanäle offen; K⁺-Kanäle noch nicht alle geschlossen?
+        </li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Ruhepotenzial −70&nbsp;mV, höchster Wert etwa +40&nbsp;mV, tiefster Wert etwa −80&nbsp;mV.
+          Vom steilen Anstieg bis zurück auf −70&nbsp;mV vergehen rund 2&nbsp;ms. Danach liegt die
+          Spannung noch etwa 20&nbsp;ms lang etwas unter dem Ruhewert.
+        </p>
+        <figure>
+      <svg viewBox="0 -8 620 353" role="img" aria-label="
+        Verlauf eines Aktionspotenzials mit vier nummerierten Phasen, Schwelle und
+        Ruhepotenzial.">
+        <rect class="phase phase-1" x="80" y="20" width="68" height="272" />
+        <rect class="phase phase-2" x="148" y="20" width="59" height="272" />
+        <rect class="phase phase-3" x="207" y="20" width="90" height="272" />
+        <rect class="phase phase-4" x="297" y="20" width="304" height="272" />
+        <path class="axis" d="M 80 20 V 292 H 601" />
+        <path class="axis" d="M 74 54 h 6" />
+        <text x="70" y="59" text-anchor="end">+40</text>
+        <path class="axis" d="M 74 122 h 6" />
+        <text x="70" y="127" text-anchor="end">0</text>
+        <path class="axis" d="M 74 190 h 6" />
+        <text x="70" y="195" text-anchor="end">−40</text>
+        <path class="axis" d="M 74 258 h 6" />
+        <text x="70" y="263" text-anchor="end">−80</text>
+        <path class="axis" d="M 204 292 v 6" />
+        <text x="204" y="313" text-anchor="middle">2</text>
+        <path class="axis" d="M 328 292 v 6" />
+        <text x="328" y="313" text-anchor="middle">4</text>
+        <path class="axis" d="M 452 292 v 6" />
+        <text x="452" y="313" text-anchor="middle">6</text>
+        <path class="axis" d="M 576 292 v 6" />
+        <text x="576" y="313" text-anchor="middle">8</text>
+        <path class="level-line" d="M 80 215.5 H 601 M 80 241 H 601" />
+        <text x="597" y="210.5" text-anchor="end">Schwelle</text>
+        <text x="597" y="236" text-anchor="end">Ruhepotenzial</text>
+        <path class="curve" d="
+          M 83 241 L 89 241 L 96 241 L 102 241 L 108 241 L 114 241 L 120 240.8 L 127 240.7
+          L 133 240.2 L 139 239.3 L 145 238.1 L 151 236.4 L 158 234 L 164 229.9
+          L 170 222.8 L 176 210.7 L 182 190.7 L 189 157.2 L 195 107.9 L 201 67.4
+          L 207 55.4 L 213 56.2 L 220 62.7 L 226 72.9 L 232 85.3 L 238 99 L 244 113.3
+          L 251 127.6 L 257 141.4 L 263 154.8 L 269 168.1 L 275 182.2 L 282 198
+          L 288 215.3 L 294 231.3 L 300 242.2 L 306 249 L 313 253.2 L 319 255.8
+          L 325 257.7 L 331 258.7 L 337 259.4 L 344 259.9 L 350 260 L 356 260.2
+          L 362 260.4 L 368 260.4 L 375 260.4 L 381 260.4 L 387 260.4 L 393 260.2
+          L 399 260.2 L 406 260.2 L 412 260 L 418 260 L 424 259.9 L 430 259.9 L 437 259.7
+          L 443 259.5 L 449 259.5 L 455 259.4 L 461 259.4 L 468 259.2 L 474 259
+          L 480 258.9 L 486 258.9 L 492 258.7 L 499 258.5 L 505 258.3 L 511 258.3
+          L 517 258.2 L 523 258 L 530 257.8 L 536 257.7 L 542 257.5 L 548 257.5
+          L 554 257.3 L 561 257.1 L 567 257 L 573 256.8 L 579 256.6 L 585 256.5
+          L 592 256.3 L 598 256.3
+        " />
+        <circle class="number" cx="114" cy="36" r="11" />
+        <text x="114" y="41" text-anchor="middle" class="number">1</text>
+        <circle class="number" cx="177.5" cy="36" r="11" />
+        <text x="177.5" y="41" text-anchor="middle" class="number">2</text>
+        <circle class="number" cx="252" cy="36" r="11" />
+        <text x="252" y="41" text-anchor="middle" class="number">3</text>
+        <circle class="number" cx="449" cy="36" r="11" />
+        <text x="449" y="41" text-anchor="middle" class="number">4</text>
+        <text x="80" y="12" text-anchor="middle">Spannung in mV</text>
+        <text x="601" y="334" text-anchor="end">Zeit in ms</text>
+      </svg>
+          <figcaption>
+            Abbildung 4: Aktionspotenzial aus der Simulation mit seinen vier Phasen.
+          </figcaption>
+        </figure>
+        <table>
+          <thead>
+            <tr><th scope="col">Phase</th><th scope="col">Kanäle</th><th scope="col">Ionen</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 Ruhepotenzial</td>
+              <td>nur Leckkanäle offen, spannungsabhängige Kanäle geschlossen</td>
+              <td>etwas K⁺ hinaus, sehr wenig Na⁺ hinein</td>
+            </tr>
+            <tr>
+              <td>2 Depolarisation</td>
+              <td>spannungsabhängige Na⁺-Kanäle öffnen sich schlagartig</td>
+              <td>Na⁺ strömt ein</td>
+            </tr>
+            <tr>
+              <td>3 Repolarisation</td>
+              <td>Na⁺-Kanäle sind inaktiviert, K⁺-Kanäle offen</td>
+              <td>K⁺ strömt aus</td>
+            </tr>
+            <tr>
+              <td>4 Hyperpolarisation</td>
+              <td>K⁺-Kanäle schließen sich erst nach und nach</td>
+              <td>noch etwas K⁺ hinaus</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-7">
+      <h4>Versuch 7: Wie schnell kann ein Axon feuern?</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Oszilloskop 1 wie in Versuch 5 ins
+        grüne Axon setzen. Zeitlupe 100×, dann Zeit 2&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          An Impulsgenerator 2 den Impulsabstand auf 5&nbsp;ms stellen, einschalten und „Start“
+          drücken. Nach zwei Schirmbreiten „Pause“ drücken.
+        </li>
+        <li>
+          Am Streifen unten vergleichen: Folgt auf jeden Impuls ein Aktionspotenzial? Abstand zweier
+          Aktionspotenziale messen.
+        </li>
+        <li>„Start“ drücken und mit 2&nbsp;ms und 1&nbsp;ms Impulsabstand wiederholen.</li>
+        <li>
+          Beim Impulsabstand 1&nbsp;ms die Spannung auf 150&nbsp;mV erhöhen und noch einmal messen.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Bei welchem Impulsabstand gehen Impulse verloren?</li>
+        <li>
+          Wie groß ist der kleinste Abstand zweier Aktionspotenziale bei 70 und bei 150&nbsp;mV?
+        </li>
+        <li>Wie lässt sich das mit dem Zustand der Ionenkanäle erklären?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Bei 5&nbsp;ms Abstand folgt auf jeden Impuls ein Aktionspotenzial, bei 2&nbsp;ms nur auf
+          jeden zweiten, bei 1&nbsp;ms nur auf jeden dritten. Bei 70&nbsp;mV liegen immer 6&nbsp;ms
+          zwischen zwei Aktionspotenzialen, bei 150&nbsp;mV nur 4&nbsp;ms.
+        </p>
+        <p>
+          2&nbsp;ms nach einem Aktionspotenzial hilft auch der starke Reiz nicht: Die Na⁺-Kanäle
+          sind noch inaktiviert. Das ist die <strong>absolute Refraktärzeit</strong>. Nach 4&nbsp;ms
+          gelingt es nur dem starken Reiz, denn K⁺ strömt noch aus und wirkt der Depolarisation
+          entgegen. Das ist die <strong>relative Refraktärzeit</strong>. Nach 6&nbsp;ms genügt
+          wieder der schwächere Reiz.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-5">
+      <h4>Aufgabe 5: Starke und schwache Reize</h4>
+      <p>
+        Alle Aktionspotenziale sind gleich hoch. Wie kann eine Nervenzelle trotzdem melden, dass ein
+        Reiz stark ist? Warum gibt es dabei eine Obergrenze?
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <p>
+          Über die Frequenz: Ein starker Reiz löst mehr Aktionspotenziale pro Sekunde aus als ein
+          schwacher. Die Refraktärzeit begrenzt sie. Bei 4&nbsp;ms Abstand sind es höchstens 1000 /
+          4 = 250 pro Sekunde.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="conduction">7 Erregungsleitung</h3>
+    <section class="experiment" id="experiment-8">
+      <h4>Versuch 8: Leitung ohne Myelinscheide</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Impulsgenerator 1 aus dem türkisen Axon
+        in den Zellkörper der gelben Zelle setzen. „Spannung farbig“ anhaken. Zeit auf
+        0,5&nbsp;ms/Div stellen, die Zeitlupe bleibt bei 1000×.
+      </p>
+      <ol>
+        <li>An Impulsgenerator 1 den Einzelimpuls drücken, dann „Start“.</li>
+        <li>„Pause“ drücken, sobald auch Oszilloskop 3 die Spitze des Aktionspotenzials zeigt.</li>
+        <li>
+          Messen, wie viel später die Spitze an Oszilloskop 3 erscheint als an Oszilloskop 2. Beide
+          Bilder laufen genau gleich.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Wie lange braucht das Aktionspotenzial vom Axonhügel bis zu Oszilloskop 3?</li>
+        <li>Wird es unterwegs kleiner?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Zwischen den Spitzen liegen knapp 7 Kästchen, also etwa 3,5&nbsp;ms. Das Aktionspotenzial
+          wird unterwegs nicht kleiner.
+        </p>
+        <p>
+          Das einströmende Na⁺ breitet sich im Axon aus und depolarisiert das Nachbarstück bis zur
+          Schwelle. Dort entsteht ein neues Aktionspotenzial, dann im nächsten Stück und so weiter:
+          <strong>kontinuierliche Erregungsleitung</strong>.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-9">
+      <h4>Versuch 9: Leitung mit Myelinscheide</h4>
+      <p>
+        <strong>Aufbau:</strong> wie Versuch 8, also nicht zurücksetzen. „Stop“ drücken und
+        „Myelinscheide“ anhaken.
+      </p>
+      <ol>
+        <li>Wieder den Einzelimpuls drücken, dann „Start“, und auf die Farbe im Axon achten.</li>
+        <li>„Pause“ drücken, sobald beide Spitzen zu sehen sind, und den Abstand messen.</li>
+      </ol>
+      <ol class="questions">
+        <li>Wie viel schneller ist die Leitung mit Myelinscheide?</li>
+        <li>
+          Angenommen, die beiden Nadeln wären 2&nbsp;mm voneinander entfernt: Wie schnell ist die
+          Leitung ohne und mit Myelinscheide in m/s?
+        </li>
+        <li>Wie breitet sich die Farbe im Axon aus?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Jetzt ist es nur noch gut 1 Kästchen, etwa 0,7&nbsp;ms. Die Leitung ist rund fünfmal so
+          schnell. Bei 2&nbsp;mm Abstand wären es ohne Myelinscheide 2&nbsp;mm / 3,5&nbsp;ms ≈
+          0,6&nbsp;m/s, mit Myelinscheide 2&nbsp;mm / 0,7&nbsp;ms ≈ 2,9&nbsp;m/s.
+        </p>
+        <p>
+          Die Myelinscheide isoliert das Axon. Nur an den Ranvier’schen Schnürringen gibt es viele
+          Na⁺-Kanäle, nur dort entsteht ein Aktionspotenzial. Die Erregung springt von Schnürring zu
+          Schnürring: <strong>saltatorische Erregungsleitung</strong>.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-10">
+      <h4>Versuch 10: In welche Richtung?</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Impulsgenerator 1 in die Mitte des
+        gelben Axons setzen, zwischen die Nadeln von Oszilloskop 2 und 3. „Spannung farbig“ anhaken.
+      </p>
+      <ol>
+        <li>An Impulsgenerator 1 den Einzelimpuls drücken, dann „Start“.</li>
+      </ol>
+      <ol class="questions">
+        <li>In welche Richtung läuft das Aktionspotenzial?</li>
+        <li>
+          Normalerweise entsteht es am Axonhügel. Warum läuft es dann nur zu den Endknöpfchen und
+          kehrt unterwegs nicht um?
+        </li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Es läuft von der Nadel aus in beide Richtungen, auch Oszilloskop 2 zeigt es. Ein Axon kann
+          also in beide Richtungen leiten.
+        </p>
+        <p>
+          Beginnt die Erregung am Axonhügel, ist das Stück, aus dem sie kommt, noch refraktär. Dort
+          kann gerade kein neues Aktionspotenzial entstehen, also geht es nur vorwärts.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-6">
+      <h4>Aufgabe 6: Wenn die Myelinscheide fehlt</h4>
+      <p>
+        Bei der Krankheit Multiple Sklerose werden Myelinscheiden zerstört. Was ist nach Versuch 8
+        und 9 für die Erregungsleitung zu erwarten?
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <p>
+          Die Aktionspotenziale werden langsamer weitergeleitet, weil durch die nicht mehr isolierte
+          Membran Strom verloren geht. Signale kommen verspätet an. Die Simulation zeigt das nur
+          ungefähr: Ohne Myelinscheide hat ihr Axon überall Na⁺-Kanäle, eine geschädigte Nervenfaser
+          hat sie dagegen nur an den Schnürringen.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>Teil 3: Die Synapse</h2>
+
+    <h3 id="synapse">8 Die erregende chemische Synapse</h3>
+    <p>
+      Zwischen dem grünen Endknöpfchen und dem gelben Dendriten liegt eine Lücke. Trotzdem hat die
+      gelbe Zelle in Versuch 3 geantwortet. Wie kommt das Signal hinüber? Zuerst wird gemessen,
+      welche Eigenschaften die Synapse hat, danach folgt die Erklärung.
+    </p>
+
+    <section class="experiment" id="experiment-11">
+      <h4>Versuch 11: Vor und hinter der Synapse</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Oszilloskop 1 ins grüne Endknöpfchen
+        setzen, die Nadel von Oszilloskop 2 in den gelben Dendriten direkt darunter, wo er sich
+        gabelt. Zeitlupe 100×, dann Zeit 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          An Impulsgenerator 2 den Einzelimpuls drücken, dann „Start“. Nach einer Schirmbreite
+          „Pause“ drücken.
+        </li>
+        <li>
+          Zum genauen Ablesen an Oszilloskop 2 die Mitte auf −60&nbsp;mV und die Spannung auf
+          5&nbsp;mV/Div stellen. Höhe und Dauer beider Signale messen.
+        </li>
+        <li>
+          „Stop“ drücken. Zeitlupe 1000×, Zeit 0,5&nbsp;ms/Div. Noch einmal den Einzelimpuls und
+          „Start“ drücken. Messen, wie viel später das Signal im Dendriten beginnt.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Wie unterscheiden sich die Signale vor und hinter der Synapse?</li>
+        <li>Wie groß ist die Verzögerung? Was könnte in dieser Zeit geschehen?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Endknöpfchen</th>
+              <th scope="col">Dendrit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Signal</th><td>Aktionspotenzial</td><td>EPSP</td></tr>
+            <tr><th scope="row">Höhe</th><td>etwa 110&nbsp;mV</td><td>etwa 12&nbsp;mV</td></tr>
+            <tr><th scope="row">Dauer</th><td>etwa 2&nbsp;ms</td><td>mehr als 50&nbsp;ms</td></tr>
+            <tr>
+              <th scope="row">Form</th>
+              <td>steil hinauf und hinab, dann unter dem Ruhewert</td>
+              <td>schneller Anstieg, langsamer Abfall, nie unter dem Ruhewert</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Das Signal im Dendriten heißt <strong>erregendes postsynaptisches Potenzial
+          (EPSP)</strong>. Es hebt die Spannung in Richtung Schwelle.
+        </p>
+        <p>
+          Es beginnt gut eine halbe Millisekunde nach dem Aktionspotenzial. Was in dieser Zeit
+          geschieht, zeigt die Erklärung nach Versuch 13.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-12">
+      <h4>Versuch 12: Was kommt am Axonhügel an?</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Oszilloskop 1 wieder in den gelben
+        Dendriten unter dem grünen Endknöpfchen setzen, die von Oszilloskop 3 in den Zellkörper.
+        Oszilloskop 2 misst schon am Axonhügel. An allen dreien Mitte −60&nbsp;mV und Spannung
+        5&nbsp;mV/Div einstellen. Zeitlupe 100×, dann Zeit 5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          An Impulsgenerator 2 den Einzelimpuls drücken, dann „Start“. Nach einer Schirmbreite
+          „Pause“ drücken und die höchsten Werte ablesen.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Wie verändert sich das Signal auf dem Weg vom Dendriten zum Axonhügel?</li>
+        <li>Was ist beim Aktionspotenzial in Versuch 8 anders, und woran liegt das?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Das EPSP wird mit der Entfernung kleiner: etwa 12&nbsp;mV im Dendriten, 9&nbsp;mV im
+          Zellkörper, 6&nbsp;mV am Axonhügel. Ein Teil der Ladung geht unterwegs durch die Membran
+          verloren, und das EPSP wird nicht erneuert. Ein Aktionspotenzial entsteht dagegen in jedem
+          Stück des Axons neu und bleibt deshalb gleich hoch.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-13">
+      <h4>Versuch 13: Eine Einbahnstraße?</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Impulsgenerator 1 in den gelben
+        Zellkörper setzen, die von Oszilloskop 1 ins grüne Axon. Zeitlupe 100×, dann Zeit
+        5&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          An Impulsgenerator 1 den Einzelimpuls drücken, dann „Start“. Nach einer Schirmbreite
+          „Pause“ drücken.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Was zeigen Oszilloskop 1 (grün), 3 (gelb) und 4 (violett)?</li>
+        <li>Worin könnten sich die beiden Seiten der Synapse unterscheiden?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Die gelbe Zelle bildet ein Aktionspotenzial, der violette Dendrit antwortet mit einem
+          EPSP. Das grüne Axon bleibt bei −70&nbsp;mV, obwohl es dicht an der erregten gelben Zelle
+          liegt.
+        </p>
+        <p class="key">Eine chemische Synapse leitet nur in eine Richtung, wie ein Ventil.</p>
+      </details>
+    </section>
+
+    <h4 id="synapse-explained">Erklärung: So arbeitet die Synapse</h4>
+    <p>
+      An einer chemischen Synapse berühren sich die Zellen nicht. Zwischen Endknöpfchen und
+      nachgeschalteter Zelle liegt der <strong>synaptische Spalt</strong>. Über ihn trägt ein
+      Transmitter das Signal. Ein wichtiges Beispiel ist <strong>Acetylcholin (ACh)</strong>:
+    </p>
+    <figure>
+      <svg viewBox="0 0 620 420" role="img" aria-label="
+        Schema einer erregenden Synapse mit sieben nummerierten Schritten.">
+        <rect class="medium" width="620" height="420" rx="10" />
+        <path class="presynaptic" d="M 275 0 V 45 C 275 80, 165 75, 145 130 C 132 170, 145 200, 180 200
+          H 450 C 485 200, 498 170, 485 130 C 465 75, 355 80, 355 45 V 0" />
+        <path class="postsynaptic" d="M 70 285 H 560 V 400 H 70 Z" />
+        <path class="membrane" d="M 70 285 H 560" />
+        <path class="arrow" d="M 315 8 V 52 M 307 42 L 315 54 L 323 42" />
+        <circle class="number" cx="340" cy="30" r="12" />
+        <text x="340" y="35" text-anchor="middle" class="number">1</text>
+        <path class="voltage-gated" d="M 182 185 h 9 v 30 h -9 z M 199 185 h 9 v 30 h -9 z" />
+        <path class="arrow" d="M 195 248 V 160 M 187 171 L 195 158 L 203 171" />
+        <text x="205" y="246">Ca²⁺</text>
+        <circle class="number" cx="168" cy="168" r="12" />
+        <text x="168" y="173" text-anchor="middle" class="number">2</text>
+        <circle class="vesicle" cx="262" cy="120" r="17" />
+        <path class="transmitter" d="M 256 114 h 0 M 268 115 h 0 M 262 121 h 0 M 256 127 h 0 M 269 127 h 0" />
+        <circle class="vesicle" cx="330" cy="108" r="17" />
+        <path class="transmitter" d="M 324 102 h 0 M 336 103 h 0 M 330 109 h 0 M 324 115 h 0 M 337 115 h 0" />
+        <circle class="vesicle" cx="392" cy="128" r="17" />
+        <path class="transmitter" d="M 386 122 h 0 M 398 123 h 0 M 392 129 h 0 M 386 135 h 0 M 399 135 h 0" />
+        <circle class="vesicle" cx="345" cy="158" r="17" />
+        <path class="transmitter" d="M 339 152 h 0 M 351 153 h 0 M 345 159 h 0 M 339 165 h 0 M 352 165 h 0" />
+        <path class="vesicle" d="M 277 200 C 268 190, 270 168, 287 168 C 304 168, 306 190, 297 200" />
+        <path class="transmitter" d="M 281 180 h 0 M 292 178 h 0 M 287 188 h 0 M 284 206 h 0 M 292 214 h 0 M 280 222 h 0 M 296 228 h 0 M 288 238 h 0" />
+        <circle class="number" cx="262" cy="160" r="12" />
+        <text x="262" y="165" text-anchor="middle" class="number">3</text>
+        <path class="leader" d="M 405 118 L 470 70" />
+        <text x="474" y="68">Vesikel mit ACh</text>
+        <path class="ligand-gated" d="M 277 270 h 9 v 30 h -9 z M 294 270 h 9 v 30 h -9 z" />
+        <path class="ligand-gated" d="M 367 270 h 9 v 30 h -9 z M 384 270 h 9 v 30 h -9 z" />
+        <path class="transmitter" d="M 279 264 h 0 M 301 264 h 0 M 369 264 h 0" />
+        <path class="arrow" d="M 290 258 V 338 M 282 327 L 290 340 L 298 327" />
+        <text x="302" y="340">Na⁺</text>
+        <circle class="number" cx="336" cy="262" r="12" />
+        <text x="336" y="267" text-anchor="middle" class="number">4</text>
+        <circle class="number" cx="264" cy="330" r="12" />
+        <text x="264" y="335" text-anchor="middle" class="number">5</text>
+        <path class="enzyme" d="M 448 270 L 462 256 A 20 20 0 1 0 462 284 Z" />
+        <path class="transmitter" d="M 466 270 h 0" />
+        <circle class="number" cx="418" cy="262" r="12" />
+        <text x="418" y="267" text-anchor="middle" class="number">6</text>
+        <path class="arrow" d="M 482 262 C 505 235, 500 205, 468 178 M 471 192 L 466 176 L 482 180" />
+        <circle class="number" cx="512" cy="228" r="12" />
+        <text x="512" y="233" text-anchor="middle" class="number">7</text>
+        <text x="12" y="120">Endknöpfchen</text>
+        <text x="12" y="246">synaptischer Spalt</text>
+        <text x="84" y="390">Dendrit der nachgeschalteten Zelle</text>
+      </svg>
+      <figcaption>
+        Abbildung 5: Eine erregende Synapse mit Acetylcholin. Orange: spannungsabhängiger
+        Ca²⁺-Kanal, violett: ligandenabhängige Kanäle, rote Punkte: ACh, grau: Acetylcholinesterase.
+      </figcaption>
+    </figure>
+    <ol>
+      <li>Ein Aktionspotenzial erreicht das Endknöpfchen und depolarisiert seine Membran.</li>
+      <li>Spannungsabhängige Ca²⁺-Kanäle öffnen sich, Ca²⁺ strömt ein.</li>
+      <li>
+        Dadurch verschmelzen Vesikel mit der Membran und geben ACh in den synaptischen Spalt ab.
+      </li>
+      <li>
+        ACh bindet an Rezeptoren der nachgeschalteten Zelle. Diese Rezeptoren sind zugleich
+        Ionenkanäle und öffnen sich.
+      </li>
+      <li>Na⁺ strömt ein und depolarisiert die Membran ein Stück: Das EPSP entsteht.</li>
+      <li>
+        Das Enzym Acetylcholinesterase spaltet ACh in Cholin und Acetat. Die Kanäle schließen sich.
+      </li>
+      <li>Das Endknöpfchen nimmt Cholin wieder auf und bildet daraus neues ACh.</li>
+    </ol>
+
+    <p>Damit lassen sich die Messungen erklären:</p>
+    <ul>
+      <li>
+        <strong>Verzögerung (Versuch 11):</strong> Die Schritte 2 bis 4 brauchen Zeit:
+        Ca²⁺-Einstrom, Freisetzung, Weg durch den Spalt und Bindung von ACh. Die Simulation rechnet
+        sie nicht einzeln, sondern als eine feste Verzögerung.
+      </li>
+      <li>
+        <strong>Langes Signal (Versuch 11):</strong> Die Kanäle im Dendriten schließen sich nur nach
+        und nach. Deshalb klingt das EPSP langsam ab.
+      </li>
+      <li>
+        <strong>Einbahnstraße (Versuch 13):</strong> Nur das Endknöpfchen hat Vesikel mit
+        Transmitter, nur die Membran gegenüber hat die passenden Rezeptoren.
+      </li>
+    </ul>
+
+    <h3 id="channels">9 Zwei Arten von Ionenkanälen</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">spannungsabhängig</th>
+          <th scope="col">ligandenabhängig</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">öffnet sich</th>
+          <td>wenn die Membran depolarisiert wird</td>
+          <td>wenn ein passender Stoff bindet, der Ligand</td>
+        </tr>
+        <tr>
+          <th scope="row">Beispiele</th>
+          <td>Na⁺- und K⁺-Kanäle im Axon, Ca²⁺-Kanäle im Endknöpfchen</td>
+          <td>Acetylcholinrezeptor, GABA-Rezeptor</td>
+        </tr>
+        <tr>
+          <th scope="row">Signal</th>
+          <td>Aktionspotenzial: alles oder nichts</td>
+          <td>postsynaptisches Potenzial: abgestuft, je nach Menge des Transmitters</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-7">
+      <h4>Aufgabe 7: Wo sitzt welcher Kanal?</h4>
+      <p>
+        Welche Kanäle sind an diesen Stellen entscheidend: Axonhügel, Ranvier’scher Schnürring,
+        Endknöpfchen, Dendrit an der Synapse? Was passiert dort, wenn sie sich öffnen?
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <ul>
+          <li>
+            Axonhügel und Schnürring: spannungsabhängige Na⁺- und K⁺-Kanäle. Ein Aktionspotenzial
+            entsteht.
+          </li>
+          <li>
+            Endknöpfchen: spannungsabhängige Ca²⁺-Kanäle. Ca²⁺ strömt ein, Vesikel geben Transmitter
+            ab.
+          </li>
+          <li>
+            Dendrit an der Synapse: ligandenabhängige Kanäle. Ein postsynaptisches Potenzial
+            entsteht.
+          </li>
+        </ul>
+      </details>
+    </section>
+
+    <h3 id="muscle">10 Die neuromuskuläre Synapse</h3>
+    <p>
+      Auch Muskeln werden über Synapsen gesteuert: Eine motorische Nervenzelle endet an einer
+      Muskelfaser. Die Kontaktstelle der Muskelfaser heißt <strong>motorische Endplatte</strong>,
+      der Transmitter ist Acetylcholin. Die Schritte sind dieselben wie in Abbildung 5, zwei Dinge
+      sind besonders:
+    </p>
+    <ul>
+      <li>
+        Das EPSP heißt hier <strong>Endplattenpotenzial</strong> und ist mit etwa 50&nbsp;mV sehr
+        groß. Für die Schwelle würden etwa 30&nbsp;mV genügen. Normalerweise löst deshalb jedes
+        ankommende Aktionspotenzial auch eines in der Muskelfaser aus.
+      </li>
+      <li>
+        Das Aktionspotenzial der Muskelfaser setzt in ihrem Inneren gespeichertes Ca²⁺ frei. Die
+        Muskelfaser zieht sich zusammen.
+      </li>
+    </ul>
+    <section class="task" id="task-8">
+      <h4>Aufgabe 8: Muskel und Nervenzelle im Vergleich</h4>
+      <p>
+        Wie groß ist dagegen ein EPSP am Zellkörper der gelben Zelle (Versuch 12)? Was folgt daraus?
+        Warum ist es sinnvoll, dass am Muskel jedes Signal durchkommt?
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <p>
+          Am gelben Zellkörper sind es nur etwa 9&nbsp;mV. Ein Signal allein löst kein
+          Aktionspotenzial aus, die Zelle kann also viele Signale gegeneinander abwägen. Am Muskel
+          gibt es nichts mehr abzuwägen: Ob er sich zusammenziehen soll, ist im Nervensystem schon
+          entschieden, und dieser Befehl soll sicher ankommen.
+        </p>
+      </details>
+    </section>
+
+    <h2>Teil 4: Verrechnung von Signalen <span class="level">erhöhtes Niveau</span></h2>
+
+    <h3 id="spatial-summation">11 Räumliche Summation</h3>
+    <p>
+      Versuch 3 hat es schon gezeigt: Zwei Signale bewirken mehr als eines. Was passiert dabei am
+      Axonhügel?
+    </p>
+    <section class="experiment" id="experiment-14">
+      <h4>Versuch 14: Zwei Axone, ein Ziel</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Zeitlupe 100×, dann Zeit 5&nbsp;ms/Div. Vor jeder
+        Messung „Stop“ drücken, dann die Einzelimpulse, dann „Start“. So beginnen die Impulse genau
+        gleichzeitig.
+      </p>
+      <ol>
+        <li>Nur Impulsgenerator 1 (türkis). Höchste Werte an Oszilloskop 1 und 2 notieren.</li>
+        <li>Nur Impulsgenerator 2 (grün). Wieder ablesen.</li>
+        <li>Beide zusammen. Zusätzlich Oszilloskop 3 und 4 ansehen.</li>
+        <li>
+          Zeitlupe 1000×, dann Zeit 2&nbsp;ms/Div. Nur Impulsgenerator 1 auslösen und „Start“
+          drücken. Zeigt die Uhr 5&nbsp;ms, Impulsgenerator 2 auslösen. Dann dasselbe mit
+          20&nbsp;ms.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Wann entsteht am Axonhügel ein Aktionspotenzial, wann nicht?</li>
+        <li>Wie nah müssen die beiden Signale zeitlich beieinander liegen?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Reiz</th>
+              <th scope="col">Oszilloskop 1 (Dendrit)</th>
+              <th scope="col">Oszilloskop 2 (Axonhügel)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>nur türkis</td><td>−59&nbsp;mV</td><td>−63&nbsp;mV</td></tr>
+            <tr><td>nur grün</td><td>−61&nbsp;mV</td><td>−64&nbsp;mV</td></tr>
+            <tr><td>beide zugleich</td><td colspan="2">Aktionspotenzial</td></tr>
+            <tr><td>grün 5&nbsp;ms später</td><td colspan="2">Aktionspotenzial</td></tr>
+            <tr><td>grün 20&nbsp;ms später</td><td colspan="2">kein Aktionspotenzial</td></tr>
+          </tbody>
+        </table>
+        <p class="key">
+          <strong>Räumliche Summation:</strong> EPSP von verschiedenen Synapsen addieren sich, wenn
+          sie etwa gleichzeitig eintreffen. Erreicht die Summe am Axonhügel die Schwelle, entsteht
+          ein Aktionspotenzial.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="temporal-summation">12 Zeitliche Summation</h3>
+    <p>Kann auch ein Axon allein die gelbe Zelle zum Feuern bringen?</p>
+    <section class="experiment" id="experiment-15">
+      <h4>Versuch 15: Ein Axon, viele Impulse</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Zeitlupe 100×, dann Zeit 10&nbsp;ms/Div. Gereizt wird
+        nur das grüne Axon.
+      </p>
+      <ol>
+        <li>
+          An Impulsgenerator 2 den Impulsabstand auf 50&nbsp;ms stellen, einschalten und „Start“
+          drücken. Nach einer Schirmbreite „Pause“ drücken und den höchsten Wert an Oszilloskop 1
+          notieren.
+        </li>
+        <li>„Stop“ drücken und mit 20, 10 und 5&nbsp;ms Impulsabstand wiederholen.</li>
+      </ol>
+      <ol class="questions">
+        <li>Was geschieht mit den EPSP, wenn die Impulse schneller aufeinander folgen?</li>
+        <li>Ab welchem Impulsabstand feuert die gelbe Zelle, und nach wie vielen Impulsen?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Impulsabstand</th>
+              <th scope="col">höchster Wert an Oszilloskop 1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>50&nbsp;ms</td><td>−61&nbsp;mV</td></tr>
+            <tr><td>20&nbsp;ms</td><td>−59&nbsp;mV</td></tr>
+            <tr><td>10&nbsp;ms</td><td>−57&nbsp;mV</td></tr>
+            <tr><td>5&nbsp;ms</td><td>Aktionspotenziale, das erste nach dem dritten Impuls</td></tr>
+          </tbody>
+        </table>
+        <p class="key">
+          <strong>Zeitliche Summation:</strong> Folgen EPSP an derselben Synapse so rasch
+          aufeinander, dass das vorige noch nicht abgeklungen ist, addieren sie sich.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="inhibition">13 Die hemmende Synapse</h3>
+    <p>
+      Das rote Axon hat eine hemmende Synapse. Ihr Transmitter, zum Beispiel GABA, öffnet Kanäle für
+      Cl⁻. Cl⁻ strömt ein, und innen wird es etwas negativer: ein <strong>hemmendes postsynaptisches
+      Potenzial (IPSP)</strong>.
+    </p>
+    <section class="experiment" id="experiment-16">
+      <h4>Versuch 16: IPSP und EPSP</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Impulsgenerator 1 aus dem türkisen ins
+        rote Axon setzen. An Oszilloskop 1 Mitte −70&nbsp;mV und Spannung 1&nbsp;mV/Div einstellen.
+        Zeitlupe 100×, dann Zeit 5&nbsp;ms/Div. Vor jeder Messung „Stop“ drücken.
+      </p>
+      <ol>
+        <li>Nur Impulsgenerator 1 (rot) auslösen und die Höhe des IPSP ablesen.</li>
+        <li>
+          Spannung an Oszilloskop 1 auf 2&nbsp;mV/Div stellen. Nur Impulsgenerator 2 (grün) auslösen
+          und die Höhe des EPSP ablesen.
+        </li>
+        <li>Beide gleichzeitig auslösen.</li>
+      </ol>
+      <ol class="questions">
+        <li>Wie unterscheiden sich IPSP und EPSP?</li>
+        <li>Was macht das IPSP mit dem EPSP?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Das IPSP senkt die Spannung um etwa 2&nbsp;mV, das EPSP hebt sie um etwa 9&nbsp;mV. Beide
+          zusammen ergeben nur noch etwa 6&nbsp;mV. Das IPSP kostet das EPSP also mehr, als es
+          allein hoch ist: Durch die offenen Cl⁻-Kanäle wird die Depolarisation zusätzlich gedämpft.
+        </p>
+      </details>
+    </section>
+
+    <section class="experiment" id="experiment-17">
+      <h4>Versuch 17: Erregung gegen Hemmung</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Zeitlupe 100×, dann Zeit 10&nbsp;ms/Div. An
+        Impulsgenerator 2 den Impulsabstand auf 5&nbsp;ms stellen und einschalten. Seine drei Nadeln
+        reizen im gleichen Takt.
+      </p>
+      <ol>
+        <li>
+          „Start“ drücken, nach zwei Schirmbreiten „Pause“. An Oszilloskop 2 die Aktionspotenziale
+          auf dem Schirm zählen.
+        </li>
+        <li>
+          Eine zweite Nadel von Impulsgenerator 2 ins rote Axon setzen, weiterlaufen lassen, zählen.
+        </li>
+        <li>
+          Die dritte Nadel von Impulsgenerator 2 ins lachsfarbene Axon setzen und wieder zählen.
+        </li>
+        <li>Die Nadel aus dem roten Axon ins Medium ziehen und ein letztes Mal zählen.</li>
+      </ol>
+      <ol class="questions">
+        <li>Wie wirkt die Hemmung auf ein erregendes Axon, wie auf zwei?</li>
+        <li>Wozu braucht das Nervensystem hemmende Synapsen?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">gereizte Axone</th>
+              <th scope="col">Aktionspotenziale in 120&nbsp;ms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>grün</td><td>etwa 8</td></tr>
+            <tr><td>grün und rot</td><td>keine</td></tr>
+            <tr><td>grün, lachsfarben und rot</td><td>etwa 11</td></tr>
+            <tr><td>grün und lachsfarben</td><td>etwa 13</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Gegen ein erregendes Axon reicht die Hemmung aus: Die Schwelle wird nicht mehr erreicht.
+          Gegen zwei senkt sie nur die Frequenz. Ob und wie oft die Zelle feuert, hängt also davon
+          ab, welche Signale zusammenkommen. Hemmende Synapsen können Signale abschwächen oder ganz
+          sperren, so wird nicht jede Erregung weitergegeben.
+        </p>
+      </details>
+    </section>
+
+    <section class="task" id="task-9">
+      <h4>Aufgabe 9: Zwei Sorten von Signalen</h4>
+      <p>
+        Worin unterscheiden sich Aktionspotenzial und postsynaptische Potenziale (EPSP und IPSP)?
+        Verglichen werden sollen Höhe, Dauer, Ausbreitung und Schwelle. Die Versuche 5, 11 und 12
+        helfen dabei.
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Aktionspotenzial</th>
+              <th scope="col">EPSP und IPSP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Höhe</th>
+              <td>immer gleich, alles oder nichts</td>
+              <td>abgestuft, je nach Signal</td>
+            </tr>
+            <tr><th scope="row">Dauer</th><td>rund 2&nbsp;ms</td><td>einige 10&nbsp;ms</td></tr>
+            <tr>
+              <th scope="row">Ausbreitung</th>
+              <td>wird ständig erneuert, bleibt gleich hoch</td>
+              <td>wird mit der Entfernung schwächer</td>
+            </tr>
+            <tr><th scope="row">Schwelle</th><td>ja</td><td>nein</td></tr>
+            <tr>
+              <th scope="row">Summation</th>
+              <td>nein, wegen der Refraktärzeit</td>
+              <td>ja, räumlich und zeitlich</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+
+    <h2>Teil 5: Gifte und Medikamente</h2>
+
+    <h3 id="substances">14 Stoffe, die an der Synapse wirken</h3>
+    <p>Viele Gifte und Medikamente greifen an Synapsen mit Acetylcholin an:</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Stoff</th>
+          <th scope="col">Herkunft oder Verwendung</th>
+          <th scope="col">Wirkung an der Synapse</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Curare</td>
+          <td>Pfeilgift aus Süd- und Mittelamerika</td>
+          <td>besetzt die ACh-Rezeptoren, ohne sie zu öffnen</td>
+        </tr>
+        <tr>
+          <td>Botulinumtoxin („Botox“)</td>
+          <td>Gift eines Bakteriums, auch Arzneimittel</td>
+          <td>verhindert, dass das Endknöpfchen ACh freisetzt</td>
+        </tr>
+        <tr>
+          <td>Neostigmin</td>
+          <td>Arzneimittel gegen die Muskelschwäche Myasthenia gravis</td>
+          <td>hemmt die Acetylcholinesterase</td>
+        </tr>
+        <tr>
+          <td>Sarin</td>
+          <td>chemische Waffe, schon in kleinsten Mengen tödlich</td>
+          <td>hemmt die Acetylcholinesterase</td>
+        </tr>
+        <tr>
+          <td>Nikotin</td>
+          <td>Droge aus der Tabakpflanze</td>
+          <td>bindet an einen Teil der ACh-Rezeptoren und öffnet sie wie ACh</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-10">
+      <h4>Aufgabe 10: Welcher Stoff war es?</h4>
+      <p>
+        Die Simulation kennt keine Gifte. Abbildung 6 zeigt, was ein Oszilloskop hinter der Synapse
+        nach einem ankommenden Aktionspotenzial anzeigen würde. Schirm A zeigt die Messung ohne
+        Stoff.
+      </p>
+      <figure>
+      <svg viewBox="0 0 620 132" role="img" aria-label="
+        Vier Schirme. A: EPSP ohne Stoff. B: höher und länger. C: gerade Linie. D: deutlich
+        kleiner.">
+        <g transform="translate(4 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 78 L 28 57 L 32 50 L 36 46 L 40 46 L 44 49 L 48 53 L 52 56
+            L 56 60 L 60 63 L 64 65 L 68 67 L 72 69 L 76 71 L 80 72 L 84 73 L 88 74
+            L 92 75 L 96 76 L 100 76 L 104 77 L 108 77 L 112 78 L 116 78 L 120 79 L 124 79
+            L 128 79 L 132 79 L 136 79 L 140 79
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">A</text>
+        </g>
+        <g transform="translate(161 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 80 L 28 78 L 32 61 L 36 43 L 40 34 L 44 28 L 48 23 L 52 20
+            L 56 19 L 60 18 L 64 19 L 68 20 L 72 22 L 76 25 L 80 29 L 84 32 L 88 35
+            L 92 38 L 96 41 L 100 44 L 104 46 L 108 48 L 112 51 L 116 52 L 120 54 L 124 56
+            L 128 58 L 132 59 L 136 60 L 140 62
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">B</text>
+        </g>
+        <g transform="translate(318 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 H 140
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">C</text>
+        </g>
+        <g transform="translate(475 4)">
+          <rect class="screen" width="140" height="100" />
+          <path class="grid" d="
+            M 20 0 V 100 M 40 0 V 100 M 60 0 V 100 M 80 0 V 100 M 100 0 V 100
+            M 120 0 V 100 M 0 20 H 140 M 0 40 H 140 M 0 60 H 140 M 0 80 H 140
+          " />
+          <path class="trace" d="
+            M 0 80 L 20 80 L 24 79 L 28 73 L 32 70 L 36 69 L 40 69 L 44 70 L 48 71 L 52 72
+            L 56 73 L 60 74 L 64 75 L 68 76 L 72 76 L 76 77 L 80 77 L 84 78 L 88 78
+            L 92 78 L 96 79 L 100 79 L 104 79 L 108 79 L 112 79 L 116 79 L 120 80 L 124 80
+            L 128 80 L 132 80 L 136 80 L 140 80
+          " />
+          <text x="70" y="121" text-anchor="middle" class="letter">D</text>
+        </g>
+      </svg>
+        <figcaption>
+          Abbildung 6: Postsynaptische Potenziale ohne Stoff (A) und mit drei verschiedenen Stoffen
+          (B bis D). Alle Schirme sind gleich eingestellt.
+        </figcaption>
+      </figure>
+      <ol class="questions">
+        <li>
+          Welche Kurve passt zu Botulinumtoxin, welche zu Neostigmin, welche zu Curare in geringer
+          Menge?
+        </li>
+        <li>
+          Curare schwächt das Signal, Sarin verlängert es. Warum können trotzdem beide zum Ersticken
+          führen?
+        </li>
+        <li>Was wäre mit Nikotin zu messen, auch wenn kein Aktionspotenzial ankommt?</li>
+      </ol>
+      <details>
+        <summary>Lösung</summary>
+        <ol class="questions">
+          <li>
+            Botulinumtoxin: C, ohne ACh gibt es keine Antwort. Neostigmin: B, ACh wird langsamer
+            abgebaut und wirkt stärker und länger. Curare in geringer Menge: D, ein Teil der
+            Rezeptoren ist besetzt. Bei viel Curare bliebe die Kurve wie in C flach.
+          </li>
+          <li>
+            Beide stören die Synapsen der Atemmuskeln. Bei Curare kommt kein Signal mehr an, bei
+            Sarin hört es nicht mehr auf. In beiden Fällen lassen sich die Muskeln nicht mehr
+            steuern.
+          </li>
+          <li>Eine Depolarisation wie bei einem EPSP, denn Nikotin öffnet die Kanäle selbst.</li>
+        </ol>
+      </details>
+    </section>
+    <section class="task" id="task-11">
+      <h4>Aufgabe 11: Ein Gegenmittel</h4>
+      <p>
+        Nach einer Operation kann Neostigmin die Wirkung von Curare-ähnlichen Mitteln aufheben.
+        Warum hilft ein Stoff, der an einer ganz anderen Stelle angreift?
+      </p>
+      <details>
+        <summary>Lösung</summary>
+        <p>
+          Curare und ACh konkurrieren um dieselben Rezeptoren. Hemmt Neostigmin den Abbau, sammelt
+          sich mehr ACh im Spalt. Es besetzt die freien Rezeptoren häufiger, und das
+          Endplattenpotenzial erreicht wieder die Schwelle.
+        </p>
+      </details>
+    </section>
+
+
+    <h2>Teil 6: Sinneszellen, Hormone und Lernen <span class="level">erhöhtes Niveau</span></h2>
+
+    <h3 id="receptor-potential">15 Das Rezeptorpotenzial</h3>
+    <p>
+      Sinneszellen übersetzen Reize wie Druck oder Duftstoffe in eine Änderung ihres
+      Membranpotenzials. Diese Änderung heißt <strong>Rezeptorpotenzial</strong>. Im Versuch spielt
+      der oberste Dendrit der gelben Zelle die Endigung, die den Reiz aufnimmt. Der Reiz kommt vom
+      Impulsgenerator: Lange Impulse mit kurzer Pause wirken wie ein Dauerreiz, die Spannung steht
+      für seine Stärke.
+    </p>
+    <section class="experiment" id="experiment-18">
+      <h4>Versuch 18: Vom Reiz zur Frequenz</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Impulsgenerator 1 in die Spitze des
+        obersten gelben Dendriten setzen, rechts über dem Zellkörper. Die Nadel von Oszilloskop 1
+        knapp darunter in denselben Dendriten setzen. An Impulsgenerator 1 Impulslänge 10&nbsp;ms
+        und Impulsabstand 1&nbsp;ms einstellen. Zeitlupe 100×, die Zeit stellt sich dabei von selbst
+        auf 20&nbsp;ms/Div.
+      </p>
+      <ol>
+        <li>
+          Spannung auf 5&nbsp;mV stellen, Impulsgenerator 1 einschalten, „Start“ drücken. Nach einer
+          Schirmbreite „Pause“ drücken. An Oszilloskop 1 den höchsten Wert ablesen, an Oszilloskop 3
+          die Aktionspotenziale zählen.
+        </li>
+        <li>„Stop“ drücken und mit 10, 20, 30, 50 und 100&nbsp;mV wiederholen.</li>
+      </ol>
+      <ol class="questions">
+        <li>Wie ändert sich das Rezeptorpotenzial bei 5, 10 und 20&nbsp;mV?</li>
+        <li>Was ändert sich an Oszilloskop 3, wenn der Reiz noch stärker wird?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Reiz</th>
+              <th scope="col">höchster Wert an Oszilloskop 1</th>
+              <th scope="col">Aktionspotenziale in 240&nbsp;ms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>5&nbsp;mV</td><td>−65&nbsp;mV</td><td>keine</td></tr>
+            <tr><td>10&nbsp;mV</td><td>−60&nbsp;mV</td><td>keine</td></tr>
+            <tr><td>20&nbsp;mV</td><td>−52&nbsp;mV</td><td>keine</td></tr>
+            <tr><td>30&nbsp;mV</td><td>Aktionspotenziale</td><td>etwa 11</td></tr>
+            <tr><td>50&nbsp;mV</td><td>Aktionspotenziale</td><td>etwa 17</td></tr>
+            <tr><td>100&nbsp;mV</td><td>Aktionspotenziale</td><td>etwa 25</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Die Werte hängen stark davon ab, wie weit außen die Nadel sitzt. Näher am Zellkörper
+          beginnen die Aktionspotenziale schon bei schwächeren Reizen.
+        </p>
+        <p class="key">
+          Das Rezeptorpotenzial ist abgestuft: je stärker der Reiz, desto höher. Erreicht es am
+          Axonhügel die Schwelle, entstehen Aktionspotenziale. Ihre <strong>Frequenz</strong> steigt
+          mit der Reizstärke.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="sensory-cells">16 Primäre und sekundäre Sinneszellen</h3>
+    <figure>
+      <svg viewBox="0 0 620 262" role="img" aria-label="
+        Oben eine primäre Sinneszelle mit eigenem Axon, unten eine sekundäre Sinneszelle ohne
+        Axon, die über eine Synapse eine Nervenzelle erregt.">
+        <text x="160" y="20" text-anchor="middle" class="letter">primäre Sinneszelle</text>
+        <path class="arrow" d="M 20 62 H 66 M 55 54 L 68 62 L 55 70" />
+        <text x="42" y="46" text-anchor="middle">Reiz</text>
+        <path class="nerve" d="M 82 50 H 100 M 78 62 H 100 M 82 74 H 100" />
+        <path class="nerve-cell" d="M 98 48 C 115 48, 125 54, 138 52 C 150 34, 182 34, 192 56
+          H 520 C 530 46, 546 50, 546 62 C 546 74, 530 78, 520 68 H 192
+          C 182 90, 150 90, 138 72 C 125 70, 115 76, 98 76 Z" />
+        <circle class="nucleus" cx="165" cy="62" r="10" />
+        <text x="120" y="112" text-anchor="middle">Rezeptorpotenzial</text>
+        <text x="370" y="96" text-anchor="middle">Aktionspotenziale</text>
+        <text x="370" y="44" text-anchor="middle">Axon</text>
+        <text x="120" y="150" text-anchor="middle" class="letter">sekundäre Sinneszelle</text>
+        <path class="arrow" d="M 20 194 H 66 M 55 186 L 68 194 L 55 202" />
+        <text x="42" y="178" text-anchor="middle">Reiz</text>
+        <path class="nerve" d="M 82 182 H 100 M 78 194 H 100 M 82 206 H 100" />
+        <rect class="sensory-cell" x="98" y="168" width="84" height="52" rx="16" />
+        <circle class="nucleus" cx="135" cy="194" r="10" />
+        <path class="nerve-cell" d="M 194 182 C 215 184, 225 188, 252 186 C 264 168, 296 168, 306 188
+          H 520 C 530 178, 546 182, 546 194 C 546 206, 530 210, 520 200 H 306
+          C 296 222, 264 222, 252 202 C 225 200, 215 204, 194 206 Z" />
+        <circle class="nucleus" cx="279" cy="194" r="10" />
+        <text x="188" y="242" text-anchor="middle">Synapse</text>
+        <path class="leader" d="M 188 228 V 212" />
+        <text x="90" y="242" text-anchor="middle">Rezeptorpotenzial</text>
+        <text x="420" y="228" text-anchor="middle">Aktionspotenziale</text>
+        <text x="420" y="176" text-anchor="middle">Nervenzelle</text>
+      </svg>
+      <figcaption>Abbildung 7: Zwei Arten von Sinneszellen, schematisch.</figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">primäre Sinneszelle</th>
+          <th scope="col">sekundäre Sinneszelle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Bau</th><td>Nervenzelle mit eigenem Axon</td><td>kein Axon</td></tr>
+        <tr>
+          <th scope="row">bildet</th>
+          <td>Rezeptorpotenzial und Aktionspotenziale</td>
+          <td>nur ein Rezeptorpotenzial</td>
+        </tr>
+        <tr>
+          <th scope="row">gibt das Signal weiter</th>
+          <td>über das eigene Axon</td>
+          <td>
+            über eine Synapse: Je nach Reiz setzt sie mehr oder weniger Transmitter frei, erst die
+            nächste Nervenzelle bildet Aktionspotenziale.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Beispiele</th>
+          <td>Riechzellen der Nase, Tastsinneszellen der Haut</td>
+          <td>Geschmackszellen der Zunge, Haarzellen im Innenohr</td>
+        </tr>
+      </tbody>
+    </table>
+    <section class="task" id="task-12">
+      <h4>Aufgabe 12: Versuch 18 einordnen</h4>
+      <ol class="questions">
+        <li>Welche Art von Sinneszelle stellt Versuch 18 nach? Woran ist das zu erkennen?</li>
+        <li>Wo entsteht beim Schmecken das erste Aktionspotenzial?</li>
+      </ol>
+      <details>
+        <summary>Lösung</summary>
+        <ol class="questions">
+          <li>
+            Eine primäre: Dieselbe Zelle nimmt den Reiz auf und bildet in ihrem eigenen Axon
+            Aktionspotenziale.
+          </li>
+          <li>
+            In der Nervenzelle hinter der Synapse. Die Geschmackszelle selbst gibt nur Transmitter
+            ab.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="hormones">17 Hormone</h3>
+    <p>
+      Nervenzellen geben ihren Transmitter an einer Synapse ab. Hormondrüsen geben ihre Botenstoffe,
+      die <strong>Hormone</strong>, ins Blut ab. Hormone erreichen so den ganzen Körper, wirken aber
+      nur auf <strong>Zielzellen</strong> mit passenden Rezeptoren. Das ist meist langsamer als die
+      Erregung über Nerven. Es gibt zwei Wege in die Zielzelle:
+    </p>
+    <ul>
+      <li>
+        <strong>Wasserlösliche Hormone</strong> wie Adrenalin kommen nicht durch die Membran. Sie
+        binden außen an einen Rezeptor. In der Zelle gibt ein zweiter Botenstoff das Signal weiter,
+        oft cAMP, und aktiviert Enzyme.
+      </li>
+      <li>
+        <strong>Steroidhormone</strong> wie Cortisol durchqueren die Membran und binden im Inneren
+        an ihren Rezeptor. Gemeinsam steuern sie, welche Gene abgelesen werden.
+      </li>
+    </ul>
+    <p>
+      Hormone und Nervensystem arbeiten zusammen. Bei Stress nutzt der Hypothalamus, ein Teil des
+      Gehirns, beide Wege:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">schnell, über Nerven</th>
+          <th scope="col">langsam, über Hormone</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Der Hypothalamus erregt über das Rückenmark Nervenzellen des Sympathikus.</td>
+          <td>Der Hypothalamus gibt das Hormon CRH ab.</td>
+        </tr>
+        <tr>
+          <td>Sie setzen am Nebennierenmark Acetylcholin frei.</td>
+          <td>Daraufhin gibt die Hypophyse das Hormon ACTH ins Blut ab.</td>
+        </tr>
+        <tr>
+          <td>Das Nebennierenmark gibt Adrenalin und Noradrenalin ins Blut ab.</td>
+          <td>Daraufhin gibt die Nebennierenrinde Cortisol ins Blut ab.</td>
+        </tr>
+        <tr>
+          <td>Herzschlag, Blutdruck und Blutzucker steigen rasch.</td>
+          <td>
+            Bei längerem Stress werden Speicherstoffe abgebaut, das Immunsystem wird gedämpft.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Viel Cortisol im Blut bremst Hypothalamus und Hypophyse: Das ist eine <strong>negative
+      Rückkopplung</strong>.
+    </p>
+    <section class="task" id="task-13">
+      <h4>Aufgabe 13: Nerven und Hormone</h4>
+      <ol class="questions">
+        <li>An welcher Stelle wird aus dem Signal einer Nervenzelle ein Hormon im Blut?</li>
+        <li>
+          Warum wirkt Adrenalin auf viele Organe zugleich, ein Transmitter nur auf eine Zelle?
+        </li>
+        <li>Wie kann Adrenalin in einer Zelle Enzyme aktivieren, obwohl es draußen bleibt?</li>
+        <li>Was würde mit dem Cortisolspiegel geschehen, wenn die Rückkopplung ausfiele?</li>
+      </ol>
+      <details>
+        <summary>Lösung</summary>
+        <ol class="questions">
+          <li>
+            Im Nebennierenmark: Dort löst Acetylcholin aus Nervenzellen die Abgabe von Adrenalin
+            aus, wieder an einer Synapse wie in Teil 3. Auch der Hypothalamus ist eine solche
+            Stelle, er gibt CRH ab.
+          </li>
+          <li>
+            Adrenalin kommt mit dem Blut überallhin, und viele Organe haben passende Rezeptoren. Ein
+            Transmitter gelangt nur über den schmalen synaptischen Spalt zur Nachbarzelle.
+          </li>
+          <li>
+            Es bindet an einen Rezeptor in der Membran. Dieser löst innen die Bildung eines zweiten
+            Botenstoffs wie cAMP aus, und der aktiviert Enzyme.
+          </li>
+          <li>
+            Er würde immer weiter steigen, denn CRH und ACTH würden trotz viel Cortisol nicht
+            gebremst.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="learning">18 Lernen an der Synapse</h3>
+    <section class="experiment" id="experiment-19">
+      <h4>Versuch 19: Lernt die Simulation?</h4>
+      <p>
+        <strong>Aufbau:</strong> Zurücksetzen. Die Nadel von Oszilloskop 1 in den gelben Dendriten
+        unter dem grünen Endknöpfchen setzen. Dort Mitte −60&nbsp;mV und Spannung 2&nbsp;mV/Div
+        einstellen. Zeitlupe 100×, dann Zeit 5&nbsp;ms/Div. An Impulsgenerator 2 den Impulsabstand
+        auf 5&nbsp;ms stellen.
+      </p>
+      <ol>
+        <li>„Start“ drücken, den Einzelimpuls drücken und die Höhe des EPSP messen.</li>
+        <li>Impulsgenerator 2 etwa 200&nbsp;ms lang einschalten und wieder ausschalten.</li>
+        <li>
+          Zwei Schirmbreiten warten, noch einmal den Einzelimpuls drücken und das EPSP messen.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>Hat sich das EPSP durch die vielen Signale verändert?</li>
+      </ol>
+      <details>
+        <summary>Auswertung</summary>
+        <p>
+          Nein, vorher und nachher sind es etwa 12&nbsp;mV. Die Synapsen der Simulation lernen
+          nicht.
+        </p>
+      </details>
+    </section>
+    <p>
+      In echten Nervenzellen kann eine Synapse nach vielen rasch aufeinander folgenden Signalen für
+      Stunden, Tage oder länger stärker werden: <strong>Langzeitpotenzierung (LTP)</strong>. Gut
+      untersucht ist sie im Hippocampus, einem Teil des Gehirns, der für das Gedächtnis wichtig ist.
+      Der Transmitter ist dort Glutamat. Er bindet an zwei Arten von Rezeptoren:
+    </p>
+    <ol>
+      <li>
+        <strong>AMPA-Rezeptoren</strong> lassen Na⁺ ein, es entsteht ein EPSP.
+        <strong>NMDA-Rezeptoren</strong> bleiben zunächst durch Mg²⁺ verstopft.
+      </li>
+      <li>
+        Bei vielen Signalen in kurzer Folge wird die Membran stark depolarisiert. Mg²⁺ löst sich,
+        und durch die NMDA-Rezeptoren strömt Ca²⁺ ein.
+      </li>
+      <li>
+        Ca²⁺ bewirkt, dass mehr AMPA-Rezeptoren in die Membran eingebaut werden. Dieselbe Menge
+        Glutamat löst nun ein größeres EPSP aus.
+      </li>
+      <li>
+        Damit die Verstärkung tagelang anhält, bildet die Zelle neue Proteine. Auch neue Synapsen
+        entstehen.
+      </li>
+    </ol>
+    <p>
+      Wird eine Synapse nur schwach genutzt, kann sie auch schwächer werden. Solche Änderungen der
+      Synapsenstärke gelten als Grundlage von Lernen und Gedächtnis.
+    </p>
+    <section class="task" id="task-14">
+      <h4>Aufgabe 14: Eine lernende Synapse</h4>
+      <ol class="questions">
+        <li>Was wäre in Versuch 19 an einer Synapse zu messen, die LTP zeigt?</li>
+        <li>
+          Was könnte sich dadurch in Versuch 14 ändern, wo das grüne Axon allein kein
+          Aktionspotenzial auslöst?
+        </li>
+        <li>Warum kommt es auf die zeitliche Summation an, damit LTP entsteht?</li>
+      </ol>
+      <details>
+        <summary>Lösung</summary>
+        <ol class="questions">
+          <li>Das EPSP wäre nach der Impulsfolge höher als vorher, auch noch Stunden später.</li>
+          <li>
+            Mit einem größeren EPSP könnte das grüne Axon auch allein die Schwelle erreichen. Ein
+            Signal, das vorher nichts auslöste, käme nun durch.
+          </li>
+          <li>
+            Nur wenn sich viele EPSP addieren, wird die Membran so stark depolarisiert, dass Mg²⁺
+            die NMDA-Rezeptoren freigibt.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+    <h3 id="limits">19 Grenzen des Modells</h3>
+    <p>
+      Eine Simulation lässt immer etwas weg. Was hier vereinfacht ist, steht auf der Seite
+      <a href="../about/de.html">Hintergrund</a> unter „Vereinfachungen“.
+    </p>
+    <section class="task" id="task-15">
+      <h4>Aufgabe 15: Modell und Wirklichkeit</h4>
+      <ol class="questions">
+        <li>
+          Was aus den Versuchen ginge an einer echten Nervenzelle nicht? Drei Beispiele nennen.
+        </li>
+        <li>Welche Vorteile hat die Simulation gegenüber einem echten Versuch?</li>
+      </ol>
+      <details>
+        <summary>Lösung</summary>
+        <ol class="questions">
+          <li>
+            Zum Beispiel: die Myelinscheide per Haken an- und abschalten; die Zeit anhalten oder die
+            Zelle zurücksetzen; die Zelle beliebig oft reizen, ohne dass sie sich verändert.
+          </li>
+          <li>
+            Zum Beispiel: Vorgänge von wenigen Millisekunden sind in Zeitlupe zu sehen; jeder
+            Versuch lässt sich genau wiederholen; es ist immer nur das anders, was verstellt wurde;
+            es werden keine Tiere gebraucht.
+          </li>
+        </ol>
+      </details>
+    </section>
+
+
+    <h2>Quellen</h2>
+    <p>
+      Die Messwerte stammen aus der Simulation. Die Einteilung in grundlegendes und erhöhtes Niveau
+      folgt dem hessischen Kerncurriculum.
+    </p>
+    <ul>
+      <li>
+        Hessisches Ministerium für Kultus, Bildung und Chancen: Kerncurriculum gymnasiale Oberstufe,
+        Biologie, Ausgabe 2024, Themenfeld Q2.3 „Neurobiologie“.
+        <a href="https://kultus.hessen.de/sites/kultus.hessen.de/files/2025-10/kerncurriculum_gymnasiale_oberstufe-biologie.pdf">PDF</a>
+      </li>
+      <li>
+        OpenStax: Biology 2e (englisch).
+        <a href="https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells">35.1</a>
+        Bau der Nervenzelle,
+        <a href="https://openstax.org/books/biology-2e/pages/35-2-how-neurons-communicate">35.2</a>
+        Ionenverteilung, Aktionspotenzial, Synapse, LTP,
+        <a href="https://openstax.org/books/biology-2e/pages/36-1-sensory-processes">36.1</a>
+        Rezeptorpotenzial
+      </li>
+      <li>
+        OpenStax: Anatomy and Physiology 2e (englisch).
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle">10.2</a>
+        motorische Endplatte,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">12.4</a>
+        Messung des Membranpotenzials, Aktionspotenzial,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">12.5</a>
+        Synapse und Summation,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception">14.1</a>
+        Sinneszellen,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system">17.1</a>
+        und
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones">17.2</a>
+        Hormone,
+        <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/17-6-the-adrenal-glands">17.6</a>
+        Nebenniere und Stress
+      </li>
+      <li>
+        OpenStax: Introduction to Behavioral Neuroscience (englisch).
+        <a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/18-4-synaptic-mechanisms-of-long-term-memory">18.4</a>
+        Langzeitpotenzierung
+      </li>
+      <li>
+        J. H. Byrne: Neuroscience Online, UTHealth Houston (englisch).
+        <a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter01.html">Kapitel 1</a> Messung mit
+        Mikroelektroden, <a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter04.html">Kapitel
+        4</a> Endplattenpotenzial, Curare und Neostigmin
+      </li>
+      <li>
+        Wikipedia (englisch): <a href="https://en.wikipedia.org/wiki/Resting_potential">Resting
+        potential</a>, <a href="https://en.wikipedia.org/wiki/Chemical_synapse">Chemical
+        synapse</a>, <a href="https://en.wikipedia.org/wiki/Acetylcholine">Acetylcholine</a>,
+        <a href="https://en.wikipedia.org/wiki/Nicotinic_acetylcholine_receptor">Nicotinic
+        acetylcholine receptor</a>, <a href="https://en.wikipedia.org/wiki/Curare">Curare</a>,
+        <a href="https://en.wikipedia.org/wiki/Acetylcholinesterase_inhibitor">Acetylcholinesterase
+        inhibitor</a>, <a href="https://en.wikipedia.org/wiki/Botulinum_toxin">Botulinum toxin</a>,
+        <a href="https://en.wikipedia.org/wiki/Sarin">Sarin</a>,
+        <a href="https://en.wikipedia.org/wiki/Chromaffin_cell">Chromaffin cell</a>
+      </li>
+      <li>
+        Wikipedia: <a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische
+        Endplatte</a>, auch Abbau von ACh und Aufnahme von Cholin;
+        <a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>, primäre und sekundäre
+        Sinneszellen
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../about/de.html">Hintergrund</a>
+      &middot; <a href="../legal/impressum.html">Impressum</a>
+      &middot; <a href="../legal/privacy.html">Datenschutz</a>
+    </footer>
+
+  </main>
+</body>
+</html>
