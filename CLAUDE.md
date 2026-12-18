@@ -91,7 +91,8 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
 - Each pulse generator has three needles; two of them are initially in the medium near
   the ground. All needles can be moved freely in the picture; their tilt stays the same.
 - The control box is not a device: no fill, only a thin frame. Play, pause, stop at the
-  bottom right, followed after a small gap by "Reset". Time in the format `h:mm:ss ms`.
+  bottom right, followed after a small gap by the snowflake (all needles to the ground) and
+  "Reset". Time in the format `h:mm:ss ms`.
   Slow motion up to 10000×, 1000× at the start. Below it the language choice as a
   drop-down list (each language in its own name; more languages may follow), then the
   checkboxes in two columns, without headings: "Labels" (all of them) and "Voltage in
@@ -99,6 +100,9 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
   width "Same time on all oscilloscopes".
 - "Reset" asks inside the picture (group `confirm`, not `confirm()`: Chrome blocks that
   under `file://`) and then sets everything back to the start; only the language stays.
+- The snowflake puts all needles to their places in the medium near the ground
+  (`data-park`): at once if every needle is still in its initial position or already
+  there, otherwise only after the same dialog with its own question.
 - Generator: bottom left the single pulse (lightning, blue for 200 ms when fired), on the
   right on/off for the pulse train (blue when on, off at the start). While the generator
   is on, the pulse icon at the top lights up (CSS `:has()`).
@@ -166,8 +170,8 @@ ID patterns (n = device number, k = generator 1 or 2):
   `needle_oscilloscope_n`; each cable is named `cable_` instead of `needle_`
 - `label_...`: one group per label, holding all of its lines
 - `toggle_labels` (all labels), `toggle_voltage_colors`, `toggle_myelin_sheath`,
-  `toggle_scrolling`, `toggle_same_time`, `reset`, `confirm` with `confirm_yes` and
-  `confirm_no`
+  `toggle_scrolling`, `toggle_same_time`, `park` (the snowflake), `reset`, `confirm` with
+  `confirm_yes` and `confirm_no`
 - `language_choice` (the field, text `language_current`) and `language_list` (the open
   list, one `.language` per language)
 
@@ -186,6 +190,8 @@ ID patterns (n = device number, k = generator 1 or 2):
 - `playback('stop')` sets `time` to 0 and calls `restartSimulation()`: cell at rest,
   single pulses forgotten, pulse trains that are on begin again at 0.
 - `resetAll()` uses the initial state from the SVG (`initial`). Add new controls there.
+- The dialog `confirm` asks the questions in `QUESTIONS` (reset, park) and sets its texts
+  when it opens; `parkNeedles()` puts the needles to `needle.park`.
 - On/off of the generators is the `aria-pressed` of `generator_n_power`.
 - Oscilloscopes: `recordStep()` writes the voltage at each oscilloscope needle and the
   pulses into two rings: every step for the last 240 ms (`steps`), and blocks of 20 steps
@@ -257,6 +263,10 @@ turquoise 530 621, 538 700 and 569 736.
 | Oscilloscope 2 | 850 517 | axon hillock |
 | Oscilloscope 3 | 1405 499 | 3rd node of Ranvier |
 | Oscilloscope 4 | 1880 290 | `dendrite_top` of the postsynaptic cell |
+
+**Places near the ground** (`data-park`, the snowflake): generator 1: 150 175, 225 140,
+280 160; generator 2: 360 165, 480 145, 528 160; oscilloscopes 1 to 4: 620 165, 980 160,
+1330 160, 1760 170. They touch no cell and cover no label.
 
 Moving a needle: `translate(x y)` is the tip, `rotate()` the tilt; the needle is 140
 units long. The cable must keep the form `M socket C point 1, point 2, handle end`:
@@ -354,7 +364,8 @@ The line length counts bytes: a Chinese character counts three times.
 Then test in the browser, **by double-click and via a web server**
 (`python3 -m http.server`): controls, single pulse (with key F the excitation runs along
 the axon), on/off, pulse buttons, oscilloscope traces, play/pause/stop, reset with
-confirmation (also Escape), slow motion (the time per division follows, the screens
+confirmation (also Escape), the snowflake (at once, or with the question after moving a
+needle), slow motion (the time per division follows, the screens
 start anew), "Center" (the line of 0 mV moves), the checkboxes (myelin: oscilloscopes 2
 and 3 closer together in time; scrolling picture or beam; voltage in color; same time: all
 four follow),

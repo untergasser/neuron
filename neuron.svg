@@ -29,14 +29,15 @@
     control_box                    clock, slow_motion, language_choice,
                                    toggle_labels, toggle_voltage_colors,
                                    toggle_myelin_sheath, toggle_scrolling,
-                                   toggle_same_time, playback, reset,
+                                   toggle_same_time, playback, park, reset,
                                    language_list (open while choosing)
     needles                        needle_generator_1, needle_generator_1_b,
                                    needle_generator_1_c, ..., needle_oscilloscope_4
     cables                         cables_ground, cables_needles, plugs
     model                          center lines for the simulation, invisible
     model_points                   points of the model, drawn by the script (key P)
-    confirm                        confirmation before resetting, hidden at first
+    confirm                        question before resetting or before moving all
+                                   electrodes to the ground, hidden at first
 
   COORDINATES
     x from 0 (left) to 2236, y from -620 (top) to 976.
@@ -350,6 +351,13 @@
       stroke-width: 3.5;
       stroke-linecap: round;
     }
+    .symbol .snowflake {              /* all electrodes to the ground */
+      fill: none;
+      stroke: #2f6690;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     .checkbox text {
       font-size: 20px;
     }
@@ -391,6 +399,7 @@
     .language[aria-selected="false"]:hover rect,
     .symbol[aria-pressed="false"]:hover rect,
     #reset:hover rect,
+    #park:hover rect,
     .answer:hover rect,
     .checkbox:hover .box {
       fill: #dcebf5;
@@ -2047,19 +2056,32 @@
     <g id="playback" role="group" aria-label="Playback">
       <g class="symbol" role="button" tabindex="0" data-state="play"
          aria-pressed="false" aria-label="Start">
-        <rect x="156" y="468" width="58" height="52" rx="8" />
-        <path d="M 175 480 v 28 l 24 -14 Z" />
+        <rect x="86" y="468" width="58" height="52" rx="8" />
+        <path d="M 105 480 v 28 l 24 -14 Z" />
       </g>
       <g class="symbol" role="button" tabindex="0" data-state="pause"
          aria-pressed="false" aria-label="Pause">
-        <rect x="226" y="468" width="58" height="52" rx="8" />
-        <path d="M 243 481 h 8 v 26 h -8 Z M 259 481 h 8 v 26 h -8 Z" />
+        <rect x="156" y="468" width="58" height="52" rx="8" />
+        <path d="M 173 481 h 8 v 26 h -8 Z M 189 481 h 8 v 26 h -8 Z" />
       </g>
       <g class="symbol" role="button" tabindex="0" data-state="stop"
          aria-pressed="true" aria-label="Stop, reset to zero">
-        <rect x="296" y="468" width="58" height="52" rx="8" />
-        <path d="M 313 482 h 24 v 24 h -24 Z" />
+        <rect x="226" y="468" width="58" height="52" rx="8" />
+        <path d="M 243 482 h 24 v 24 h -24 Z" />
       </g>
+    </g>
+
+    <!-- All electrodes into the medium near the ground (data-park of each needle); asks
+         first (group "confirm") if an electrode was moved elsewhere -->
+    <g id="park" class="symbol" role="button" tabindex="0"
+       aria-label="Move all electrodes to the ground">
+      <rect x="308" y="468" width="58" height="52" rx="8" />
+      <path class="snowflake" d="
+        M 337 477 L 337 511 M 351.7 485.5 L 322.3 502.5 M 322.3 485.5 L 351.7 502.5
+        M 332.8 480.3 L 337 484.5 L 341.2 480.3 M 346.8 483.5 L 345.2 489.2 L 351 490.8
+        M 351 497.2 L 345.2 498.8 L 346.8 504.5 M 341.2 507.7 L 337 503.5 L 332.8 507.7
+        M 327.2 504.5 L 328.8 498.8 L 323 497.2 M 323 490.8 L 328.8 489.2 L 327.2 483.5
+      " />
     </g>
 
     <!-- Reset everything, after confirmation (group "confirm") -->
@@ -2106,12 +2128,15 @@
 
   <!-- ===== Needles: translate = position of the tip, rotate = tilt =====
        This is the initial position; in the browser all needles can be moved.
+       data-park: position of the tip after the button with the snowflake, in the medium
+       near the ground.
        From the end of the handle to the tip it is 140 units. -->
   <g id="needles" inkscape:groupmode="layer" inkscape:label="Needles">
 
     <!-- Pulse generator 1: bottom axon (three synapses) -->
     <g id="needle_generator_1" class="needle" transform="translate(205 768) rotate(-25)"
-       tabindex="0" aria-label="Electrode 1: Pulse generator 1">
+       data-park="150 175" tabindex="0"
+       aria-label="Electrode 1: Pulse generator 1">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
@@ -2120,14 +2145,16 @@
 
     <!-- Pulse generator 1: two more needles in the medium near the ground -->
     <g id="needle_generator_1_b" class="needle" transform="translate(225 140) rotate(-10)"
-       tabindex="0" aria-label="Electrode 2: Pulse generator 1">
+       data-park="225 140" tabindex="0"
+       aria-label="Electrode 2: Pulse generator 1">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
             fill="#d64545" />
     </g>
     <g id="needle_generator_1_c" class="needle" transform="translate(280 160) rotate(-10)"
-       tabindex="0" aria-label="Electrode 3: Pulse generator 1">
+       data-park="280 160" tabindex="0"
+       aria-label="Electrode 3: Pulse generator 1">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
@@ -2136,7 +2163,8 @@
 
     <!-- Pulse generator 2: top axon -->
     <g id="needle_generator_2" class="needle" transform="translate(350 230) rotate(25)"
-       tabindex="0" aria-label="Electrode 1: Pulse generator 2">
+       data-park="360 165" tabindex="0"
+       aria-label="Electrode 1: Pulse generator 2">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
@@ -2145,14 +2173,16 @@
 
     <!-- Pulse generator 2: two more needles in the medium near the ground -->
     <g id="needle_generator_2_b" class="needle" transform="translate(480 145) rotate(-10)"
-       tabindex="0" aria-label="Electrode 2: Pulse generator 2">
+       data-park="480 145" tabindex="0"
+       aria-label="Electrode 2: Pulse generator 2">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
             fill="#c2419b" />
     </g>
     <g id="needle_generator_2_c" class="needle" transform="translate(528 160) rotate(-10)"
-       tabindex="0" aria-label="Electrode 3: Pulse generator 2">
+       data-park="528 160" tabindex="0"
+       aria-label="Electrode 3: Pulse generator 2">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
@@ -2161,7 +2191,8 @@
 
     <!-- Oscilloscope 1: middle dendrite on the left -->
     <g id="needle_oscilloscope_1" class="needle" transform="translate(550 490) rotate(3)"
-       tabindex="0" aria-label="Electrode: Oscilloscope 1">
+       data-park="620 165" tabindex="0"
+       aria-label="Electrode: Oscilloscope 1">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
@@ -2170,7 +2201,8 @@
 
     <!-- Oscilloscope 2: axon hillock -->
     <g id="needle_oscilloscope_2" class="needle" transform="translate(850 517) rotate(15)"
-       tabindex="0" aria-label="Electrode: Oscilloscope 2">
+       data-park="980 160" tabindex="0"
+       aria-label="Electrode: Oscilloscope 2">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
@@ -2179,7 +2211,8 @@
 
     <!-- Oscilloscope 3: third node of Ranvier -->
     <g id="needle_oscilloscope_3" class="needle" transform="translate(1405 499) rotate(-5)"
-       tabindex="0" aria-label="Electrode: Oscilloscope 3">
+       data-park="1330 160" tabindex="0"
+       aria-label="Electrode: Oscilloscope 3">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
@@ -2188,7 +2221,8 @@
 
     <!-- Oscilloscope 4: postsynaptic dendrite -->
     <g id="needle_oscilloscope_4" class="needle" transform="translate(1880 290) rotate(-10)"
-       tabindex="0" aria-label="Electrode: Oscilloscope 4">
+       data-park="1760 170" tabindex="0"
+       aria-label="Electrode: Oscilloscope 4">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
       <rect class="handle" x="-8" y="-140" width="16" height="52" rx="5"
@@ -3072,20 +3106,42 @@
 
       const confirmIsOpen = () => confirmDialog.getAttribute('display') !== 'none';
 
-      function openConfirm() {
+      // The questions of the dialog: English texts, shown translated, and what "yes" does
+      const QUESTIONS = {
+        reset: {
+          question: 'Reset everything?',
+          text: 'Settings, electrodes and clock return to the start.',
+          yes: 'Reset',
+          action: () => resetAll(),
+        },
+        park: {
+          question: 'Move all electrodes to the ground?',
+          text: 'Electrodes that were moved lose their place.',
+          yes: 'Move',
+          action: () => parkNeedles(),
+        },
+      };
+      let question = QUESTIONS.reset;   // the one being asked
+
+      function openConfirm(name) {
+        question = QUESTIONS[name];
         previousFocus = document.activeElement;
+        byId('confirm_question').textContent = translate(question.question);
+        byId('confirm_text').textContent = translate(question.text);
+        byId('confirm_yes').querySelector('text').textContent = translate(question.yes);
+        byId('confirm_no').querySelector('text').textContent = translate('Cancel');
         showGroup('confirm', true);
         confirmDialog.querySelectorAll('[data-max-width]').forEach(fitText);
         byId('confirm_no').focus();
       }
 
-      function closeConfirm(reset) {
+      function closeConfirm(yes) {
         showGroup('confirm', false);
-        if (reset) resetAll();
+        if (yes) question.action();
         if (previousFocus) previousFocus.focus();
       }
 
-      makeOperable('#reset', openConfirm);
+      makeOperable('#reset', () => openConfirm('reset'));
       makeOperable('#confirm_yes', () => closeConfirm(true));
       makeOperable('#confirm_no', () => closeConfirm(false));
       confirmDialog.querySelector('.backdrop')
@@ -3105,6 +3161,35 @@
           } else {
             yes.focus();
           }
+        }
+      });
+
+
+      // ----- Control box: all electrodes to the ground -----
+
+      // Each needle has a place in the medium near the ground, from data-park in the drawing
+      needles.forEach((needle) => {
+        const [x, y] = numbersIn(needle.element, 'data-park');
+        needle.park = { x, y };
+      });
+
+      const isAt = (needle, place) => Math.hypot(needle.x - place.x, needle.y - place.y) < 0.5;
+
+      /** Puts all needles to their places near the ground: they touch no cell there. */
+      function parkNeedles() {
+        needles.forEach((needle) => placeNeedle(needle, needle.park.x, needle.park.y));
+      }
+
+      // At once if every needle is still in its initial position or already at its place
+      // near the ground; otherwise only after the question
+      makeOperable('#park', () => {
+        const moved = needles.some((needle) => {
+          return !isAt(needle, needle.initial) && !isAt(needle, needle.park);
+        });
+        if (moved) {
+          openConfirm('park');
+        } else {
+          parkNeedles();
         }
       });
 
@@ -4354,6 +4439,11 @@
             'Einstellungen, Nadeln und Uhr gehen auf den Anfang zurück.',
           'Cancel': 'Abbrechen',
           'Reset': 'Zurücksetzen',
+          'Move all electrodes to the ground': 'Alle Nadeln zur Masse',
+          'Move all electrodes to the ground?': 'Alle Nadeln zur Masse?',
+          'Electrodes that were moved lose their place.':
+            'Versetzte Nadeln verlieren ihren Platz.',
+          'Move': 'Verschieben',
           // Labels in the drawing
           'Dendrites': 'Dendriten',
           'Nucleus': 'Zellkern',
@@ -4416,6 +4506,11 @@
             'Los ajustes, los electrodos y el reloj vuelven al inicio.',
           'Cancel': 'Cancelar',
           'Reset': 'Restablecer',
+          'Move all electrodes to the ground': 'Todos los electrodos a tierra',
+          'Move all electrodes to the ground?': '¿Todos los electrodos a tierra?',
+          'Electrodes that were moved lose their place.':
+            'Los electrodos movidos pierden su lugar.',
+          'Move': 'Mover',
           'Dendrites': 'Dendritas',
           'Nucleus': 'Núcleo',
           'Cell body (soma)': 'Cuerpo celular (soma)',
@@ -4477,6 +4572,11 @@
             'Réglages, électrodes et horloge reviennent au départ.',
           'Cancel': 'Annuler',
           'Reset': 'Réinitialiser',
+          'Move all electrodes to the ground': 'Toutes les électrodes vers la masse',
+          'Move all electrodes to the ground?': 'Toutes les électrodes vers la masse\u00a0?',
+          'Electrodes that were moved lose their place.':
+            'Les électrodes déplacées perdent leur place.',
+          'Move': 'Déplacer',
           'Dendrites': 'Dendrites',
           'Nucleus': 'Noyau',
           'Cell body (soma)': 'Corps cellulaire (soma)',
@@ -4538,6 +4638,11 @@
             '设置、电极和时钟将恢复到初始状态。',
           'Cancel': '取消',
           'Reset': '重置',
+          'Move all electrodes to the ground': '所有电极移到接地处',
+          'Move all electrodes to the ground?': '将所有电极移到接地处？',
+          'Electrodes that were moved lose their place.':
+            '已移动的电极将失去原来的位置。',
+          'Move': '移动',
           'Dendrites': '树突',
           'Nucleus': '细胞核',
           'Cell body (soma)': '细胞体（胞体）',
@@ -4654,8 +4759,10 @@
       });
       document.querySelectorAll('text').forEach((text) => {
         // Labels are collected above already, values and clock change all the time, the
-        // names of the languages stay as they are
-        if (text.closest('g[id^="label_"], .value, #clock, #language_choice, #language_list')) {
+        // names of the languages stay as they are, the dialog sets its texts when it opens
+        const skipped = ['g[id^="label_"]', '.value', '#clock', '#language_choice',
+          '#language_list', '#confirm'].join(', ');
+        if (text.closest(skipped)) {
           return;
         }
         textBlocks.push({ lines: [text], english: text.textContent });
