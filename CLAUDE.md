@@ -5,7 +5,7 @@ Model for structure and look: https://github.com/untergasser/eudiometer
 Target repository: https://github.com/untergasser/neuron (GPL-3.0)
 Planned address: https://untergasser.github.io/neuron/
 
-## Status (2026-12-17)
+## Status (2026-12-18)
 
 - Drawing, devices, control box, legal notice and privacy policy are done.
 - The simulation works: calculation, stimulus, synapses, oscilloscopes, myelin sheath,
@@ -19,9 +19,9 @@ Planned address: https://untergasser.github.io/neuron/
 | Action potentials on the model points (Hodgkin-Huxley) | |
 | Synapses: EPSP, IPSP, summation, transmission to the right | |
 | Single pulse and pulse train stimulate what a needle touches | |
-| Oscilloscopes: free-running trace and pulse strips | |
+| Oscilloscopes: scrolling picture or beam, up to 2 s/Div, center, pulse strips | |
 | Checkbox "Myelin sheath": saltatory conduction | |
-| Key F colors the cells by their voltage | |
+| Checkbox "Voltage in color" (also key F) colors the cells by their voltage | |
 | Checkbox "Labels" | |
 | Needles movable (mouse, finger, arrow keys), cables follow | |
 | Five languages, preselected from the browser | Have native speakers check the translations |
@@ -83,17 +83,20 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
 - Only one synapse is labeled. "Axons of presynaptic neurons" is at the bottom.
 - Medium very light blue, from the inside out `#f9fdff`, `#f2fafe`, `#e4f3fc`.
 - Dish seen from above. The row of devices above it is about 2/3 as high as the dish.
+- All devices are as high as the control box (540 units).
 - Terminals the same on all devices: minus left, plus right. Minus goes to the common
   ground, plus to the needles. In the initial position no cables cross; when the user
   moves needles, they may cross.
+- In the initial position no label lies under a needle or a cable.
 - Each pulse generator has three needles; two of them are initially in the medium near
   the ground. All needles can be moved freely in the picture; their tilt stays the same.
 - The control box is not a device: no fill, only a thin frame. Play, pause, stop at the
   bottom right, followed after a small gap by "Reset". Time in the format `h:mm:ss ms`.
   Slow motion up to 10000×, 1000× at the start. Below it the language choice as a
   drop-down list (each language in its own name; more languages may follow), then the
-  checkboxes "Labels" (all of them), "Myelin sheath" and "Same time on all oscilloscopes",
-  without headings.
+  checkboxes in two columns, without headings: "Labels" (all of them) and "Voltage in
+  color" (the same as key F), "Myelin sheath" and "Scrolling picture", then across the
+  width "Same time on all oscilloscopes".
 - "Reset" asks inside the picture (group `confirm`, not `confirm()`: Chrome blocks that
   under `file://`) and then sets everything back to the start; only the language stays.
 - Generator: bottom left the single pulse (lightning, blue for 200 ms when fired), on the
@@ -102,11 +105,18 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
 - The word "Ground" belongs to the labels; the circuit symbol always stays.
 - Language preselected from the browser, otherwise English. Legal notice and privacy
   policy stay German; only their link texts and the title are translated.
-- At the start, labels and myelin sheath are off: checkboxes `false`, the three groups
-  in the SVG with `display="none"`. The script switches via this attribute. "Same time on
-  all oscilloscopes" is on at the start.
-- Oscilloscope screens: 11 × 10 divisions, grid a bit stronger. The beam overwrites the
-  last sweep; no roll mode.
+- At the start, labels, voltage colors and myelin sheath are off: checkboxes `false`,
+  the groups in the SVG with `display="none"`. The script switches via this attribute.
+  "Same time on all oscilloscopes" and "Scrolling picture" are on at the start, and on all
+  four oscilloscopes both pulse buttons are pressed.
+- Oscilloscope screens: 12 × 12 divisions, grid a bit stronger. Brighter: the vertical
+  center line and the line of 0 mV, which moves with "Center"; at the start 0 mV lies on
+  a grid line. "Scrolling picture": new values at the right edge, the picture moves to the
+  left; without it the beam runs from left to right and overwrites the last sweep. A change
+  of the slow motion clears the screens (picture: it fills from the right; beam: it starts
+  on the left); not while the clock stands at zero.
+- Long times per division: each column shows the highest and lowest value (peak detection
+  from blocks of 1 ms), never an average.
 - The myelin sheath takes its labels along when it is hidden. The axon runs
   continuously underneath.
 
@@ -118,10 +128,13 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
   0 = no train, single pulses only.
 - **Pulse duration** 0 = no pulse at all; "single pulse" is then disabled.
 - **Slow motion** 1000 = the experiment time runs a thousand times slower than real time.
-- **Div** = one division. Screen: 11 × 10 divisions of 20 units each.
+- **Div** = one division. Screen: 12 × 12 divisions of 20 units each.
 - **Time** of an oscilloscope follows the slow motion: a sweep keeps its real duration
-  (within the steps 0.1 to 100 ms/Div). With "Same time on all oscilloscopes" all four
-  take the time the user set last.
+  (within the steps 0.1 ms/Div to 2 s/Div; from 1000 ms on shown in seconds). With "Same
+  time on all oscilloscopes" all four take the time the user set last.
+- **Center** of an oscilloscope = the voltage on the horizontal center line, −100 to
+  +100 mV in steps of 10 mV, start −20 mV: 0 mV then lies one division above the center,
+  and an action potential (−80 to +40 mV) fills the middle of the screen.
 
 ## Structure of the SVG
 
@@ -145,20 +158,24 @@ ID patterns (n = device number, k = generator 1 or 2):
 
 - `generator_n_voltage` (control kind `pulse_voltage`), `generator_n_pulse_duration`,
   `generator_n_pulse_gap`, `generator_n_single_pulse`, `generator_n_power`
-- `oscilloscope_n_voltage`, `oscilloscope_n_time`, `oscilloscope_n_pulse_k`
-- `oscilloscope_n_trace` (measured trace), `oscilloscope_n_trace_pulse_k` (pulse trace)
+- `oscilloscope_n_voltage`, `oscilloscope_n_time`, `oscilloscope_n_center` (control kind
+  `center_voltage`), `oscilloscope_n_pulse_k`
+- `oscilloscope_n_trace` (measured trace), `oscilloscope_n_trace_pulse_k` (pulse trace),
+  `oscilloscope_n_zero` (line of 0 mV)
 - `needle_generator_n`, `needle_generator_n_b`, `needle_generator_n_c`,
   `needle_oscilloscope_n`; each cable is named `cable_` instead of `needle_`
 - `label_...`: one group per label, holding all of its lines
-- `toggle_labels` (all labels), `toggle_myelin_sheath`, `toggle_same_time`, `reset`,
-  `confirm` with `confirm_yes` and `confirm_no`
+- `toggle_labels` (all labels), `toggle_voltage_colors`, `toggle_myelin_sheath`,
+  `toggle_scrolling`, `toggle_same_time`, `reset`, `confirm` with `confirm_yes` and
+  `confirm_no`
 - `language_choice` (the field, text `language_current`) and `language_list` (the open
   list, one `.language` per language)
 
 ### Script
 
 - Current value of a control: `controlValue('generator_1_pulse_duration')` (stored in
-  `data-value`). Steps and units: constant `CONTROLS`.
+  `data-value`). Steps and units: constant `CONTROLS` (`offAtZero`: 0 shows as "0 (off)";
+  `secondsUnit`: from 1000 ms on in seconds).
 - `drawFrame(now)` runs on every frame while play is active: `simulate()` calculates up
   to the new time, `drawVoltages()` shows the colors, `drawScopes()` the screens. `time`
   is the clock in ms,
@@ -170,11 +187,14 @@ ID patterns (n = device number, k = generator 1 or 2):
   single pulses forgotten, pulse trains that are on begin again at 0.
 - `resetAll()` uses the initial state from the SVG (`initial`). Add new controls there.
 - On/off of the generators is the `aria-pressed` of `generator_n_power`.
-- Oscilloscopes: `recordStep()` writes every step into a ring as long as the longest
-  sweep (voltage at each oscilloscope needle, pulses of the generators); `drawScope()`
-  draws from it, so a change of ms/Div while paused redraws at once. Each time control
-  remembers its real time per division (`realTime`); `followSlowMotion()` sets the
-  steps after a change of the slow motion.
+- Oscilloscopes: `recordStep()` writes the voltage at each oscilloscope needle and the
+  pulses into two rings: every step for the last 240 ms (`steps`), and blocks of 20 steps
+  (1 ms) with first, lowest, highest and last value for the longest sweep, 24 s
+  (`blocks`). `drawScope()` draws from them (columns of 1 ms or more from the blocks), so
+  a change of ms/Div while paused redraws at once. `clearScreens()` sets `clearedAt`: the
+  screens show nothing from before; `restartSimulation()` sets it back to `-Infinity`.
+  Each time control remembers its real time per division (`realTime`);
+  `followSlowMotion()` sets the steps after a change of the slow motion.
 - `needles`: all needles with `x`, `y` (tip) and `angle`, always up to date.
   `touchedPoint(needle)` gives the model point it touches, -1 in the medium.
 - `buildModel()` returns the points (`x`, `y`, `kind`, `shape`; the cell body also
@@ -183,7 +203,8 @@ ID patterns (n = device number, k = generator 1 or 2):
 - `createCell(model)` prepares the calculation (membrane per kind: `MEMBRANE`; synapses:
   `findSynapses()`), `stepCell(cell)` calculates one `STEP` (0.05 ms) with the currents in
   `cell.current`; `needleCurrent()` gives the current of a needle; `applyMyelin()` switches
-  the kinds in `MYELIN` (called by `showLayers()`). The section "Simulation: the membrane
+  the kinds in `MYELIN` (called by `showLayers()`, which also calls
+  `showVoltageColors()`). The section "Simulation: the membrane
   voltage" uses no DOM: `tools/test_simulation.js` runs it.
 - Output texts that the script creates via `translate('English text')`.
 
@@ -232,8 +253,8 @@ turquoise 530 621, 538 700 and 569 736.
 | Pulse generator 1, needles b and c | 225 140, 280 160 | medium near the ground |
 | Pulse generator 2 | 350 230 | green axon |
 | Pulse generator 2, needles b and c | 480 145, 528 160 | medium near the ground |
-| Oscilloscope 1 | 684 436 | cell body |
-| Oscilloscope 2 | 1072 556 | 1st node of Ranvier |
+| Oscilloscope 1 | 550 490 | middle dendrite on the left, between fork and cell body |
+| Oscilloscope 2 | 850 517 | axon hillock |
 | Oscilloscope 3 | 1405 499 | 3rd node of Ranvier |
 | Oscilloscope 4 | 1880 290 | `dendrite_top` of the postsynaptic cell |
 
@@ -252,11 +273,11 @@ cable shape from it and keeps it in the same proportion when the needle is moved
   then on the nearest point of that shape. In the medium a generator has no effect and an
   oscilloscope shows 0 mV.
 - Synapses form where an axon ends close to another cell; `axon_inhibitory` inhibits.
-- Key F colors the cells by voltage, hidden at the start: grey rest, yellow threshold,
-  orange action potential, blue below rest.
+- The checkbox "Voltage in color" (or key F) colors the cells by voltage, off at the
+  start: grey rest, yellow threshold, orange action potential, blue below rest.
 - The checkbox "Myelin sheath" will change the conduction (step 4); off at the start.
-- Oscilloscopes run freely; resting potential −70 mV two divisions above the bottom edge;
-  the pulses as thin strips at the bottom.
+- Oscilloscopes run freely; 0 mV on the brighter line, which moves with "Center"; the
+  pulses as thin strips at the bottom.
 
 ## Simulation: values found by trying, keep these effects when changing anything
 
@@ -279,7 +300,9 @@ cable shape from it and keeps it in the same proportion when the needle is moved
   none. These hold with and without myelin; the synapse strength (1100) lies in the middle
   of a window of about ±10 %.
 - Myelin sheath (`MYELIN`): internodes 2 % of the membrane without channels, nodes short
-  with dense channels. From oscilloscope 2 to 3: about 2.1 ms without, 0.3 ms with it.
+  with dense channels. From the 1st to the 3rd node: about 2.1 ms without, 0.3 ms with
+  it; from the axon hillock (oscilloscope 2) to the 3rd node (oscilloscope 3): 3.5 ms
+  without, 0.75 ms with it.
 - Action potential at the cell body: about +34 mV after a needle pulse there, only about
   +15 mV when synapses trigger it (axon +38 mV): the EPSPs depolarize the cell body for
   milliseconds before, many of its Na⁺ channels are then inactivated. The background page
@@ -291,8 +314,6 @@ cable shape from it and keeps it in the same proportion when the needle is moved
    inhibition?
 2. **Microseconds in the clock?** At 10000× the millisecond only changes every 10 seconds.
 3. A single pulse fired while the clock stands starts as soon as the clock runs.
-4. **Time per division beyond 100 ms/Div?** Only then does a sweep keep its duration at
-   10× and 1× slow motion (2 ms/Div at 1000× would need 2000 ms/Div at 1×).
 
 Obvious learning goals: threshold and all-or-nothing, spatial and temporal summation,
 integration of EPSP and IPSP, refractory period, saltatory conduction (travel time
@@ -313,8 +334,10 @@ The line length counts bytes: a Chinese character counts three times.
 Then test in the browser, **by double-click and via a web server**
 (`python3 -m http.server`): controls, single pulse (with key F the excitation runs along
 the axon), on/off, pulse buttons, oscilloscope traces, play/pause/stop, reset with
-confirmation (also Escape), slow motion (the time per division follows), the checkboxes
-(myelin: oscilloscopes 2 and 3 closer together in time; same time: all four follow),
+confirmation (also Escape), slow motion (the time per division follows, the screens
+start anew), "Center" (the line of 0 mV moves), the checkboxes (myelin: oscilloscopes 2
+and 3 closer together in time; scrolling picture or beam; voltage in color; same time: all
+four follow),
 language list (mouse, arrow keys, Escape, a click elsewhere), keys P and F (not with Ctrl),
 dragging needles (also with arrow keys), all five languages including title and footer,
 keyboard use with Tab and space, print view. No errors may appear in the console.

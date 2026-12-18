@@ -19,14 +19,16 @@
       axons_left                     axon_top, axon_middle, axon_bottom,
                                      axon_inhibitory
       dendrites_right                dendrite_top, dendrite_bottom
-    voltage_colors                 cells colored by their voltage, by the script (key F)
+    voltage_colors                 cells colored by their voltage, by the script
+                                   (checkbox "Voltage in color" or key F)
     myelin_sheath                  schwann_cell_1 to schwann_cell_4
     labels_myelin                  label_myelin_sheath, label_node, ...
     labels_general                 label_ground, label_dendrites, label_nucleus, ...
     devices                        generator_1, generator_2,
                                    oscilloscope_1 to oscilloscope_4
     control_box                    clock, slow_motion, language_choice,
-                                   toggle_labels, toggle_myelin_sheath,
+                                   toggle_labels, toggle_voltage_colors,
+                                   toggle_myelin_sheath, toggle_scrolling,
                                    toggle_same_time, playback, reset,
                                    language_list (open while choosing)
     needles                        needle_generator_1, needle_generator_1_b,
@@ -213,6 +215,12 @@
     .grid {
       fill: none;
       stroke: #3f6d60;
+      stroke-width: 1.5;
+    }
+    .grid-center,
+    .zero-line {                      /* vertical center line and line of 0 mV: brighter */
+      fill: none;
+      stroke: #62998a;
       stroke-width: 1.5;
     }
     .trace {
@@ -1319,25 +1327,27 @@
       <text text-anchor="start" x="1630" y="100">Ground</text>
     </g>
 
+    <!-- Right of the cable of oscilloscope 1 -->
     <g id="label_dendrites">
-      <line class="leader" x1="570" y1="150" x2="534" y2="267" />
-      <circle class="dot" cx="534" cy="267" r="3.6" />
-      <line class="leader" x1="593" y1="150" x2="578" y2="314" />
+      <line class="leader" x1="712" y1="150" x2="751" y2="270" />
+      <circle class="dot" cx="751" cy="270" r="3.6" />
+      <line class="leader" x1="688" y1="150" x2="578" y2="314" />
       <circle class="dot" cx="578" cy="314" r="3.6" />
-      <text x="605" y="138">Dendrites</text>
+      <text x="700" y="138">Dendrites</text>
     </g>
 
     <g id="label_nucleus">
-      <line class="leader" x1="872" y1="334" x2="709" y2="472" />
+      <line class="leader" x1="927" y1="334" x2="709" y2="472" />
       <circle class="dot" cx="709" cy="472" r="3.6" />
-      <text text-anchor="start" x="880" y="340">Nucleus</text>
+      <text text-anchor="start" x="935" y="340">Nucleus</text>
     </g>
 
+    <!-- Right of the needle of oscilloscope 2; the leader passes its thin shaft -->
     <g id="label_soma">
-      <line class="leader" x1="872" y1="394" x2="749" y2="476" />
+      <line class="leader" x1="927" y1="449" x2="749" y2="476" />
       <circle class="dot" cx="749" cy="476" r="3.6" />
-      <!-- data-max-width: ends before the cable of oscilloscope 2 -->
-      <text text-anchor="start" x="880" y="400" data-max-width="215">Cell body (soma)</text>
+      <!-- data-max-width: ends before the label of the node of Ranvier -->
+      <text text-anchor="start" x="935" y="455" data-max-width="215">Cell body (soma)</text>
     </g>
 
     <g id="label_nucleolus">
@@ -1408,440 +1418,528 @@
      font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" fill="#222222">
 
     <g id="generator_1" class="generator" transform="translate(16 -604)">
-      <rect class="housing" width="215" height="464" rx="14" />
+      <rect class="housing" width="215" height="540" rx="14" />
       <text class="device-name" x="107" y="32" data-max-width="191">Pulse generator 1</text>
       <path class="stripe" d="M 16 46 H 199" stroke="#d64545" />
       <path class="pulse-icon" d="M 24 86 H 52 V 58 H 72 V 86 H 122 V 58 H 142 V 86 H 191" />
 
       <g id="generator_1_voltage" class="control"
          data-control="pulse_voltage" data-value="70">
-        <text class="field-name" x="16" y="120" data-max-width="183">Voltage</text>
-        <rect class="readout" x="56" y="129" width="103" height="42" />
-        <text class="value" x="107.5" y="157" data-max-width="91">70 mV</text>
+        <text class="field-name" x="16" y="134" data-max-width="183">Voltage</text>
+        <rect class="readout" x="56" y="143" width="103" height="42" />
+        <text class="value" x="107.5" y="171" data-max-width="91">70 mV</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="16" y="129" width="44" height="42" rx="6" />
-          <path d="M 30 150 h 16" />
+          <rect x="16" y="143" width="44" height="42" rx="6" />
+          <path d="M 30 164 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="155" y="129" width="44" height="42" rx="6" />
-          <path d="M 169 150 h 16 M 177 142 v 16" />
+          <rect x="155" y="143" width="44" height="42" rx="6" />
+          <path d="M 169 164 h 16 M 177 156 v 16" />
         </g>
       </g>
 
       <g id="generator_1_pulse_duration" class="control"
          data-control="pulse_duration" data-value="1">
-        <text class="field-name" x="16" y="204" data-max-width="183">Pulse duration</text>
-        <rect class="readout" x="56" y="213" width="103" height="42" />
-        <text class="value" x="107.5" y="241" data-max-width="91">1 ms</text>
+        <text class="field-name" x="16" y="233" data-max-width="183">Pulse duration</text>
+        <rect class="readout" x="56" y="242" width="103" height="42" />
+        <text class="value" x="107.5" y="270" data-max-width="91">1 ms</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease pulse duration">
-          <rect x="16" y="213" width="44" height="42" rx="6" />
-          <path d="M 30 234 h 16" />
+          <rect x="16" y="242" width="44" height="42" rx="6" />
+          <path d="M 30 263 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase pulse duration">
-          <rect x="155" y="213" width="44" height="42" rx="6" />
-          <path d="M 169 234 h 16 M 177 226 v 16" />
+          <rect x="155" y="242" width="44" height="42" rx="6" />
+          <path d="M 169 263 h 16 M 177 255 v 16" />
         </g>
       </g>
 
       <g id="generator_1_pulse_gap" class="control"
          data-control="pulse_gap" data-value="20">
-        <text class="field-name" x="16" y="288" data-max-width="183">Gap between pulses</text>
-        <rect class="readout" x="56" y="297" width="103" height="42" />
-        <text class="value" x="107.5" y="325" data-max-width="91">20 ms</text>
+        <text class="field-name" x="16" y="332" data-max-width="183">Gap between pulses</text>
+        <rect class="readout" x="56" y="341" width="103" height="42" />
+        <text class="value" x="107.5" y="369" data-max-width="91">20 ms</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease gap between pulses">
-          <rect x="16" y="297" width="44" height="42" rx="6" />
-          <path d="M 30 318 h 16" />
+          <rect x="16" y="341" width="44" height="42" rx="6" />
+          <path d="M 30 362 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase gap between pulses">
-          <rect x="155" y="297" width="44" height="42" rx="6" />
-          <path d="M 169 318 h 16 M 177 310 v 16" />
+          <rect x="155" y="341" width="44" height="42" rx="6" />
+          <path d="M 169 362 h 16 M 177 354 v 16" />
         </g>
       </g>
 
       <!-- Left: single pulse (lightning), right: pulse train on and off -->
       <g id="generator_1_single_pulse" class="single-pulse" role="button" tabindex="0"
          aria-label="Single pulse">
-        <rect x="16" y="357" width="85" height="40" rx="6" />
-        <path d="M 58.5 363 H 64.5 L 59.5 374 H 65.5 L 54.5 391 L 57.5 379 H 51.5 Z" />
+        <rect x="16" y="415" width="85" height="40" rx="6" />
+        <path d="M 58.5 421 H 64.5 L 59.5 432 H 65.5 L 54.5 449 L 57.5 437 H 51.5 Z" />
       </g>
       <g id="generator_1_power" class="power" role="button" tabindex="0"
          aria-pressed="false" aria-label="On/off">
-        <rect x="114" y="357" width="85" height="40" rx="6" />
-        <path d="M 162.9 370.3 A 10 10 0 1 1 150.1 370.3 M 156.5 364 V 377" />
+        <rect x="114" y="415" width="85" height="40" rx="6" />
+        <path d="M 162.9 428.3 A 10 10 0 1 1 150.1 428.3 M 156.5 422 V 435" />
       </g>
 
       <g class="terminals">
-        <text x="37" y="435">−</text>
-        <circle cx="65" cy="426" r="14" stroke="#3a4750" />
-        <text x="122" y="435">+</text>
-        <circle cx="150" cy="426" r="14" stroke="#d64545" />
+        <text x="37" y="511">−</text>
+        <circle cx="65" cy="502" r="14" stroke="#3a4750" />
+        <text x="122" y="511">+</text>
+        <circle cx="150" cy="502" r="14" stroke="#d64545" />
       </g>
     </g>
 
     <g id="generator_2" class="generator" transform="translate(251 -604)">
-      <rect class="housing" width="215" height="464" rx="14" />
+      <rect class="housing" width="215" height="540" rx="14" />
       <text class="device-name" x="107" y="32" data-max-width="191">Pulse generator 2</text>
       <path class="stripe" d="M 16 46 H 199" stroke="#c2419b" />
       <path class="pulse-icon" d="M 24 86 H 52 V 58 H 72 V 86 H 122 V 58 H 142 V 86 H 191" />
 
       <g id="generator_2_voltage" class="control"
          data-control="pulse_voltage" data-value="70">
-        <text class="field-name" x="16" y="120" data-max-width="183">Voltage</text>
-        <rect class="readout" x="56" y="129" width="103" height="42" />
-        <text class="value" x="107.5" y="157" data-max-width="91">70 mV</text>
+        <text class="field-name" x="16" y="134" data-max-width="183">Voltage</text>
+        <rect class="readout" x="56" y="143" width="103" height="42" />
+        <text class="value" x="107.5" y="171" data-max-width="91">70 mV</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="16" y="129" width="44" height="42" rx="6" />
-          <path d="M 30 150 h 16" />
+          <rect x="16" y="143" width="44" height="42" rx="6" />
+          <path d="M 30 164 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="155" y="129" width="44" height="42" rx="6" />
-          <path d="M 169 150 h 16 M 177 142 v 16" />
+          <rect x="155" y="143" width="44" height="42" rx="6" />
+          <path d="M 169 164 h 16 M 177 156 v 16" />
         </g>
       </g>
 
       <g id="generator_2_pulse_duration" class="control"
          data-control="pulse_duration" data-value="1">
-        <text class="field-name" x="16" y="204" data-max-width="183">Pulse duration</text>
-        <rect class="readout" x="56" y="213" width="103" height="42" />
-        <text class="value" x="107.5" y="241" data-max-width="91">1 ms</text>
+        <text class="field-name" x="16" y="233" data-max-width="183">Pulse duration</text>
+        <rect class="readout" x="56" y="242" width="103" height="42" />
+        <text class="value" x="107.5" y="270" data-max-width="91">1 ms</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease pulse duration">
-          <rect x="16" y="213" width="44" height="42" rx="6" />
-          <path d="M 30 234 h 16" />
+          <rect x="16" y="242" width="44" height="42" rx="6" />
+          <path d="M 30 263 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase pulse duration">
-          <rect x="155" y="213" width="44" height="42" rx="6" />
-          <path d="M 169 234 h 16 M 177 226 v 16" />
+          <rect x="155" y="242" width="44" height="42" rx="6" />
+          <path d="M 169 263 h 16 M 177 255 v 16" />
         </g>
       </g>
 
       <g id="generator_2_pulse_gap" class="control"
          data-control="pulse_gap" data-value="20">
-        <text class="field-name" x="16" y="288" data-max-width="183">Gap between pulses</text>
-        <rect class="readout" x="56" y="297" width="103" height="42" />
-        <text class="value" x="107.5" y="325" data-max-width="91">20 ms</text>
+        <text class="field-name" x="16" y="332" data-max-width="183">Gap between pulses</text>
+        <rect class="readout" x="56" y="341" width="103" height="42" />
+        <text class="value" x="107.5" y="369" data-max-width="91">20 ms</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease gap between pulses">
-          <rect x="16" y="297" width="44" height="42" rx="6" />
-          <path d="M 30 318 h 16" />
+          <rect x="16" y="341" width="44" height="42" rx="6" />
+          <path d="M 30 362 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase gap between pulses">
-          <rect x="155" y="297" width="44" height="42" rx="6" />
-          <path d="M 169 318 h 16 M 177 310 v 16" />
+          <rect x="155" y="341" width="44" height="42" rx="6" />
+          <path d="M 169 362 h 16 M 177 354 v 16" />
         </g>
       </g>
 
       <!-- Left: single pulse (lightning), right: pulse train on and off -->
       <g id="generator_2_single_pulse" class="single-pulse" role="button" tabindex="0"
          aria-label="Single pulse">
-        <rect x="16" y="357" width="85" height="40" rx="6" />
-        <path d="M 58.5 363 H 64.5 L 59.5 374 H 65.5 L 54.5 391 L 57.5 379 H 51.5 Z" />
+        <rect x="16" y="415" width="85" height="40" rx="6" />
+        <path d="M 58.5 421 H 64.5 L 59.5 432 H 65.5 L 54.5 449 L 57.5 437 H 51.5 Z" />
       </g>
       <g id="generator_2_power" class="power" role="button" tabindex="0"
          aria-pressed="false" aria-label="On/off">
-        <rect x="114" y="357" width="85" height="40" rx="6" />
-        <path d="M 162.9 370.3 A 10 10 0 1 1 150.1 370.3 M 156.5 364 V 377" />
+        <rect x="114" y="415" width="85" height="40" rx="6" />
+        <path d="M 162.9 428.3 A 10 10 0 1 1 150.1 428.3 M 156.5 422 V 435" />
       </g>
 
       <g class="terminals">
-        <text x="37" y="435">−</text>
-        <circle cx="65" cy="426" r="14" stroke="#3a4750" />
-        <text x="122" y="435">+</text>
-        <circle cx="150" cy="426" r="14" stroke="#c2419b" />
+        <text x="37" y="511">−</text>
+        <circle cx="65" cy="502" r="14" stroke="#3a4750" />
+        <text x="122" y="511">+</text>
+        <circle cx="150" cy="502" r="14" stroke="#c2419b" />
       </g>
     </g>
 
     <g id="oscilloscope_1" transform="translate(486 -604)">
-      <rect class="housing" width="300" height="464" rx="14" />
+      <rect class="housing" width="300" height="540" rx="14" />
       <text class="device-name" x="150" y="32" data-max-width="276">Oscilloscope 1</text>
       <path class="stripe" d="M 16 46 H 284" stroke="#2e9e6b" />
 
-      <!-- Screen: 11 x 10 divisions of 20 units each -->
-      <rect class="screen" x="40" y="56" width="220" height="200" />
+      <!-- Screen: 12 x 12 divisions of 20 units each. Brighter: the vertical center line
+           and the line of 0 mV (moves with "Center") -->
+      <rect class="screen" x="30" y="56" width="240" height="240" />
       <path class="grid" d="
-        M 60 56 V 256 M 80 56 V 256 M 100 56 V 256 M 120 56 V 256 M 140 56 V 256
-        M 160 56 V 256 M 180 56 V 256 M 200 56 V 256 M 220 56 V 256 M 240 56 V 256
-        M 40 76 H 260 M 40 96 H 260 M 40 116 H 260 M 40 136 H 260 M 40 156 H 260
-        M 40 176 H 260 M 40 196 H 260 M 40 216 H 260 M 40 236 H 260
+        M 50 56 V 296 M 70 56 V 296 M 90 56 V 296 M 110 56 V 296 M 130 56 V 296
+        M 170 56 V 296 M 190 56 V 296 M 210 56 V 296 M 230 56 V 296 M 250 56 V 296
+        M 30 76 H 270 M 30 96 H 270 M 30 116 H 270 M 30 136 H 270 M 30 156 H 270
+        M 30 176 H 270 M 30 196 H 270 M 30 216 H 270 M 30 236 H 270 M 30 256 H 270
+        M 30 276 H 270
       " />
-      <path id="oscilloscope_1_trace" class="trace" d="M 40 216 H 260" stroke="#2e9e6b" />
+      <path class="grid-center" d="M 150 56 V 296" />
+      <path id="oscilloscope_1_zero" class="zero-line" d="M 30 156 H 270" />
+      <path id="oscilloscope_1_trace" class="trace" d="M 30 226 H 270" stroke="#2e9e6b" />
       <path id="oscilloscope_1_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_1_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
       <!-- Latching buttons: show the pulses of the generators on the screen -->
       <g id="oscilloscope_1_pulse_1" class="pulse-button pulse-1" role="button" tabindex="0"
-         data-generator="1" aria-pressed="false">
-        <rect x="20" y="266" width="126" height="36" rx="6" />
-        <text x="83" y="291" data-max-width="116">Pulse 1</text>
+         data-generator="1" aria-pressed="true">
+        <rect x="20" y="305" width="126" height="36" rx="6" />
+        <text x="83" y="330" data-max-width="116">Pulse 1</text>
       </g>
       <g id="oscilloscope_1_pulse_2" class="pulse-button pulse-2" role="button" tabindex="0"
-         data-generator="2" aria-pressed="false">
-        <rect x="154" y="266" width="126" height="36" rx="6" />
-        <text x="217" y="291" data-max-width="116">Pulse 2</text>
+         data-generator="2" aria-pressed="true">
+        <rect x="154" y="305" width="126" height="36" rx="6" />
+        <text x="217" y="330" data-max-width="116">Pulse 2</text>
       </g>
 
       <g id="oscilloscope_1_voltage" class="control"
          data-control="volts_per_div" data-value="20">
-        <text class="field-name" x="20" y="339" data-max-width="88">Voltage</text>
-        <rect class="readout" x="142" y="314" width="106" height="38" />
-        <text class="value" x="195" y="340" data-max-width="94">20 mV/Div</text>
+        <text class="field-name" x="20" y="374" data-max-width="88">Voltage</text>
+        <rect class="readout" x="142" y="349" width="106" height="38" />
+        <text class="value" x="195" y="375" data-max-width="94">20 mV/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="110" y="314" width="36" height="38" rx="6" />
-          <path d="M 120 333 h 16" />
+          <rect x="110" y="349" width="36" height="38" rx="6" />
+          <path d="M 120 368 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="244" y="314" width="36" height="38" rx="6" />
-          <path d="M 254 333 h 16 M 262 325 v 16" />
+          <rect x="244" y="349" width="36" height="38" rx="6" />
+          <path d="M 254 368 h 16 M 262 360 v 16" />
         </g>
       </g>
 
       <g id="oscilloscope_1_time" class="control"
          data-control="time_per_div" data-value="2">
-        <text class="field-name" x="20" y="385" data-max-width="88">Time</text>
-        <rect class="readout" x="142" y="360" width="106" height="38" />
-        <text class="value" x="195" y="386" data-max-width="94">2 ms/Div</text>
+        <text class="field-name" x="20" y="420" data-max-width="88">Time</text>
+        <rect class="readout" x="142" y="395" width="106" height="38" />
+        <text class="value" x="195" y="421" data-max-width="94">2 ms/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease time">
-          <rect x="110" y="360" width="36" height="38" rx="6" />
-          <path d="M 120 379 h 16" />
+          <rect x="110" y="395" width="36" height="38" rx="6" />
+          <path d="M 120 414 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase time">
-          <rect x="244" y="360" width="36" height="38" rx="6" />
-          <path d="M 254 379 h 16 M 262 371 v 16" />
+          <rect x="244" y="395" width="36" height="38" rx="6" />
+          <path d="M 254 414 h 16 M 262 406 v 16" />
+        </g>
+      </g>
+
+      <!-- Voltage on the center line of the screen -->
+      <g id="oscilloscope_1_center" class="control"
+         data-control="center_voltage" data-value="-20">
+        <text class="field-name" x="20" y="466" data-max-width="88">Center</text>
+        <rect class="readout" x="142" y="441" width="106" height="38" />
+        <text class="value" x="195" y="467" data-max-width="94">−20 mV</text>
+        <g class="step" role="button" tabindex="0" data-step="-1"
+           aria-label="Decrease center">
+          <rect x="110" y="441" width="36" height="38" rx="6" />
+          <path d="M 120 460 h 16" />
+        </g>
+        <g class="step" role="button" tabindex="0" data-step="1"
+           aria-label="Increase center">
+          <rect x="244" y="441" width="36" height="38" rx="6" />
+          <path d="M 254 460 h 16 M 262 452 v 16" />
         </g>
       </g>
 
       <g class="terminals">
-        <text x="72" y="435">−</text>
-        <circle cx="100" cy="426" r="14" stroke="#3a4750" />
-        <text x="172" y="435">+</text>
-        <circle cx="200" cy="426" r="14" stroke="#2e9e6b" />
+        <text x="72" y="511">−</text>
+        <circle cx="100" cy="502" r="14" stroke="#3a4750" />
+        <text x="172" y="511">+</text>
+        <circle cx="200" cy="502" r="14" stroke="#2e9e6b" />
       </g>
     </g>
 
     <g id="oscilloscope_2" transform="translate(806 -604)">
-      <rect class="housing" width="300" height="464" rx="14" />
+      <rect class="housing" width="300" height="540" rx="14" />
       <text class="device-name" x="150" y="32" data-max-width="276">Oscilloscope 2</text>
       <path class="stripe" d="M 16 46 H 284" stroke="#2f7fd1" />
 
-      <!-- Screen: 11 x 10 divisions of 20 units each -->
-      <rect class="screen" x="40" y="56" width="220" height="200" />
+      <!-- Screen: 12 x 12 divisions of 20 units each. Brighter: the vertical center line
+           and the line of 0 mV (moves with "Center") -->
+      <rect class="screen" x="30" y="56" width="240" height="240" />
       <path class="grid" d="
-        M 60 56 V 256 M 80 56 V 256 M 100 56 V 256 M 120 56 V 256 M 140 56 V 256
-        M 160 56 V 256 M 180 56 V 256 M 200 56 V 256 M 220 56 V 256 M 240 56 V 256
-        M 40 76 H 260 M 40 96 H 260 M 40 116 H 260 M 40 136 H 260 M 40 156 H 260
-        M 40 176 H 260 M 40 196 H 260 M 40 216 H 260 M 40 236 H 260
+        M 50 56 V 296 M 70 56 V 296 M 90 56 V 296 M 110 56 V 296 M 130 56 V 296
+        M 170 56 V 296 M 190 56 V 296 M 210 56 V 296 M 230 56 V 296 M 250 56 V 296
+        M 30 76 H 270 M 30 96 H 270 M 30 116 H 270 M 30 136 H 270 M 30 156 H 270
+        M 30 176 H 270 M 30 196 H 270 M 30 216 H 270 M 30 236 H 270 M 30 256 H 270
+        M 30 276 H 270
       " />
-      <path id="oscilloscope_2_trace" class="trace" d="M 40 216 H 260" stroke="#2f7fd1" />
+      <path class="grid-center" d="M 150 56 V 296" />
+      <path id="oscilloscope_2_zero" class="zero-line" d="M 30 156 H 270" />
+      <path id="oscilloscope_2_trace" class="trace" d="M 30 226 H 270" stroke="#2f7fd1" />
       <path id="oscilloscope_2_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_2_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
       <!-- Latching buttons: show the pulses of the generators on the screen -->
       <g id="oscilloscope_2_pulse_1" class="pulse-button pulse-1" role="button" tabindex="0"
-         data-generator="1" aria-pressed="false">
-        <rect x="20" y="266" width="126" height="36" rx="6" />
-        <text x="83" y="291" data-max-width="116">Pulse 1</text>
+         data-generator="1" aria-pressed="true">
+        <rect x="20" y="305" width="126" height="36" rx="6" />
+        <text x="83" y="330" data-max-width="116">Pulse 1</text>
       </g>
       <g id="oscilloscope_2_pulse_2" class="pulse-button pulse-2" role="button" tabindex="0"
-         data-generator="2" aria-pressed="false">
-        <rect x="154" y="266" width="126" height="36" rx="6" />
-        <text x="217" y="291" data-max-width="116">Pulse 2</text>
+         data-generator="2" aria-pressed="true">
+        <rect x="154" y="305" width="126" height="36" rx="6" />
+        <text x="217" y="330" data-max-width="116">Pulse 2</text>
       </g>
 
       <g id="oscilloscope_2_voltage" class="control"
          data-control="volts_per_div" data-value="20">
-        <text class="field-name" x="20" y="339" data-max-width="88">Voltage</text>
-        <rect class="readout" x="142" y="314" width="106" height="38" />
-        <text class="value" x="195" y="340" data-max-width="94">20 mV/Div</text>
+        <text class="field-name" x="20" y="374" data-max-width="88">Voltage</text>
+        <rect class="readout" x="142" y="349" width="106" height="38" />
+        <text class="value" x="195" y="375" data-max-width="94">20 mV/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="110" y="314" width="36" height="38" rx="6" />
-          <path d="M 120 333 h 16" />
+          <rect x="110" y="349" width="36" height="38" rx="6" />
+          <path d="M 120 368 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="244" y="314" width="36" height="38" rx="6" />
-          <path d="M 254 333 h 16 M 262 325 v 16" />
+          <rect x="244" y="349" width="36" height="38" rx="6" />
+          <path d="M 254 368 h 16 M 262 360 v 16" />
         </g>
       </g>
 
       <g id="oscilloscope_2_time" class="control"
          data-control="time_per_div" data-value="2">
-        <text class="field-name" x="20" y="385" data-max-width="88">Time</text>
-        <rect class="readout" x="142" y="360" width="106" height="38" />
-        <text class="value" x="195" y="386" data-max-width="94">2 ms/Div</text>
+        <text class="field-name" x="20" y="420" data-max-width="88">Time</text>
+        <rect class="readout" x="142" y="395" width="106" height="38" />
+        <text class="value" x="195" y="421" data-max-width="94">2 ms/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease time">
-          <rect x="110" y="360" width="36" height="38" rx="6" />
-          <path d="M 120 379 h 16" />
+          <rect x="110" y="395" width="36" height="38" rx="6" />
+          <path d="M 120 414 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase time">
-          <rect x="244" y="360" width="36" height="38" rx="6" />
-          <path d="M 254 379 h 16 M 262 371 v 16" />
+          <rect x="244" y="395" width="36" height="38" rx="6" />
+          <path d="M 254 414 h 16 M 262 406 v 16" />
+        </g>
+      </g>
+
+      <!-- Voltage on the center line of the screen -->
+      <g id="oscilloscope_2_center" class="control"
+         data-control="center_voltage" data-value="-20">
+        <text class="field-name" x="20" y="466" data-max-width="88">Center</text>
+        <rect class="readout" x="142" y="441" width="106" height="38" />
+        <text class="value" x="195" y="467" data-max-width="94">−20 mV</text>
+        <g class="step" role="button" tabindex="0" data-step="-1"
+           aria-label="Decrease center">
+          <rect x="110" y="441" width="36" height="38" rx="6" />
+          <path d="M 120 460 h 16" />
+        </g>
+        <g class="step" role="button" tabindex="0" data-step="1"
+           aria-label="Increase center">
+          <rect x="244" y="441" width="36" height="38" rx="6" />
+          <path d="M 254 460 h 16 M 262 452 v 16" />
         </g>
       </g>
 
       <g class="terminals">
-        <text x="72" y="435">−</text>
-        <circle cx="100" cy="426" r="14" stroke="#3a4750" />
-        <text x="172" y="435">+</text>
-        <circle cx="200" cy="426" r="14" stroke="#2f7fd1" />
+        <text x="72" y="511">−</text>
+        <circle cx="100" cy="502" r="14" stroke="#3a4750" />
+        <text x="172" y="511">+</text>
+        <circle cx="200" cy="502" r="14" stroke="#2f7fd1" />
       </g>
     </g>
 
     <g id="oscilloscope_3" transform="translate(1126 -604)">
-      <rect class="housing" width="300" height="464" rx="14" />
+      <rect class="housing" width="300" height="540" rx="14" />
       <text class="device-name" x="150" y="32" data-max-width="276">Oscilloscope 3</text>
       <path class="stripe" d="M 16 46 H 284" stroke="#9158cf" />
 
-      <!-- Screen: 11 x 10 divisions of 20 units each -->
-      <rect class="screen" x="40" y="56" width="220" height="200" />
+      <!-- Screen: 12 x 12 divisions of 20 units each. Brighter: the vertical center line
+           and the line of 0 mV (moves with "Center") -->
+      <rect class="screen" x="30" y="56" width="240" height="240" />
       <path class="grid" d="
-        M 60 56 V 256 M 80 56 V 256 M 100 56 V 256 M 120 56 V 256 M 140 56 V 256
-        M 160 56 V 256 M 180 56 V 256 M 200 56 V 256 M 220 56 V 256 M 240 56 V 256
-        M 40 76 H 260 M 40 96 H 260 M 40 116 H 260 M 40 136 H 260 M 40 156 H 260
-        M 40 176 H 260 M 40 196 H 260 M 40 216 H 260 M 40 236 H 260
+        M 50 56 V 296 M 70 56 V 296 M 90 56 V 296 M 110 56 V 296 M 130 56 V 296
+        M 170 56 V 296 M 190 56 V 296 M 210 56 V 296 M 230 56 V 296 M 250 56 V 296
+        M 30 76 H 270 M 30 96 H 270 M 30 116 H 270 M 30 136 H 270 M 30 156 H 270
+        M 30 176 H 270 M 30 196 H 270 M 30 216 H 270 M 30 236 H 270 M 30 256 H 270
+        M 30 276 H 270
       " />
-      <path id="oscilloscope_3_trace" class="trace" d="M 40 216 H 260" stroke="#9158cf" />
+      <path class="grid-center" d="M 150 56 V 296" />
+      <path id="oscilloscope_3_zero" class="zero-line" d="M 30 156 H 270" />
+      <path id="oscilloscope_3_trace" class="trace" d="M 30 226 H 270" stroke="#9158cf" />
       <path id="oscilloscope_3_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_3_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
       <!-- Latching buttons: show the pulses of the generators on the screen -->
       <g id="oscilloscope_3_pulse_1" class="pulse-button pulse-1" role="button" tabindex="0"
-         data-generator="1" aria-pressed="false">
-        <rect x="20" y="266" width="126" height="36" rx="6" />
-        <text x="83" y="291" data-max-width="116">Pulse 1</text>
+         data-generator="1" aria-pressed="true">
+        <rect x="20" y="305" width="126" height="36" rx="6" />
+        <text x="83" y="330" data-max-width="116">Pulse 1</text>
       </g>
       <g id="oscilloscope_3_pulse_2" class="pulse-button pulse-2" role="button" tabindex="0"
-         data-generator="2" aria-pressed="false">
-        <rect x="154" y="266" width="126" height="36" rx="6" />
-        <text x="217" y="291" data-max-width="116">Pulse 2</text>
+         data-generator="2" aria-pressed="true">
+        <rect x="154" y="305" width="126" height="36" rx="6" />
+        <text x="217" y="330" data-max-width="116">Pulse 2</text>
       </g>
 
       <g id="oscilloscope_3_voltage" class="control"
          data-control="volts_per_div" data-value="20">
-        <text class="field-name" x="20" y="339" data-max-width="88">Voltage</text>
-        <rect class="readout" x="142" y="314" width="106" height="38" />
-        <text class="value" x="195" y="340" data-max-width="94">20 mV/Div</text>
+        <text class="field-name" x="20" y="374" data-max-width="88">Voltage</text>
+        <rect class="readout" x="142" y="349" width="106" height="38" />
+        <text class="value" x="195" y="375" data-max-width="94">20 mV/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="110" y="314" width="36" height="38" rx="6" />
-          <path d="M 120 333 h 16" />
+          <rect x="110" y="349" width="36" height="38" rx="6" />
+          <path d="M 120 368 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="244" y="314" width="36" height="38" rx="6" />
-          <path d="M 254 333 h 16 M 262 325 v 16" />
+          <rect x="244" y="349" width="36" height="38" rx="6" />
+          <path d="M 254 368 h 16 M 262 360 v 16" />
         </g>
       </g>
 
       <g id="oscilloscope_3_time" class="control"
          data-control="time_per_div" data-value="2">
-        <text class="field-name" x="20" y="385" data-max-width="88">Time</text>
-        <rect class="readout" x="142" y="360" width="106" height="38" />
-        <text class="value" x="195" y="386" data-max-width="94">2 ms/Div</text>
+        <text class="field-name" x="20" y="420" data-max-width="88">Time</text>
+        <rect class="readout" x="142" y="395" width="106" height="38" />
+        <text class="value" x="195" y="421" data-max-width="94">2 ms/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease time">
-          <rect x="110" y="360" width="36" height="38" rx="6" />
-          <path d="M 120 379 h 16" />
+          <rect x="110" y="395" width="36" height="38" rx="6" />
+          <path d="M 120 414 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase time">
-          <rect x="244" y="360" width="36" height="38" rx="6" />
-          <path d="M 254 379 h 16 M 262 371 v 16" />
+          <rect x="244" y="395" width="36" height="38" rx="6" />
+          <path d="M 254 414 h 16 M 262 406 v 16" />
+        </g>
+      </g>
+
+      <!-- Voltage on the center line of the screen -->
+      <g id="oscilloscope_3_center" class="control"
+         data-control="center_voltage" data-value="-20">
+        <text class="field-name" x="20" y="466" data-max-width="88">Center</text>
+        <rect class="readout" x="142" y="441" width="106" height="38" />
+        <text class="value" x="195" y="467" data-max-width="94">−20 mV</text>
+        <g class="step" role="button" tabindex="0" data-step="-1"
+           aria-label="Decrease center">
+          <rect x="110" y="441" width="36" height="38" rx="6" />
+          <path d="M 120 460 h 16" />
+        </g>
+        <g class="step" role="button" tabindex="0" data-step="1"
+           aria-label="Increase center">
+          <rect x="244" y="441" width="36" height="38" rx="6" />
+          <path d="M 254 460 h 16 M 262 452 v 16" />
         </g>
       </g>
 
       <g class="terminals">
-        <text x="72" y="435">−</text>
-        <circle cx="100" cy="426" r="14" stroke="#3a4750" />
-        <text x="172" y="435">+</text>
-        <circle cx="200" cy="426" r="14" stroke="#9158cf" />
+        <text x="72" y="511">−</text>
+        <circle cx="100" cy="502" r="14" stroke="#3a4750" />
+        <text x="172" y="511">+</text>
+        <circle cx="200" cy="502" r="14" stroke="#9158cf" />
       </g>
     </g>
 
     <g id="oscilloscope_4" transform="translate(1446 -604)">
-      <rect class="housing" width="300" height="464" rx="14" />
+      <rect class="housing" width="300" height="540" rx="14" />
       <text class="device-name" x="150" y="32" data-max-width="276">Oscilloscope 4</text>
       <path class="stripe" d="M 16 46 H 284" stroke="#dd8418" />
 
-      <!-- Screen: 11 x 10 divisions of 20 units each -->
-      <rect class="screen" x="40" y="56" width="220" height="200" />
+      <!-- Screen: 12 x 12 divisions of 20 units each. Brighter: the vertical center line
+           and the line of 0 mV (moves with "Center") -->
+      <rect class="screen" x="30" y="56" width="240" height="240" />
       <path class="grid" d="
-        M 60 56 V 256 M 80 56 V 256 M 100 56 V 256 M 120 56 V 256 M 140 56 V 256
-        M 160 56 V 256 M 180 56 V 256 M 200 56 V 256 M 220 56 V 256 M 240 56 V 256
-        M 40 76 H 260 M 40 96 H 260 M 40 116 H 260 M 40 136 H 260 M 40 156 H 260
-        M 40 176 H 260 M 40 196 H 260 M 40 216 H 260 M 40 236 H 260
+        M 50 56 V 296 M 70 56 V 296 M 90 56 V 296 M 110 56 V 296 M 130 56 V 296
+        M 170 56 V 296 M 190 56 V 296 M 210 56 V 296 M 230 56 V 296 M 250 56 V 296
+        M 30 76 H 270 M 30 96 H 270 M 30 116 H 270 M 30 136 H 270 M 30 156 H 270
+        M 30 176 H 270 M 30 196 H 270 M 30 216 H 270 M 30 236 H 270 M 30 256 H 270
+        M 30 276 H 270
       " />
-      <path id="oscilloscope_4_trace" class="trace" d="M 40 216 H 260" stroke="#dd8418" />
+      <path class="grid-center" d="M 150 56 V 296" />
+      <path id="oscilloscope_4_zero" class="zero-line" d="M 30 156 H 270" />
+      <path id="oscilloscope_4_trace" class="trace" d="M 30 226 H 270" stroke="#dd8418" />
       <path id="oscilloscope_4_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_4_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
       <!-- Latching buttons: show the pulses of the generators on the screen -->
       <g id="oscilloscope_4_pulse_1" class="pulse-button pulse-1" role="button" tabindex="0"
-         data-generator="1" aria-pressed="false">
-        <rect x="20" y="266" width="126" height="36" rx="6" />
-        <text x="83" y="291" data-max-width="116">Pulse 1</text>
+         data-generator="1" aria-pressed="true">
+        <rect x="20" y="305" width="126" height="36" rx="6" />
+        <text x="83" y="330" data-max-width="116">Pulse 1</text>
       </g>
       <g id="oscilloscope_4_pulse_2" class="pulse-button pulse-2" role="button" tabindex="0"
-         data-generator="2" aria-pressed="false">
-        <rect x="154" y="266" width="126" height="36" rx="6" />
-        <text x="217" y="291" data-max-width="116">Pulse 2</text>
+         data-generator="2" aria-pressed="true">
+        <rect x="154" y="305" width="126" height="36" rx="6" />
+        <text x="217" y="330" data-max-width="116">Pulse 2</text>
       </g>
 
       <g id="oscilloscope_4_voltage" class="control"
          data-control="volts_per_div" data-value="20">
-        <text class="field-name" x="20" y="339" data-max-width="88">Voltage</text>
-        <rect class="readout" x="142" y="314" width="106" height="38" />
-        <text class="value" x="195" y="340" data-max-width="94">20 mV/Div</text>
+        <text class="field-name" x="20" y="374" data-max-width="88">Voltage</text>
+        <rect class="readout" x="142" y="349" width="106" height="38" />
+        <text class="value" x="195" y="375" data-max-width="94">20 mV/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="110" y="314" width="36" height="38" rx="6" />
-          <path d="M 120 333 h 16" />
+          <rect x="110" y="349" width="36" height="38" rx="6" />
+          <path d="M 120 368 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="244" y="314" width="36" height="38" rx="6" />
-          <path d="M 254 333 h 16 M 262 325 v 16" />
+          <rect x="244" y="349" width="36" height="38" rx="6" />
+          <path d="M 254 368 h 16 M 262 360 v 16" />
         </g>
       </g>
 
       <g id="oscilloscope_4_time" class="control"
          data-control="time_per_div" data-value="2">
-        <text class="field-name" x="20" y="385" data-max-width="88">Time</text>
-        <rect class="readout" x="142" y="360" width="106" height="38" />
-        <text class="value" x="195" y="386" data-max-width="94">2 ms/Div</text>
+        <text class="field-name" x="20" y="420" data-max-width="88">Time</text>
+        <rect class="readout" x="142" y="395" width="106" height="38" />
+        <text class="value" x="195" y="421" data-max-width="94">2 ms/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease time">
-          <rect x="110" y="360" width="36" height="38" rx="6" />
-          <path d="M 120 379 h 16" />
+          <rect x="110" y="395" width="36" height="38" rx="6" />
+          <path d="M 120 414 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase time">
-          <rect x="244" y="360" width="36" height="38" rx="6" />
-          <path d="M 254 379 h 16 M 262 371 v 16" />
+          <rect x="244" y="395" width="36" height="38" rx="6" />
+          <path d="M 254 414 h 16 M 262 406 v 16" />
+        </g>
+      </g>
+
+      <!-- Voltage on the center line of the screen -->
+      <g id="oscilloscope_4_center" class="control"
+         data-control="center_voltage" data-value="-20">
+        <text class="field-name" x="20" y="466" data-max-width="88">Center</text>
+        <rect class="readout" x="142" y="441" width="106" height="38" />
+        <text class="value" x="195" y="467" data-max-width="94">−20 mV</text>
+        <g class="step" role="button" tabindex="0" data-step="-1"
+           aria-label="Decrease center">
+          <rect x="110" y="441" width="36" height="38" rx="6" />
+          <path d="M 120 460 h 16" />
+        </g>
+        <g class="step" role="button" tabindex="0" data-step="1"
+           aria-label="Increase center">
+          <rect x="244" y="441" width="36" height="38" rx="6" />
+          <path d="M 254 460 h 16 M 262 452 v 16" />
         </g>
       </g>
 
       <g class="terminals">
-        <text x="72" y="435">−</text>
-        <circle cx="100" cy="426" r="14" stroke="#3a4750" />
-        <text x="172" y="435">+</text>
-        <circle cx="200" cy="426" r="14" stroke="#dd8418" />
+        <text x="72" y="511">−</text>
+        <circle cx="100" cy="502" r="14" stroke="#3a4750" />
+        <text x="172" y="511">+</text>
+        <circle cx="200" cy="502" r="14" stroke="#dd8418" />
       </g>
     </g>
 
@@ -1902,19 +2000,38 @@
     <!-- Show and hide all labels -->
     <g id="toggle_labels" class="checkbox"
        role="checkbox" tabindex="0" aria-checked="false">
-      <rect class="hit-area" x="18" y="344" width="418" height="38" />
+      <rect class="hit-area" x="18" y="344" width="206" height="38" />
       <rect class="box" x="22" y="350" width="26" height="26" rx="5" />
       <path class="checkmark" d="M 28 363 l 6 7 l 10 -13" />
-      <text x="60" y="370">Labels</text>
+      <text x="60" y="370" data-max-width="156">Labels</text>
+    </g>
+
+    <!-- Color the cells by their voltage (the same as the key F) -->
+    <g id="toggle_voltage_colors" class="checkbox"
+       role="checkbox" tabindex="0" aria-checked="false">
+      <rect class="hit-area" x="228" y="344" width="208" height="38" />
+      <rect class="box" x="232" y="350" width="26" height="26" rx="5" />
+      <path class="checkmark" d="M 238 363 l 6 7 l 10 -13" />
+      <text x="270" y="370" data-max-width="164">Voltage in color</text>
     </g>
 
     <!-- Show and hide the myelin sheath (takes its labels along) -->
     <g id="toggle_myelin_sheath" class="checkbox"
        role="checkbox" tabindex="0" aria-checked="false">
-      <rect class="hit-area" x="18" y="384" width="418" height="38" />
+      <rect class="hit-area" x="18" y="384" width="206" height="38" />
       <rect class="box" x="22" y="390" width="26" height="26" rx="5" />
       <path class="checkmark" d="M 28 403 l 6 7 l 10 -13" />
-      <text x="60" y="410">Myelin sheath</text>
+      <text x="60" y="410" data-max-width="156">Myelin sheath</text>
+    </g>
+
+    <!-- Oscilloscopes: the picture moves to the left (new values at the right edge), or
+         else the beam runs from left to right -->
+    <g id="toggle_scrolling" class="checkbox"
+       role="checkbox" tabindex="0" aria-checked="true">
+      <rect class="hit-area" x="228" y="384" width="208" height="38" />
+      <rect class="box" x="232" y="390" width="26" height="26" rx="5" />
+      <path class="checkmark" d="M 238 403 l 6 7 l 10 -13" />
+      <text x="270" y="410" data-max-width="164">Scrolling picture</text>
     </g>
 
     <!-- Couple the time per division of the four oscilloscopes -->
@@ -2042,8 +2159,8 @@
             fill="#c2419b" />
     </g>
 
-    <!-- Oscilloscope 1: cell body -->
-    <g id="needle_oscilloscope_1" class="needle" transform="translate(684 436) rotate(3)"
+    <!-- Oscilloscope 1: middle dendrite on the left -->
+    <g id="needle_oscilloscope_1" class="needle" transform="translate(550 490) rotate(3)"
        tabindex="0" aria-label="Electrode: Oscilloscope 1">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
@@ -2051,8 +2168,8 @@
             fill="#2e9e6b" />
     </g>
 
-    <!-- Oscilloscope 2: first node of Ranvier -->
-    <g id="needle_oscilloscope_2" class="needle" transform="translate(1072 556) rotate(15)"
+    <!-- Oscilloscope 2: axon hillock -->
+    <g id="needle_oscilloscope_2" class="needle" transform="translate(850 517) rotate(15)"
        tabindex="0" aria-label="Electrode: Oscilloscope 2">
       <rect class="grip-area" x="-16" y="-146" width="32" height="152" fill="none" />
       <path class="shaft" d="M 0 0 L -4 -92 H 4 Z" />
@@ -2087,58 +2204,58 @@
 
     <!-- Minus: all to the common ground -->
     <g id="cables_ground" stroke="#3a4750">
-      <path d="M 81 -178 C 81 -58, 142 -50, 142 81" />
-      <path d="M 316 -178 C 316 -58, 316 -50, 316 81" />
-      <path d="M 586 -178 C 586 -58, 586 -50, 586 81" />
-      <path d="M 906 -178 C 906 -58, 906 -50, 906 81" />
-      <path d="M 1226 -178 C 1226 -58, 1226 -50, 1226 81" />
-      <path d="M 1546 -178 C 1546 -58, 1546 -50, 1546 81" />
+      <path d="M 81 -102 C 81 -20, 142 -14, 142 81" />
+      <path d="M 316 -102 C 316 -20, 316 -14, 316 81" />
+      <path d="M 586 -102 C 586 -20, 586 -14, 586 81" />
+      <path d="M 906 -102 C 906 -20, 906 -14, 906 81" />
+      <path d="M 1226 -102 C 1226 -20, 1226 -14, 1226 81" />
+      <path d="M 1546 -102 C 1546 -20, 1546 -14, 1546 81" />
     </g>
 
     <!-- Plus: one cable to each needle, shape see the top of the file -->
     <g id="cables_needles">
-      <path id="cable_generator_1" d="M 166 -178 C 166 622, 19 369.2, 145.8 641.1"
+      <path id="cable_generator_1" d="M 166 -102 C 166 623.8, 30.8 394.4, 145.8 641.1"
             stroke="#d64545" />
-      <path id="cable_generator_1_b" d="M 166 -178 C 166 -88, 190.3 -57, 200.7 2.1"
+      <path id="cable_generator_1_b" d="M 166 -102 C 166 -50, 194.5 -33.2, 200.7 2.1"
             stroke="#d64545" />
-      <path id="cable_generator_1_c" d="M 166 -178 C 166 -88, 245.3 -37, 255.7 22.1"
+      <path id="cable_generator_1_c" d="M 166 -102 C 166 -46.2, 248.4 -19.1, 255.7 22.1"
             stroke="#d64545" />
-      <path id="cable_generator_2" d="M 401 -178 C 401 -8, 435 49, 409 103"
+      <path id="cable_generator_2" d="M 401 -102 C 401 22.1, 427.7 63.5, 409.2 103.1"
             stroke="#c2419b" />
-      <path id="cable_generator_2_b" d="M 401 -178 C 401 -88, 445.3 -52, 455.7 7.1"
+      <path id="cable_generator_2_b" d="M 401 -102 C 401 -48.9, 449.1 -30.2, 455.7 7.1"
             stroke="#c2419b" />
-      <path id="cable_generator_2_c" d="M 401 -178 C 401 -88, 493.3 -37, 503.7 22.1"
+      <path id="cable_generator_2_c" d="M 401 -102 C 401 -46.2, 496.2 -20.2, 503.7 22.1"
             stroke="#c2419b" />
-      <path id="cable_oscilloscope_1" d="M 686 -178 C 686 -8, 697 186, 691 296"
+      <path id="cable_oscilloscope_1" d="M 686 -102 C 686 60.2, 563 241.1, 557.3 350.2"
             stroke="#2e9e6b" />
-      <path id="cable_oscilloscope_2" d="M 1006 -178 C 1006 -8, 1137 315, 1108 421"
+      <path id="cable_oscilloscope_2" d="M 1006 -102 C 1006 35.3, 909.6 294.7, 886.2 381.8"
             stroke="#2f7fd1" />
-      <path id="cable_oscilloscope_3" d="M 1326 -178 C 1326 -8, 1383 250, 1393 360"
+      <path id="cable_oscilloscope_3" d="M 1326 -102 C 1326 43.8, 1384.5 264.9, 1392.8 359.5"
             stroke="#9158cf" />
-      <path id="cable_oscilloscope_4" d="M 1646 -178 C 1646 20, 1830 4, 1856 152"
+      <path id="cable_oscilloscope_4" d="M 1646 -102 C 1646 50.5, 1833.7 27.5, 1855.7 152.1"
             stroke="#dd8418" />
     </g>
 
     <!-- Plugs in the sockets and clamps on the ground rail -->
     <g id="plugs" stroke="none">
-      <circle cx="81" cy="-178" r="7" fill="#3a4750" />
+      <circle cx="81" cy="-102" r="7" fill="#3a4750" />
       <circle cx="142" cy="81" r="6" fill="#3a4750" />
-      <circle cx="166" cy="-178" r="7" fill="#d64545" />
-      <circle cx="316" cy="-178" r="7" fill="#3a4750" />
+      <circle cx="166" cy="-102" r="7" fill="#d64545" />
+      <circle cx="316" cy="-102" r="7" fill="#3a4750" />
       <circle cx="316" cy="81" r="6" fill="#3a4750" />
-      <circle cx="401" cy="-178" r="7" fill="#c2419b" />
-      <circle cx="586" cy="-178" r="7" fill="#3a4750" />
+      <circle cx="401" cy="-102" r="7" fill="#c2419b" />
+      <circle cx="586" cy="-102" r="7" fill="#3a4750" />
       <circle cx="586" cy="81" r="6" fill="#3a4750" />
-      <circle cx="686" cy="-178" r="7" fill="#2e9e6b" />
-      <circle cx="906" cy="-178" r="7" fill="#3a4750" />
+      <circle cx="686" cy="-102" r="7" fill="#2e9e6b" />
+      <circle cx="906" cy="-102" r="7" fill="#3a4750" />
       <circle cx="906" cy="81" r="6" fill="#3a4750" />
-      <circle cx="1006" cy="-178" r="7" fill="#2f7fd1" />
-      <circle cx="1226" cy="-178" r="7" fill="#3a4750" />
+      <circle cx="1006" cy="-102" r="7" fill="#2f7fd1" />
+      <circle cx="1226" cy="-102" r="7" fill="#3a4750" />
       <circle cx="1226" cy="81" r="6" fill="#3a4750" />
-      <circle cx="1326" cy="-178" r="7" fill="#9158cf" />
-      <circle cx="1546" cy="-178" r="7" fill="#3a4750" />
+      <circle cx="1326" cy="-102" r="7" fill="#9158cf" />
+      <circle cx="1546" cy="-102" r="7" fill="#3a4750" />
       <circle cx="1546" cy="81" r="6" fill="#3a4750" />
-      <circle cx="1646" cy="-178" r="7" fill="#dd8418" />
+      <circle cx="1646" cy="-102" r="7" fill="#dd8418" />
     </g>
 
   </g>
@@ -2401,18 +2518,23 @@
         return steps;
       }
 
+      // offAtZero: the value 0 switches something off and shows as "0 (off)";
+      // secondsUnit: from 1000 ms on, the value shows in seconds with this unit
       const CONTROLS = {
         pulse_voltage: {              // height of the pulses, negative = reversed polarity
           unit: 'mV',
           steps: evenSteps(-200, 200, 5),
+          offAtZero: true,
         },
         pulse_duration: {             // 0 = the generator emits no pulses at all
           unit: 'ms',
           steps: [0, 0.1, 0.2, 0.5, 1, 2, 5, 10],
+          offAtZero: true,
         },
         pulse_gap: {                  // pause from the end of a pulse to the next pulse
           unit: 'ms',                 // 0 = no train, single pulses only
           steps: [0, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000],
+          offAtZero: true,
         },
         volts_per_div: {
           unit: 'mV/Div',
@@ -2420,24 +2542,37 @@
         },
         time_per_div: {
           unit: 'ms/Div',
-          steps: [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100],
+          steps: [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000],
+          secondsUnit: 's/Div',
+        },
+        center_voltage: {             // voltage on the center line of the screen
+          unit: 'mV',
+          steps: evenSteps(-100, 100, 10),
         },
       };
 
       /** Moves a control on by delta steps (0 = only show it again). */
       function setControl(control, delta) {
-        const { unit, steps } = CONTROLS[control.dataset.control];
+        const { unit, steps, offAtZero, secondsUnit } = CONTROLS[control.dataset.control];
         const previous = steps.indexOf(Number(control.dataset.value));
         const next = Math.min(Math.max(previous + delta, 0), steps.length - 1);
 
         control.dataset.value = steps[next];
+        let shown = steps[next];
+        let shownUnit = unit;
+        if (secondsUnit && shown >= 1000) {
+          shown = shown / 1000;
+          shownUnit = secondsUnit;
+        }
         const locale = LANGUAGES[language].numbers;
-        const number = steps[next].toLocaleString(locale, { useGrouping: false })
+        const number = shown.toLocaleString(locale, { useGrouping: false })
           .replace('-', '−');         // a real minus sign, as at the sockets
         const value = control.querySelector('.value');
-        value.textContent = steps[next] === 0
-          ? '0 (' + translate('off') + ')'
-          : number + ' ' + unit;
+        if (offAtZero && shown === 0) {
+          value.textContent = '0 (' + translate('off') + ')';
+        } else {
+          value.textContent = number + ' ' + shownUnit;
+        }
         fitText(value);
 
         // At the end of the range the button in that direction fades
@@ -2475,14 +2610,14 @@
 
       // ----- Oscilloscopes: screen and buttons (the beam follows in the simulation) -----
 
-      // Screen in the coordinates of the device: 11 x 10 divisions of 20 units each
-      const SCREEN = { left: 40, right: 260, top: 56, bottom: 256, division: 20 };
+      // Screen in the coordinates of the device: 12 x 12 divisions of 20 units each
+      const SCREEN = { left: 30, right: 270, top: 56, bottom: 296, division: 20 };
 
       // Thin strips at the bottom of the screen for the pulses (not to scale in mV), below
-      // the undershoot of an action potential at 20 mV/Div
+      // the undershoot of an action potential as at the start (20 mV/Div, center -20 mV)
       const PULSE_TRACE = {
-        1: { top: 234, bottom: 242 },
-        2: { top: 246, bottom: 254 },
+        1: { top: 274, bottom: 282 },
+        2: { top: 286, bottom: 294 },
       };
 
       const controlValue = (id) => Number(byId(id).dataset.value);
@@ -2558,13 +2693,16 @@
         });
       }
 
-      /** Takes over the chosen slow motion, also while the time is running. */
+      /** Takes over the chosen slow motion, also while the time is running. After a
+          change the oscilloscopes start a new picture, unless the clock stands at zero. */
       function chooseSlowMotion(option) {
+        const changed = Number(option.dataset.factor) !== slowMotion;
         slowMotion = Number(option.dataset.factor);
         document.querySelectorAll('#slow_motion .option').forEach((other) => {
           other.setAttribute('aria-checked', other === option ? 'true' : 'false');
         });
         followSlowMotion();
+        if (changed && state !== 'stop') clearScreens();
       }
 
 
@@ -2624,7 +2762,7 @@
       }
 
 
-      // ----- Control box: labels and myelin sheath -----
+      // ----- Control box: labels, voltage colors, myelin sheath and picture -----
 
       const isOn = (checkbox) => checkbox.getAttribute('aria-checked') === 'true';
 
@@ -2637,7 +2775,7 @@
         }
       }
 
-      /** Shows labels and myelin sheath the way the two checkboxes are set. */
+      /** Shows labels, voltage colors and myelin sheath the way the checkboxes are set. */
       function showLayers() {
         const labels = isOn(byId('toggle_labels'));
         const myelinSheath = isOn(byId('toggle_myelin_sheath'));
@@ -2646,6 +2784,7 @@
         applyMyelin(cell, myelinSheath);
         // The myelin sheath takes its labels along
         showGroup('labels_myelin', labels && myelinSheath);
+        showVoltageColors(isOn(byId('toggle_voltage_colors')));
 
         // Hidden texts cannot be measured, so fit them now
         document.querySelectorAll('[data-max-width]').forEach(fitText);
@@ -2655,6 +2794,8 @@
         checkbox.setAttribute('aria-checked', isOn(checkbox) ? 'false' : 'true');
         if (checkbox.id === 'toggle_same_time') {
           if (isOn(checkbox)) coupleTimes();
+        } else if (checkbox.id === 'toggle_scrolling') {
+          drawScopes();
         } else {
           showLayers();
         }
@@ -3638,14 +3779,20 @@
       }
 
       // Oscilloscopes: each step, the voltage at each oscilloscope needle and the pulses of
-      // the generators go into a record as long as the longest sweep. The screens draw
-      // from it: the beam runs freely from left to right, ahead of it the last sweep.
-      const REST_LINE = SCREEN.bottom - 2 * SCREEN.division;   // y of the resting potential
-      const COLUMNS = SCREEN.right - SCREEN.left;              // the beam: one column per unit
+      // the generators are recorded in two rings: step by step for the last 240 ms, and in
+      // blocks of 1 ms for the longest sweep (24 s). A block keeps only its first, lowest,
+      // highest and last value, like the peak detection of digital oscilloscopes, so no
+      // action potential gets lost. The screens draw from the records. With "Scrolling
+      // picture" the newest values appear at the right edge and the picture moves to the
+      // left; without, the beam runs from left to right, ahead of it the last sweep.
+      const CENTER_LINE = (SCREEN.top + SCREEN.bottom) / 2;    // y of the center voltage
+      const COLUMNS = SCREEN.right - SCREEN.left;              // one column per unit
       const DIVISIONS = COLUMNS / SCREEN.division;             // across the screen
       const BEAM_GAP = 4;             // columns ahead of the beam stay empty
+      const BLOCK = 20;               // steps per block
+      const STEP_RECORD = COLUMNS * BLOCK + 1;   // steps: enough while a column < a block
       const LONGEST_SWEEP = DIVISIONS * Math.max(...CONTROLS.time_per_div.steps);   // ms
-      const RECORD = Math.ceil(LONGEST_SWEEP / STEP) + 1;      // steps of the longest sweep
+      const BLOCK_RECORD = Math.ceil(LONGEST_SWEEP / (BLOCK * STEP)) + 2;   // blocks
 
       const scopes = [1, 2, 3, 4].map((number) => {
         const id = 'oscilloscope_' + number;
@@ -3653,24 +3800,48 @@
           id,
           needle: needles.find((needle) => needle.element.id === 'needle_' + id),
           trace: byId(id + '_trace'),
-          record: new Float32Array(RECORD),     // mV at the needle per step, as a ring
+          zero: byId(id + '_zero'),
+          steps: new Float32Array(STEP_RECORD),         // mV at the needle per step
+          blocks: new Float32Array(4 * BLOCK_RECORD),   // per block: first, low, high, last
         };
       });
-      const pulseRecord = new Uint8Array(RECORD);   // per step: 1, 2 or 3 as in simulate
+      const pulseSteps = new Uint8Array(STEP_RECORD);   // per step: 1, 2 or 3 as in simulate
+      const pulseBlocks = new Uint8Array(BLOCK_RECORD); // per block: all its pulses
+
+      let clearedAt = -Infinity;      // ms: the screens show nothing from before this time
 
       /** Writes the step just calculated into the records: the voltage at the points
           that the oscilloscope needles touch (0 mV in the medium) and the pulses. */
       function recordStep(measured, pulses) {
-        const slot = cell.steps % RECORD;
+        const step = cell.steps;
+        const slot = step % STEP_RECORD;
+        const block = Math.floor(step / BLOCK) % BLOCK_RECORD;
+        const newBlock = step % BLOCK === 0;
         scopes.forEach((scope, k) => {
-          scope.record[slot] = measured[k] < 0 ? 0 : cell.voltage[measured[k]];
+          const value = measured[k] < 0 ? 0 : cell.voltage[measured[k]];
+          scope.steps[slot] = value;
+          const b = 4 * block;
+          if (newBlock) {
+            scope.blocks[b] = value;
+            scope.blocks[b + 1] = value;
+            scope.blocks[b + 2] = value;
+          } else {
+            scope.blocks[b + 1] = Math.min(scope.blocks[b + 1], value);
+            scope.blocks[b + 2] = Math.max(scope.blocks[b + 2], value);
+          }
+          scope.blocks[b + 3] = value;
         });
-        pulseRecord[slot] = pulses;
+        pulseSteps[slot] = pulses;
+        if (newBlock) {
+          pulseBlocks[block] = pulses;
+        } else {
+          pulseBlocks[block] |= pulses;
+        }
       }
 
       /** Recorded value of a step; before the start the value at the start. */
       function recorded(record, step) {
-        return record[Math.max(step, 0) % RECORD];
+        return record[Math.max(step, 0) % STEP_RECORD];
       }
 
       /** Value at a time between two steps, in steps from the start. */
@@ -3681,30 +3852,98 @@
         return recorded(record, before) * (1 - share) + after * share;
       }
 
-      /** For each column of the screen: the steps it shows (first, last), or the position
-          between two steps if it is narrower than a step (at), or null in the gap ahead of
-          the beam. Left of the beam the current sweep, right of it the last one. */
+      /** The first step at or after a time in ms (the margin absorbs rounding errors). */
+      const firstStepFrom = (ms) => Math.ceil(ms / STEP - 1e-6);
+
+      /** First, lowest, highest and last value and the pulses of a column that shows the
+          time from start to end (ms): from the steps, or from the blocks if the column is
+          at least a block wide. Before the start the value at the start. */
+      function columnValues(scope, start, end, fromBlocks) {
+        const first = Math.max(firstStepFrom(start), 0);
+        const last = Math.min(firstStepFrom(end) - 1, cell.steps);
+        if (last < 0) {
+          const value = fromBlocks ? scope.blocks[0] : scope.steps[0];
+          return { first: value, low: value, high: value, last: value, pulses: 0 };
+        }
+        if (last < first) {
+          // Narrower than a step: the value in between
+          const at = Math.min((start + end) / 2 / STEP, cell.steps);
+          const value = between(scope.steps, at);
+          const pulses = pulseSteps[Math.floor(at) % STEP_RECORD];
+          return { first: value, low: value, high: value, last: value, pulses };
+        }
+
+        let low = Infinity;
+        let high = -Infinity;
+        let pulses = 0;
+        if (fromBlocks) {
+          const firstBlock = Math.floor(first / BLOCK);
+          const lastBlock = Math.floor(last / BLOCK);
+          for (let block = firstBlock; block <= lastBlock; block++) {
+            const slot = block % BLOCK_RECORD;
+            low = Math.min(low, scope.blocks[4 * slot + 1]);
+            high = Math.max(high, scope.blocks[4 * slot + 2]);
+            pulses |= pulseBlocks[slot];
+          }
+          return {
+            first: scope.blocks[4 * (firstBlock % BLOCK_RECORD)],
+            low,
+            high,
+            last: scope.blocks[4 * (lastBlock % BLOCK_RECORD) + 3],
+            pulses,
+          };
+        }
+        for (let step = first; step <= last; step++) {
+          const value = recorded(scope.steps, step);
+          low = Math.min(low, value);
+          high = Math.max(high, value);
+          pulses |= pulseSteps[step % STEP_RECORD];
+        }
+        return {
+          first: recorded(scope.steps, first),
+          low,
+          high,
+          last: recorded(scope.steps, last),
+          pulses,
+        };
+      }
+
+      /** For each column of the screen its values (see columnValues), or null where the
+          screen stays empty: just ahead of the beam, and before the screens were cleared. */
       function screenColumns(scope) {
         const sweep = DIVISIONS * controlValue(scope.id + '_time');    // ms
-        const sweepStart = Math.floor(cell.time / sweep) * sweep;
-        const beam = Math.floor((cell.time - sweepStart) / sweep * COLUMNS);
+        const width = sweep / COLUMNS;                                 // ms per column
+        const fromBlocks = width >= BLOCK * STEP;
+        const now = cell.time;
+        const scrolling = isOn(byId('toggle_scrolling'));
+
+        // Scrolling: the newest column at the right edge; the picture moves by whole
+        // columns, counted from time 0
+        const newest = Math.floor(now / width);
+        // Beam: the sweeps count from time 0 or from the last clearing of the screens
+        const origin = Number.isFinite(clearedAt) ? clearedAt : 0;
+        const sweepStart = origin + Math.floor((now - origin) / sweep) * sweep;
+        const beam = Math.floor((now - sweepStart) / width);
+
         const columns = [];
         for (let c = 0; c < COLUMNS; c++) {
-          const ahead = c - beam;
-          if (ahead > 0 && ahead <= BEAM_GAP) {
+          let start;
+          if (scrolling) {
+            start = (newest - (COLUMNS - 1) + c) * width;
+          } else {
+            const ahead = c - beam;
+            if (ahead > 0 && ahead <= BEAM_GAP) {
+              columns.push(null);
+              continue;
+            }
+            start = (ahead > 0 ? sweepStart - sweep : sweepStart) + c * width;
+          }
+          const end = start + width;
+          if (end <= clearedAt) {
             columns.push(null);
             continue;
           }
-          const start = (ahead > 0 ? sweepStart - sweep : sweepStart) + c * sweep / COLUMNS;
-          const end = start + sweep / COLUMNS;
-          const first = Math.ceil(start / STEP);
-          const last = Math.min(Math.ceil(end / STEP) - 1, cell.steps);
-          if (last >= first) {
-            columns.push({ first, last });
-          } else {
-            const at = Math.min((start + end) / 2 / STEP, cell.steps);
-            columns.push({ first: Math.floor(at), last: Math.floor(at), at });
-          }
+          columns.push(columnValues(scope, Math.max(start, clearedAt), end, fromBlocks));
         }
         return columns;
       }
@@ -3712,13 +3951,21 @@
       /** Draws the trace and the selected pulse strips of one oscilloscope. */
       function drawScope(scope) {
         const millivolts = controlValue(scope.id + '_voltage');
-        const toY = (value) => {
-          const y = REST_LINE - (value - REST) / millivolts * SCREEN.division;
-          return toTenths(Math.min(Math.max(y, SCREEN.top), SCREEN.bottom));
-        };
+        const center = controlValue(scope.id + '_center');
+        const yOf = (value) => CENTER_LINE - (value - center) / millivolts * SCREEN.division;
+        const toY = (value) => toTenths(Math.min(Math.max(yOf(value), SCREEN.top), SCREEN.bottom));
         const columns = screenColumns(scope);
 
-        // The trace: in each column from the first value over lowest and highest to the
+        // The line of 0 mV, only while it lies on the screen
+        const zero = yOf(0);
+        if (zero >= SCREEN.top && zero <= SCREEN.bottom) {
+          scope.zero.setAttribute('d',
+            'M ' + SCREEN.left + ' ' + toTenths(zero) + ' H ' + SCREEN.right);
+        } else {
+          scope.zero.setAttribute('d', '');
+        }
+
+        // The trace: in each column from the first value over the highest and lowest to the
         // last, so that no action potential gets lost at a long time per division
         let trace = '';
         let drawing = false;
@@ -3728,22 +3975,11 @@
             return;
           }
           const x = SCREEN.left + c + 0.5;
-          if (column.at !== undefined) {
-            const value = between(scope.record, column.at);
-            trace += (drawing ? ' L ' : ' M ') + x + ' ' + toY(value);
-            drawing = true;
-            return;
+          trace += (drawing ? ' L ' : ' M ') + x + ' ' + toY(column.first);
+          if (column.high > column.low) {
+            trace += ' L ' + x + ' ' + toY(column.high) + ' L ' + x + ' ' + toY(column.low);
+            trace += ' L ' + x + ' ' + toY(column.last);
           }
-          let low = Infinity;
-          let high = -Infinity;
-          for (let step = column.first; step <= column.last; step++) {
-            const value = recorded(scope.record, step);
-            low = Math.min(low, value);
-            high = Math.max(high, value);
-          }
-          trace += (drawing ? ' L ' : ' M ') + x + ' ' + toY(recorded(scope.record, column.first));
-          if (high > low) trace += ' L ' + x + ' ' + toY(high) + ' L ' + x + ' ' + toY(low);
-          trace += ' L ' + x + ' ' + toY(recorded(scope.record, column.last));
           drawing = true;
         });
         scope.trace.setAttribute('d', trace.trim());
@@ -3764,11 +4000,7 @@
               level = null;
               return;
             }
-            let on = false;
-            for (let step = Math.max(column.first, 0); step <= column.last; step++) {
-              if (pulseRecord[step % RECORD] & generator) on = true;
-            }
-            const y = on ? top : bottom;
+            const y = (column.pulses & generator) ? top : bottom;
             const x = SCREEN.left + c;
             if (level === null) {
               line += ' M ' + x + ' ' + y;
@@ -3784,6 +4016,12 @@
 
       function drawScopes() {
         scopes.forEach(drawScope);
+      }
+
+      /** After a change of the slow motion: the screens start a new picture. */
+      function clearScreens() {
+        clearedAt = cell.time;
+        drawScopes();
       }
 
       /** While the clock stands at zero, the screens show at once what the needles touch. */
@@ -3830,10 +4068,11 @@
         generators[number - 1].trainStart = on ? cell.time : null;
       }
 
-      /** Back to the start: the cell rests, single pulses are forgotten, and pulse trains
-          that are switched on begin anew at time 0. */
+      /** Back to the start: the cell rests, single pulses are forgotten, pulse trains
+          that are switched on begin anew at time 0, and the screens show the start. */
       function restartSimulation() {
         restCell(cell);
+        clearedAt = -Infinity;
         generators.forEach((generator) => {
           generator.singleStart = null;
           if (generator.trainStart !== null) generator.trainStart = 0;
@@ -4018,17 +4257,24 @@
         });
       }
 
-      // Key F shows or hides the colors (not together with Ctrl, Alt or Cmd: Ctrl+F searches)
-      let colorsBuilt = false;
-      document.addEventListener('keydown', (event) => {
-        if (event.key !== 'f' && event.key !== 'F') return;
-        if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
-        if (!colorsBuilt) {
+      let colorsBuilt = false;        // the colors are only built when first shown
+
+      /** Shows or hides the colors of the voltage. */
+      function showVoltageColors(on) {
+        if (on && !colorsBuilt) {
           buildVoltageColors();
           colorsBuilt = true;
         }
-        showGroup('voltage_colors', byId('voltage_colors').getAttribute('display') === 'none');
+        showGroup('voltage_colors', on);
         drawVoltages();
+      }
+
+      // Key F does the same as the checkbox "Voltage in color" (not together with Ctrl, Alt
+      // or Cmd: Ctrl+F searches)
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'f' && event.key !== 'F') return;
+        if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+        toggleCheckbox(byId('toggle_voltage_colors'));
       });
 
 
@@ -4074,12 +4320,17 @@
           'Increase voltage': 'Spannung erhöhen',
           'Decrease time': 'Zeit verringern',
           'Increase time': 'Zeit erhöhen',
+          'Center': 'Mitte',
+          'Decrease center': 'Mitte verringern',
+          'Increase center': 'Mitte erhöhen',
           'Electrode': 'Nadel',
           // Control box
           'Slow motion': 'Zeitlupe',
           'Language': 'Sprache',
           'Labels': 'Beschriftung',
           'Myelin sheath': 'Myelinscheide',
+          'Voltage in color': 'Spannung farbig',
+          'Scrolling picture': 'Bild verschiebt sich',
           'Same time on all oscilloscopes': 'Gleiche Zeit an allen Oszilloskopen',
           'Playback': 'Wiedergabe',
           'Start': 'Start',
@@ -4132,11 +4383,16 @@
           'Increase voltage': 'Aumentar la tensión',
           'Decrease time': 'Reducir el tiempo',
           'Increase time': 'Aumentar el tiempo',
+          'Center': 'Centro',
+          'Decrease center': 'Reducir el centro',
+          'Increase center': 'Aumentar el centro',
           'Electrode': 'Electrodo',
           'Slow motion': 'Cámara lenta',
           'Language': 'Idioma',
           'Labels': 'Etiquetas',
           'Myelin sheath': 'Vaina de mielina',
+          'Voltage in color': 'Tensión en color',
+          'Scrolling picture': 'Desplazar imagen',
           'Same time on all oscilloscopes': 'Mismo tiempo en todos los osciloscopios',
           'Playback': 'Reproducción',
           'Start': 'Iniciar',
@@ -4188,11 +4444,16 @@
           'Increase voltage': 'Augmenter la tension',
           'Decrease time': 'Diminuer le temps',
           'Increase time': 'Augmenter le temps',
+          'Center': 'Centre',
+          'Decrease center': 'Diminuer le centre',
+          'Increase center': 'Augmenter le centre',
           'Electrode': 'Électrode',
           'Slow motion': 'Ralenti',
           'Language': 'Langue',
           'Labels': 'Légendes',
           'Myelin sheath': 'Gaine de myéline',
+          'Voltage in color': 'Tension en couleur',
+          'Scrolling picture': 'Image défilante',
           'Same time on all oscilloscopes': 'Même temps sur tous les oscilloscopes',
           'Playback': 'Lecture',
           'Start': 'Démarrer',
@@ -4244,11 +4505,16 @@
           'Increase voltage': '增大电压',
           'Decrease time': '减小时间',
           'Increase time': '增大时间',
+          'Center': '中心',
+          'Decrease center': '减小中心电压',
+          'Increase center': '增大中心电压',
           'Electrode': '电极',
           'Slow motion': '慢放',
           'Language': '语言',
           'Labels': '标注',
           'Myelin sheath': '髓鞘',
+          'Voltage in color': '电压着色',
+          'Scrolling picture': '画面滚动',
           'Same time on all oscilloscopes': '所有示波器时间相同',
           'Playback': '播放',
           'Start': '开始',
