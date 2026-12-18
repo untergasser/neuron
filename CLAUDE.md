@@ -132,8 +132,8 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
   from blocks of 1 ms), never an average.
 - The myelin sheath takes its labels along when it is hidden. The axon runs
   continuously underneath.
-- Tutorial: at the synapse first the experiments that measure its properties, then the
-  explanation with the picture. Poisons come after the summation, but for both courses.
+- Tutorial: at the excitatory and the inhibitory synapse first the experiments that measure
+  the properties, then the explanation. Poisons come after the summation, but for both courses.
 
 ## Meaning of the settings
 

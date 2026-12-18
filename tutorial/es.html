@@ -234,36 +234,24 @@
     </section>
 
     <section class="experiment" id="experiment-1">
-      <h4>Experimento 1: medir dentro y fuera</h4>
+      <h4>Experimento 1: leer y ajustar</h4>
       <p><strong>Montaje:</strong> Restablecer. El reloj sigue parado.</p>
       <ol>
         <li>
           Leer la tensión en el osciloscopio 1. Su aguja (cable verde) está en una dendrita de la
           célula amarilla.
         </li>
-        <li>
-          Tomar la aguja por el mango y llevarla al medio, a un lugar sin célula. Leer de nuevo.
-        </li>
-        <li>
-          Volver a poner la aguja en la célula amarilla. Ajustar «Centro» a −70&nbsp;mV y después
-          «Tensión» a 5&nbsp;mV/Div.
-        </li>
+        <li>Ajustar «Centro» a −70&nbsp;mV y después «Tensión» a 5&nbsp;mV/Div.</li>
       </ol>
       <ol class="questions">
-        <li>¿Qué muestra el osciloscopio en la célula y qué muestra en el medio?</li>
-        <li>¿Cómo se explica el valor en el medio?</li>
-        <li>¿Qué cambia en el paso 3 y qué sigue igual?</li>
+        <li>¿Qué tensión muestra el osciloscopio en el paso 1?</li>
+        <li>¿Qué cambia en el paso 2 y qué sigue igual?</li>
       </ol>
       <details>
         <summary>Resultado</summary>
+        <p>La curva está 3,5 divisiones por debajo de la línea de 0&nbsp;mV: −70&nbsp;mV.</p>
         <p>
-          En la célula, la curva está 3,5 divisiones por debajo de la línea de 0&nbsp;mV:
-          −70&nbsp;mV. En el medio son 0&nbsp;mV, porque allí los dos puntos de medición están fuera
-          y entre ellos no hay tensión. En los experimentos reales, la aguja es un microelectrodo:
-          su punta mide solo una milésima de milímetro aproximadamente.
-        </p>
-        <p>
-          En el paso 3, la curva pasa al centro de la pantalla y la línea de 0&nbsp;mV desaparece.
+          En el paso 2, la curva pasa al centro de la pantalla y la línea de 0&nbsp;mV desaparece.
           La medición sigue siendo −70&nbsp;mV. Los cambios pequeños se ven ahora cuatro veces más
           grandes.
         </p>
@@ -548,6 +536,10 @@
           Antes de clavar la aguja son 0&nbsp;mV, porque los dos puntos de medición están en el
           medio. Al clavarla, la curva salta a −70&nbsp;mV y se queda ahí mientras no llegue ningún
           estímulo. En los otros lugares el valor es el mismo.
+        </p>
+        <p>
+          En los experimentos reales, la aguja es un microelectrodo: su punta mide solo una milésima
+          de milímetro aproximadamente.
         </p>
         <p class="key">
           En reposo, el interior de una neurona tiene carga negativa respecto al exterior,
@@ -1353,35 +1345,53 @@
 
     <h3 id="inhibition">13 La sinapsis inhibidora</h3>
     <p>
-      El axón rojo tiene una sinapsis inhibidora. Su neurotransmisor, por ejemplo GABA, abre canales
-      de Cl⁻. El Cl⁻ entra y el interior se vuelve algo más negativo: un <strong>potencial
-      postsináptico inhibidor (PIPS)</strong>.
+      Cuatro axones terminan en la célula amarilla. ¿Actúan igual todas sus sinapsis? Primero se
+      mide, después sigue la explicación.
     </p>
     <section class="experiment" id="experiment-16">
-      <h4>Experimento 16: PIPS y PEPS</h4>
+      <h4>Experimento 16: comparar sinapsis</h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Llevar la aguja del estimulador 1 del axón turquesa
-        al rojo. Ajustar en el osciloscopio 1 el centro a −70&nbsp;mV y la tensión a 1&nbsp;mV/Div.
-        Cámara lenta 100×, después tiempo 5&nbsp;ms/Div. Antes de cada medición, pulsar «Detener».
+        <strong>Montaje:</strong> Restablecer. Ajustar en el osciloscopio 1 el centro a −70&nbsp;mV
+        y la tensión a 2&nbsp;mV/Div. Cámara lenta 100×, después tiempo 5&nbsp;ms/Div. Antes de cada
+        medición, pulsar «Detener», después el pulso único y después «Iniciar». Leer en el
+        osciloscopio 1 cuánto y en qué dirección se aleja la curva de −70&nbsp;mV.
       </p>
       <ol>
-        <li>Activar solo el estimulador 1 (rojo) y leer la altura del PIPS.</li>
+        <li>Estimular el axón verde (estimulador 2) y después el turquesa (estimulador 1).</li>
         <li>
-          Ajustar la tensión del osciloscopio 1 a 2&nbsp;mV/Div. Activar solo el estimulador 2
-          (verde) y leer la altura del PEPS.
+          Poner la aguja del estimulador 2 en el axón salmón y medir; después, ponerla en el axón
+          rojo y medir.
         </li>
-        <li>Activar los dos al mismo tiempo.</li>
+        <li>
+          Poner además una segunda aguja del estimulador 2 en el axón verde. Ahora estimula el rojo
+          y el verde al mismo tiempo.
+        </li>
       </ol>
       <ol class="questions">
-        <li>¿En qué se diferencian el PIPS y el PEPS?</li>
-        <li>¿Qué hace el PIPS con el PEPS?</li>
+        <li>¿En qué se diferencian los cuatro axones por su efecto?</li>
+        <li>¿Qué cabría esperar para el rojo y el verde juntos y qué se mide?</li>
       </ol>
       <details>
         <summary>Resultado</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">axón estimulado</th>
+              <th scope="col">mayor desviación de −70&nbsp;mV</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>verde</td><td>unos +9&nbsp;mV</td></tr>
+            <tr><td>turquesa</td><td>unos +11&nbsp;mV</td></tr>
+            <tr><td>salmón</td><td>unos +10&nbsp;mV</td></tr>
+            <tr><td>rojo</td><td>unos −2&nbsp;mV</td></tr>
+            <tr><td>rojo y verde juntos</td><td>unos +6&nbsp;mV</td></tr>
+          </tbody>
+        </table>
         <p>
-          El PIPS baja la tensión unos 2&nbsp;mV, el PEPS la sube unos 9&nbsp;mV. Los dos juntos dan
-          solo unos 6&nbsp;mV. El PIPS le quita al PEPS, por tanto, más que su propia altura: los
-          canales de Cl⁻ abiertos amortiguan además la despolarización.
+          El verde, el turquesa y el salmón suben la tensión hacia el umbral; el rojo la baja.
+          Juntos cabría esperar 9 − 2 = 7&nbsp;mV, pero se miden solo unos 6&nbsp;mV. El rojo le
+          quita al verde, por tanto, más de lo que logra por sí solo.
         </p>
       </details>
     </section>
@@ -1432,6 +1442,39 @@
         </p>
       </details>
     </section>
+
+    <h4 id="inhibition-explained">Explicación: excitadora o inhibidora</h4>
+    <p>
+      Cómo actúa una sinapsis depende de qué canales abre su neurotransmisor en la célula que está
+      detrás:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">sinapsis excitadora</th>
+          <th scope="col">sinapsis inhibidora</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Neurotransmisor, por ejemplo</th><td>acetilcolina</td><td>GABA</td></tr>
+        <tr><th scope="row">Canales abiertos</th><td>entra Na⁺</td><td>entra Cl⁻</td></tr>
+        <tr>
+          <th scope="row">Tensión</th>
+          <td>sube, hacia el umbral</td>
+          <td>baja, se aleja del umbral</td>
+        </tr>
+        <tr>
+          <th scope="row">Nombre</th>
+          <td>potencial postsináptico excitador (PEPS)</td>
+          <td>potencial postsináptico inhibidor (PIPS)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      En la simulación, los canales de Cl⁻ abiertos amortiguan además cada PEPS. Por eso, en el
+      experimento 16, el rojo y el verde juntos dan menos que su suma.
+    </p>
 
     <section class="task" id="task-9">
       <h4>Ejercicio 9: dos clases de señales</h4>

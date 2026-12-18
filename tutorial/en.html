@@ -233,37 +233,24 @@
     </section>
 
     <section class="experiment" id="experiment-1">
-      <h4>Experiment 1: Measuring inside and outside</h4>
+      <h4>Experiment 1: Reading and adjusting</h4>
       <p><strong>Setup:</strong> Reset. The clock stays at zero.</p>
       <ol>
         <li>
           Read the voltage on oscilloscope 1. Its needle (green cable) sits in a dendrite of the
           yellow cell.
         </li>
-        <li>
-          Take the needle by its handle and drag it into the medium, to a place without a cell. Read
-          again.
-        </li>
-        <li>
-          Put the needle back into the yellow cell. Set “Center” to −70&nbsp;mV, then “Voltage” to
-          5&nbsp;mV/Div.
-        </li>
+        <li>Set “Center” to −70&nbsp;mV, then “Voltage” to 5&nbsp;mV/Div.</li>
       </ol>
       <ol class="questions">
-        <li>What does the oscilloscope show in the cell, and what in the medium?</li>
-        <li>How can the value in the medium be explained?</li>
-        <li>What changes in step 3, and what stays the same?</li>
+        <li>What voltage does the oscilloscope show in step 1?</li>
+        <li>What changes in step 2, and what stays the same?</li>
       </ol>
       <details>
         <summary>Evaluation</summary>
+        <p>The curve lies 3.5 divisions below the 0&nbsp;mV line: −70&nbsp;mV.</p>
         <p>
-          In the cell, the curve lies 3.5 divisions below the 0&nbsp;mV line: −70&nbsp;mV. In the
-          medium it is 0&nbsp;mV, because both measuring points are then outside, and there is no
-          voltage between them. In real experiments, the needle is a microelectrode: its tip is only
-          about a thousandth of a millimeter thick.
-        </p>
-        <p>
-          In step 3, the curve moves to the middle of the screen, and the 0&nbsp;mV line disappears.
+          In step 2, the curve moves to the middle of the screen, and the 0&nbsp;mV line disappears.
           The reading stays −70&nbsp;mV. Small changes now appear four times as large.
         </p>
       </details>
@@ -545,6 +532,10 @@
           Before the needle goes in, it is 0&nbsp;mV, because both measuring points lie in the
           medium. When it goes in, the curve jumps to −70&nbsp;mV and stays there as long as no
           stimulus comes. At the other places the value is the same.
+        </p>
+        <p>
+          In real experiments, the needle is a microelectrode: its tip is only about a thousandth of
+          a millimeter thick.
         </p>
         <p class="key">
           At rest, the inside of a neuron is negatively charged compared with the outside, usually
@@ -1342,36 +1333,55 @@
 
     <h3 id="inhibition">13 The inhibitory synapse</h3>
     <p>
-      The red axon has an inhibitory synapse. Its neurotransmitter, for example GABA, opens channels
-      for Cl⁻. Cl⁻ flows in, and the inside becomes a little more negative: an <strong>inhibitory
-      postsynaptic potential (IPSP)</strong>.
+      Four axons end at the yellow cell. Do their synapses all act in the same way? First we
+      measure, then the explanation follows.
     </p>
     <section class="experiment" id="experiment-16">
-      <h4>Experiment 16: IPSP and EPSP</h4>
+      <h4>Experiment 16: Comparing synapses</h4>
       <p>
-        <strong>Setup:</strong> Reset. Move the needle of pulse generator 1 from the turquoise to
-        the red axon. On oscilloscope 1, set the center to −70&nbsp;mV and the voltage to
-        1&nbsp;mV/Div. Slow motion 100×, then time 5&nbsp;ms/Div. Press “Stop” before each
-        measurement.
+        <strong>Setup:</strong> Reset. On oscilloscope 1, set the center to −70&nbsp;mV and the
+        voltage to 2&nbsp;mV/Div. Slow motion 100×, then time 5&nbsp;ms/Div. Before each
+        measurement, press “Stop”, then the single pulse, then “Start”. On oscilloscope 1, read how
+        far and in which direction the curve moves away from −70&nbsp;mV.
       </p>
       <ol>
-        <li>Trigger only pulse generator 1 (red) and read the height of the IPSP.</li>
         <li>
-          Set the voltage on oscilloscope 1 to 2&nbsp;mV/Div. Trigger only pulse generator 2 (green)
-          and read the height of the EPSP.
+          Stimulate the green axon (pulse generator 2), then the turquoise one (pulse generator 1).
         </li>
-        <li>Trigger both at the same time.</li>
+        <li>
+          Put the needle of pulse generator 2 into the salmon axon and measure, then put it into the
+          red axon and measure.
+        </li>
+        <li>
+          In addition, put a second needle of pulse generator 2 into the green axon. Now it
+          stimulates red and green at the same time.
+        </li>
       </ol>
       <ol class="questions">
-        <li>How do IPSP and EPSP differ?</li>
-        <li>What does the IPSP do to the EPSP?</li>
+        <li>How do the four axons differ in their effect?</li>
+        <li>What would you expect for red and green together, and what is measured?</li>
       </ol>
       <details>
         <summary>Evaluation</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">stimulated axon</th>
+              <th scope="col">largest deviation from −70&nbsp;mV</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>green</td><td>about +9&nbsp;mV</td></tr>
+            <tr><td>turquoise</td><td>about +11&nbsp;mV</td></tr>
+            <tr><td>salmon</td><td>about +10&nbsp;mV</td></tr>
+            <tr><td>red</td><td>about −2&nbsp;mV</td></tr>
+            <tr><td>red and green together</td><td>about +6&nbsp;mV</td></tr>
+          </tbody>
+        </table>
         <p>
-          The IPSP lowers the voltage by about 2&nbsp;mV, the EPSP raises it by about 9&nbsp;mV.
-          Both together give only about 6&nbsp;mV. So the IPSP costs the EPSP more than its own
-          height: the open Cl⁻ channels dampen the depolarization in addition.
+          Green, turquoise and salmon raise the voltage towards the threshold, red lowers it.
+          Together, 9 − 2 = 7&nbsp;mV would be expected, but only about 6&nbsp;mV are measured. So
+          red takes more away from green than it does on its own.
         </p>
       </details>
     </section>
@@ -1423,6 +1433,42 @@
         </p>
       </details>
     </section>
+
+    <h4 id="inhibition-explained">Explanation: Excitatory or inhibitory</h4>
+    <p>
+      How a synapse acts depends on which channels its neurotransmitter opens in the cell behind it:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">excitatory synapse</th>
+          <th scope="col">inhibitory synapse</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Neurotransmitter, for example</th>
+          <td>acetylcholine</td>
+          <td>GABA</td>
+        </tr>
+        <tr><th scope="row">Channels that open</th><td>Na⁺ flows in</td><td>Cl⁻ flows in</td></tr>
+        <tr>
+          <th scope="row">Voltage</th>
+          <td>rises, towards the threshold</td>
+          <td>falls, away from the threshold</td>
+        </tr>
+        <tr>
+          <th scope="row">Name</th>
+          <td>excitatory postsynaptic potential (EPSP)</td>
+          <td>inhibitory postsynaptic potential (IPSP)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      In the simulation, the open Cl⁻ channels also dampen every EPSP. That is why red and green
+      together give less than their sum in experiment 16.
+    </p>
 
     <section class="task" id="task-9">
       <h4>Task 9: Two sorts of signals</h4>

@@ -238,7 +238,7 @@
     </section>
 
     <section class="experiment" id="experiment-1">
-      <h4>Expérience 1&nbsp;: mesurer à l’intérieur et à l’extérieur</h4>
+      <h4>Expérience 1&nbsp;: lire et régler</h4>
       <p><strong>Montage&nbsp;:</strong> Réinitialiser. L’horloge reste arrêtée.</p>
       <ol>
         <li>
@@ -246,29 +246,18 @@
           dendrite de la cellule jaune.
         </li>
         <li>
-          Saisir l’aiguille par le manche et la tirer dans le milieu, à un endroit sans cellule.
-          Lire de nouveau.
-        </li>
-        <li>
-          Remettre l’aiguille dans la cellule jaune. Régler «&nbsp;Centre&nbsp;» sur −70&nbsp;mV,
-          puis «&nbsp;Tension&nbsp;» sur 5&nbsp;mV/Div.
+          Régler «&nbsp;Centre&nbsp;» sur −70&nbsp;mV, puis «&nbsp;Tension&nbsp;» sur 5&nbsp;mV/Div.
         </li>
       </ol>
       <ol class="questions">
-        <li>Que montre l’oscilloscope dans la cellule, et que montre-t-il dans le milieu&nbsp;?</li>
-        <li>Comment expliquer la valeur dans le milieu&nbsp;?</li>
-        <li>Qu’est-ce qui change à l’étape 3, et qu’est-ce qui reste pareil&nbsp;?</li>
+        <li>Quelle tension l’oscilloscope affiche-t-il à l’étape 1&nbsp;?</li>
+        <li>Qu’est-ce qui change à l’étape 2, et qu’est-ce qui reste pareil&nbsp;?</li>
       </ol>
       <details>
         <summary>Résultat</summary>
+        <p>La courbe se trouve 3,5 divisions sous la ligne de 0&nbsp;mV&nbsp;: −70&nbsp;mV.</p>
         <p>
-          Dans la cellule, la courbe se trouve 3,5 divisions sous la ligne de 0&nbsp;mV&nbsp;:
-          −70&nbsp;mV. Dans le milieu, on lit 0&nbsp;mV, car les deux points de mesure sont alors à
-          l’extérieur, et il n’y a pas de tension entre eux. Dans les vraies expériences, l’aiguille
-          est une microélectrode&nbsp;: sa pointe ne mesure qu’environ un millième de millimètre.
-        </p>
-        <p>
-          À l’étape 3, la courbe passe au milieu de l’écran, et la ligne de 0&nbsp;mV disparaît. La
+          À l’étape 2, la courbe passe au milieu de l’écran, et la ligne de 0&nbsp;mV disparaît. La
           mesure reste −70&nbsp;mV. Les petites variations paraissent maintenant quatre fois plus
           grandes.
         </p>
@@ -580,6 +569,10 @@
           Avant la piqûre, on lit 0&nbsp;mV, car les deux points de mesure se trouvent dans le
           milieu. Au moment de la piqûre, la courbe saute à −70&nbsp;mV et y reste tant qu’aucun
           stimulus n’arrive. Aux autres endroits, la valeur est la même.
+        </p>
+        <p>
+          Dans les vraies expériences, l’aiguille est une microélectrode&nbsp;: sa pointe ne mesure
+          qu’environ un millième de millimètre.
         </p>
         <p class="key">
           Au repos, l’intérieur d’un neurone est chargé négativement par rapport à l’extérieur, en
@@ -1435,36 +1428,54 @@
 
     <h3 id="inhibition">13 La synapse inhibitrice</h3>
     <p>
-      L’axone rouge a une synapse inhibitrice. Son neurotransmetteur, par exemple le GABA, ouvre des
-      canaux Cl⁻. Le Cl⁻ entre, et l’intérieur devient un peu plus négatif&nbsp;: un
-      <strong>potentiel postsynaptique inhibiteur (PPSI)</strong>.
+      Quatre axones se terminent sur la cellule jaune. Leurs synapses agissent-elles toutes de la
+      même façon&nbsp;? On mesure d’abord, puis l’explication suit.
     </p>
     <section class="experiment" id="experiment-16">
-      <h4>Expérience 16&nbsp;: PPSI et PPSE</h4>
+      <h4>Expérience 16&nbsp;: comparer des synapses</h4>
       <p>
-        <strong>Montage&nbsp;:</strong> Réinitialiser. Déplacer l’aiguille du stimulateur 1 de
-        l’axone turquoise dans l’axone rouge. Sur l’oscilloscope 1, régler le centre sur −70&nbsp;mV
-        et la tension sur 1&nbsp;mV/Div. Ralenti 100×, puis temps 5&nbsp;ms/Div. Avant chaque
-        mesure, appuyer sur «&nbsp;Arrêter&nbsp;».
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Sur l’oscilloscope 1, régler le centre sur
+        −70&nbsp;mV et la tension sur 2&nbsp;mV/Div. Ralenti 100×, puis temps 5&nbsp;ms/Div. Avant
+        chaque mesure, appuyer sur «&nbsp;Arrêter&nbsp;», puis sur l’impulsion unique, puis sur
+        «&nbsp;Démarrer&nbsp;». Lire sur l’oscilloscope 1 de combien et dans quel sens la courbe
+        s’éloigne de −70&nbsp;mV.
       </p>
       <ol>
-        <li>Déclencher seulement le stimulateur 1 (rouge) et lire la hauteur du PPSI.</li>
+        <li>Stimuler l’axone vert (stimulateur 2), puis l’axone turquoise (stimulateur 1).</li>
         <li>
-          Régler la tension de l’oscilloscope 1 sur 2&nbsp;mV/Div. Déclencher seulement le
-          stimulateur 2 (vert) et lire la hauteur du PPSE.
+          Placer l’aiguille du stimulateur 2 dans l’axone saumon et mesurer, puis la placer dans
+          l’axone rouge et mesurer.
         </li>
-        <li>Déclencher les deux en même temps.</li>
+        <li>
+          Placer en plus une deuxième aiguille du stimulateur 2 dans l’axone vert. Il stimule
+          maintenant le rouge et le vert en même temps.
+        </li>
       </ol>
       <ol class="questions">
-        <li>En quoi le PPSI et le PPSE diffèrent-ils&nbsp;?</li>
-        <li>Que fait le PPSI au PPSE&nbsp;?</li>
+        <li>En quoi les quatre axones diffèrent-ils par leur effet&nbsp;?</li>
+        <li>À quoi s’attendre pour le rouge et le vert ensemble, et que mesure-t-on&nbsp;?</li>
       </ol>
       <details>
         <summary>Résultat</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">axone stimulé</th>
+              <th scope="col">plus grand écart par rapport à −70&nbsp;mV</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>vert</td><td>environ +9&nbsp;mV</td></tr>
+            <tr><td>turquoise</td><td>environ +11&nbsp;mV</td></tr>
+            <tr><td>saumon</td><td>environ +10&nbsp;mV</td></tr>
+            <tr><td>rouge</td><td>environ −2&nbsp;mV</td></tr>
+            <tr><td>rouge et vert ensemble</td><td>environ +6&nbsp;mV</td></tr>
+          </tbody>
+        </table>
         <p>
-          Le PPSI abaisse la tension d’environ 2&nbsp;mV, le PPSE l’élève d’environ 9&nbsp;mV. Les
-          deux ensemble ne donnent plus qu’environ 6&nbsp;mV. Le PPSI coûte donc au PPSE plus que sa
-          propre hauteur&nbsp;: les canaux Cl⁻ ouverts amortissent en plus la dépolarisation.
+          Le vert, le turquoise et le saumon élèvent la tension vers le seuil, le rouge l’abaisse.
+          Ensemble, on s’attendrait à 9 − 2 = 7&nbsp;mV, mais on ne mesure qu’environ 6&nbsp;mV. Le
+          rouge enlève donc au vert plus que ce qu’il produit seul.
         </p>
       </details>
     </section>
@@ -1519,6 +1530,43 @@
         </p>
       </details>
     </section>
+
+    <h4 id="inhibition-explained">Explication&nbsp;: excitatrice ou inhibitrice</h4>
+    <p>
+      L’effet d’une synapse dépend des canaux que son neurotransmetteur ouvre dans la cellule
+      suivante&nbsp;:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">synapse excitatrice</th>
+          <th scope="col">synapse inhibitrice</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Neurotransmetteur, par exemple</th>
+          <td>acétylcholine</td>
+          <td>GABA</td>
+        </tr>
+        <tr><th scope="row">Canaux ouverts</th><td>le Na⁺ entre</td><td>le Cl⁻ entre</td></tr>
+        <tr>
+          <th scope="row">Tension</th>
+          <td>monte, vers le seuil</td>
+          <td>baisse, s’éloigne du seuil</td>
+        </tr>
+        <tr>
+          <th scope="row">Nom</th>
+          <td>potentiel postsynaptique excitateur (PPSE)</td>
+          <td>potentiel postsynaptique inhibiteur (PPSI)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Dans la simulation, les canaux Cl⁻ ouverts amortissent en plus chaque PPSE. C’est pourquoi,
+      dans l’expérience 16, le rouge et le vert ensemble donnent moins que leur somme.
+    </p>
 
     <section class="task" id="task-9">
       <h4>Exercice 9&nbsp;: deux sortes de signaux</h4>

@@ -178,24 +178,20 @@
     </section>
 
     <section class="experiment" id="experiment-1">
-      <h4>实验 1：在细胞内外测量</h4>
+      <h4>实验 1：读数与调节</h4>
       <p><strong>准备：</strong>重置。时钟保持停止。</p>
       <ol>
         <li>读取示波器 1 的电压。它的针（绿色导线）插在黄色细胞的一条树突中。</li>
-        <li>握住针柄，把针拖到溶液中没有细胞的地方，再次读数。</li>
-        <li>把针放回黄色细胞。把“中心”设为 −70&nbsp;mV，再把“电压”设为 5&nbsp;mV/Div。</li>
+        <li>把“中心”设为 −70&nbsp;mV，再把“电压”设为 5&nbsp;mV/Div。</li>
       </ol>
       <ol class="questions">
-        <li>示波器在细胞内显示多少？在溶液中显示多少？</li>
-        <li>如何解释溶液中的数值？</li>
-        <li>第 3 步中什么改变了，什么没有变？</li>
+        <li>第 1 步中示波器显示的电压是多少？</li>
+        <li>第 2 步中什么改变了，什么没有变？</li>
       </ol>
       <details>
         <summary>结果</summary>
-        <p>
-          在细胞内，曲线位于 0&nbsp;mV 线下方 3.5 格：−70&nbsp;mV。在溶液中是 0&nbsp;mV，因为这时两个测量点都在细胞外，它们之间没有电压。在真实的实验中，针是一根微电极：它的尖端只有大约千分之一毫米粗。
-        </p>
-        <p>在第 3 步中，曲线移到屏幕中央，0&nbsp;mV 线消失。测量值仍为 −70&nbsp;mV。微小的变化现在看起来放大了四倍。</p>
+        <p>曲线位于 0&nbsp;mV 线下方 3.5 格：−70&nbsp;mV。</p>
+        <p>在第 2 步中，曲线移到屏幕中央，0&nbsp;mV 线消失。测量值仍为 −70&nbsp;mV。微小的变化现在看起来放大了四倍。</p>
       </details>
     </section>
 
@@ -377,6 +373,7 @@
       <details>
         <summary>结果</summary>
         <p>刺入前是 0&nbsp;mV，因为两个测量点都在溶液中。刺入时曲线跳到 −70&nbsp;mV，只要没有刺激就保持不变。其他位置的数值也相同。</p>
+        <p>在真实的实验中，针是一根微电极：它的尖端只有大约千分之一毫米粗。</p>
         <p class="key">静息时，神经元内部相对于外部带负电，通常约为 −70&nbsp;mV。这就是<strong>静息电位</strong>。</p>
       </details>
     </section>
@@ -931,25 +928,40 @@
     </section>
 
     <h3 id="inhibition">13 抑制性突触</h3>
-    <p>红色轴突有一个抑制性突触。它的神经递质（例如 GABA）打开 Cl⁻ 通道。Cl⁻ 流入，细胞内变得更负一些：<strong>抑制性突触后电位（IPSP）</strong>。</p>
+    <p>四条轴突终止于黄色细胞。它们的突触作用都一样吗？先测量，然后再解释。</p>
     <section class="experiment" id="experiment-16">
-      <h4>实验 16：IPSP 与 EPSP</h4>
+      <h4>实验 16：比较突触</h4>
       <p>
-        <strong>准备：</strong>重置。把脉冲发生器 1 的针从青绿色轴突移到红色轴突。把示波器 1 的中心设为 −70&nbsp;mV，电压设为 1&nbsp;mV/Div。慢放 100×，然后时间 5&nbsp;ms/Div。每次测量前按“停止”。
+        <strong>准备：</strong>重置。把示波器 1 的中心设为 −70&nbsp;mV，电压设为 2&nbsp;mV/Div。慢放 100×，然后时间 5&nbsp;ms/Div。每次测量前先按“停止”，再按单个脉冲，最后按“开始”。在示波器 1 上读出曲线偏离 −70&nbsp;mV 多少、朝哪个方向偏离。
       </p>
       <ol>
-        <li>只触发脉冲发生器 1（红色），读取 IPSP 的高度。</li>
-        <li>把示波器 1 的电压设为 2&nbsp;mV/Div。只触发脉冲发生器 2（绿色），读取 EPSP 的高度。</li>
-        <li>同时触发两台。</li>
+        <li>刺激绿色轴突（脉冲发生器 2），然后刺激青绿色轴突（脉冲发生器 1）。</li>
+        <li>把脉冲发生器 2 的针插入橙红色轴突并测量，然后插入红色轴突并测量。</li>
+        <li>再把脉冲发生器 2 的第二根针插入绿色轴突。现在它同时刺激红色和绿色轴突。</li>
       </ol>
       <ol class="questions">
-        <li>IPSP 与 EPSP 有什么不同？</li>
-        <li>IPSP 对 EPSP 有什么影响？</li>
+        <li>四条轴突的作用有什么不同？</li>
+        <li>红色和绿色一起时，预期会是多少？实际测得多少？</li>
       </ol>
       <details>
         <summary>结果</summary>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">受刺激的轴突</th>
+              <th scope="col">偏离 −70&nbsp;mV 的最大值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>绿色</td><td>约 +9&nbsp;mV</td></tr>
+            <tr><td>青绿色</td><td>约 +11&nbsp;mV</td></tr>
+            <tr><td>橙红色</td><td>约 +10&nbsp;mV</td></tr>
+            <tr><td>红色</td><td>约 −2&nbsp;mV</td></tr>
+            <tr><td>红色和绿色一起</td><td>约 +6&nbsp;mV</td></tr>
+          </tbody>
+        </table>
         <p>
-          IPSP 使电压降低约 2&nbsp;mV，EPSP 使电压升高约 9&nbsp;mV。两者一起只有约 6&nbsp;mV。因此 IPSP 使 EPSP 减少的量比它自身的高度还大：开放的 Cl⁻ 通道还会进一步减弱去极化。
+          绿色、青绿色和橙红色轴突使电压向阈值升高，红色轴突使电压降低。两者一起时，预期为 9 − 2 = 7&nbsp;mV，但实际只测得约 6&nbsp;mV。因此红色轴突使绿色轴突的作用减少的量，比它单独产生的作用还大。
         </p>
       </details>
     </section>
@@ -990,6 +1002,33 @@
         </p>
       </details>
     </section>
+
+    <h4 id="inhibition-explained">解释：兴奋还是抑制</h4>
+    <p>突触起什么作用，取决于它的神经递质在后面的细胞中打开哪些通道：</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">兴奋性突触</th>
+          <th scope="col">抑制性突触</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">神经递质，例如</th><td>乙酰胆碱</td><td>GABA</td></tr>
+        <tr><th scope="row">打开的通道</th><td>Na⁺ 流入</td><td>Cl⁻ 流入</td></tr>
+        <tr>
+          <th scope="row">电压</th>
+          <td>升高，趋向阈值</td>
+          <td>降低，远离阈值</td>
+        </tr>
+        <tr>
+          <th scope="row">名称</th>
+          <td>兴奋性突触后电位（EPSP）</td>
+          <td>抑制性突触后电位（IPSP）</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>在模拟中，打开的 Cl⁻ 通道还会减弱每个 EPSP。因此在实验 16 中，红色和绿色一起时的结果小于两者之和。</p>
 
     <section class="task" id="task-9">
       <h4>练习 9：两种信号</h4>
