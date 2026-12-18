@@ -48,8 +48,8 @@
     <h2>Aktionspotenzial</h2>
     <p>
       Erreicht die Spannung am Axonhügel die <strong>Schwelle</strong> von etwa
-      <strong>−55 mV</strong>, öffnen sich spannungsgesteuerte Na⁺-Kanäle. Dann läuft das
-      Aktionspotenzial in drei Phasen ab:
+      <strong>−55 mV</strong>, öffnen sich spannungsgesteuerte Na⁺-Kanäle; am Axonhügel
+      sitzen besonders viele davon. Dann läuft das Aktionspotenzial in drei Phasen ab:
     </p>
     <ol>
       <li>
@@ -163,10 +163,16 @@
         gerechnet. Der Zellkörper ist ein einzelner Punkt.
       </li>
       <li>
-        Jeder Punkt hat eine Membran, die Ladung speichert, Ionenkanäle für Na⁺ und K⁺ und
-        einen kleinen Leckstrom. Wie die Kanäle auf die Spannung reagieren, beschreibt das
+        Jeder Punkt hat eine Membran, die Ladung speichert, und einen kleinen Leckstrom.
+        Zellkörper, Axonhügel und Axon haben außerdem spannungsgesteuerte Na⁺- und
+        K⁺-Kanäle, der Axonhügel mehr Na⁺-Kanäle als der Zellkörper; deshalb beginnt das
+        Aktionspotenzial dort. Wie die Kanäle auf die Spannung reagieren, beschreibt das
         Modell von Hodgkin und Huxley (1952). Es beruht auf Messungen am Riesenaxon des
         Tintenfischs.
+      </li>
+      <li>
+        Die Dendriten haben keine spannungsgesteuerten Kanäle. Ein EPSP breitet sich in ihnen
+        aus und wird auf dem Weg zum Zellkörper schwächer.
       </li>
       <li>
         In jedem sehr kurzen Zeitschritt rechnet die Simulation für jeden Punkt die Ströme
@@ -195,7 +201,9 @@
       </li>
       <li>
         Ein Oszilloskop zeigt die Spannung an der Spitze seiner Nadel. Der Strahl läuft frei
-        von links nach rechts und beginnt am rechten Rand wieder links.
+        von links nach rechts und beginnt am rechten Rand wieder links. Das Ruhepotenzial
+        liegt zwei Kästchen über dem unteren Rand. Mit den Knöpfen „Impuls 1“ und „Impuls 2“
+        erscheinen darunter die Pulse der Impulsgeneratoren.
       </li>
     </ul>
 
@@ -210,8 +218,18 @@
         etwa −55 mV); die Werte des Modells sind dafür angepasst.
       </li>
       <li>
+        Die Kanäle sind gegenüber dem Modell des Tintenfisch-Axons angepasst: Sie öffnen erst
+        etwas weiter über dem Ruhepotenzial, die K⁺-Kanäle noch etwas später, und sie schalten
+        schneller. Nur so addieren sich EPSP, und das Axon folgt auch schnellen Pulsfolgen.
+      </li>
+      <li>
         In echten Nervenzellen müssen oft viele Eingänge zusammenkommen, bis die Schwelle
         erreicht ist. In der Simulation sind die EPSP so groß gewählt, dass wenige genügen.
+      </li>
+      <li>
+        Damit genug von einem EPSP am Axonhügel ankommt, leiten die Dendriten in der
+        Simulation besonders gut, und der Zellkörper ist kleiner gerechnet, als er gezeichnet
+        ist.
       </li>
       <li>Der Zellkörper ist ein einzelner Punkt, die Fasern sind Ketten aus Punkten.</li>
       <li>
@@ -220,8 +238,9 @@
         bildet die Simulation nicht ab.
       </li>
       <li>
-        Ein Reiz wirkt als Strom auf den Punkt, der der Nadel am nächsten liegt. Nadeln, die
-        nur im Medium stecken, wirken nicht.
+        Ein Reiz wirkt als Strom auf den Punkt, der der Nadel am nächsten liegt. Seine Stärke
+        ist so bemessen, dass dieselbe Einstellung überall etwa gleich stark wirkt. Nadeln,
+        die nur im Medium stecken, wirken nicht.
       </li>
       <li>
         Die Vorgänge an der Synapse sind zusammengefasst: Ca²⁺, Vesikel, Weg und Abbau des
@@ -238,7 +257,8 @@
       </li>
       <li>
         Von den nachgeschalteten Zellen sind nur Dendriten dargestellt; sie bilden selbst
-        keine Aktionspotenziale.
+        keine Aktionspotenziale. Fasern, die am Bildrand enden, gehen außerhalb weiter: Dort
+        nimmt ein Zellkörper Strom auf.
       </li>
     </ul>
 
@@ -260,6 +280,10 @@
       <li>
         Wikipedia: „Action potential“, Abschnitt zur Refraktärzeit (englisch).
         <a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: „Graded potential“ (englisch).
+        <a href="https://en.wikipedia.org/wiki/Graded_potential">en.wikipedia.org</a>
       </li>
       <li>
         A. L. Hodgkin, A. F. Huxley (1952): A quantitative description of membrane current

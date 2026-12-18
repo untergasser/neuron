@@ -8,20 +8,21 @@ Planned address: https://untergasser.github.io/neuron/
 ## Status (2026-12-17)
 
 - Drawing, devices, control box, legal notice and privacy policy are done.
-- The simulation is built in four steps: 1. calculation, stimulus and voltage colors
-  (done), 2. synapses (done), 3. oscilloscopes, 4. myelin sheath and tuning, then update
-  `about/` (it still describes the plan before steps 1 and 2, see below).
+- The simulation works: calculation, stimulus, synapses, oscilloscopes, myelin sheath,
+  voltage colors. The background pages in `about/` describe this state.
 - On GitHub the repository last contained only `LICENSE`; GitHub Pages was not set up yet.
 
 | Works | Still missing |
 |---|---|
-| Controls of all devices (steps with − and +) | Effect of the oscilloscope controls |
-| Clock with play, pause, stop and slow motion | Measured traces, flat so far (step 3) |
+| Controls of all devices (steps with − and +) | |
+| Clock with play, pause, stop and slow motion | |
 | Action potentials on the model points (Hodgkin-Huxley) | |
 | Synapses: EPSP, IPSP, summation, transmission to the right | |
-| Single pulse and pulse train stimulate what a needle touches | Running pulse traces (step 3) |
-| Key F colors the cells by their voltage | Myelin sheath acting on conduction (step 4) |
-| Checkboxes "Labels" and "Myelin sheath" (drawing only) | |
+| Single pulse and pulse train stimulate what a needle touches | |
+| Oscilloscopes: free-running trace and pulse strips | |
+| Checkbox "Myelin sheath": saltatory conduction | |
+| Key F colors the cells by their voltage | |
+| Checkbox "Labels" | |
 | Needles movable (mouse, finger, arrow keys), cables follow | |
 | Five languages, preselected from the browser | Have native speakers check the translations |
 | Model points from the shapes, key P shows them | |
@@ -149,7 +150,8 @@ ID patterns (n = device number, k = generator 1 or 2):
 - Current value of a control: `controlValue('generator_1_pulse_duration')` (stored in
   `data-value`). Steps and units: constant `CONTROLS`.
 - `drawFrame(now)` runs on every frame while play is active: `simulate()` calculates up
-  to the new time, `drawVoltages()` shows the colors. `time` is the clock in ms,
+  to the new time, `drawVoltages()` shows the colors, `drawScopes()` the screens. `time`
+  is the clock in ms,
   `cell.time` the time the calculation reached (up to one `STEP` ahead), `slowMotion`
   the factor.
 - Per frame, the real time advances by at most 100 ms (protection for background tabs),
@@ -158,8 +160,9 @@ ID patterns (n = device number, k = generator 1 or 2):
   single pulses forgotten, pulse trains that are on begin again at 0.
 - `resetAll()` uses the initial state from the SVG (`initial`). Add new controls there.
 - On/off of the generators is the `aria-pressed` of `generator_n_power`.
-- `pulseLine()` is only a preview: the first pulse always starts after one division.
-  Replace it with the real pulses later.
+- Oscilloscopes: `recordStep()` writes every step into a ring as long as the longest
+  sweep (voltage at each oscilloscope needle, pulses of the generators); `drawScope()`
+  draws from it, so a change of ms/Div while paused redraws at once.
 - `needles`: all needles with `x`, `y` (tip) and `angle`, always up to date.
   `touchedPoint(needle)` gives the model point it touches, -1 in the medium.
 - `buildModel()` returns the points (`x`, `y`, `kind`, `shape`; the cell body also
@@ -167,8 +170,9 @@ ID patterns (n = device number, k = generator 1 or 2):
   spacing.
 - `createCell(model)` prepares the calculation (membrane per kind: `MEMBRANE`; synapses:
   `findSynapses()`), `stepCell(cell)` calculates one `STEP` (0.05 ms) with the currents in
-  `cell.current`; `needleCurrent()` gives the current of a needle. The section
-  "Simulation: the membrane voltage" uses no DOM: `tools/test_simulation.js` runs it.
+  `cell.current`; `needleCurrent()` gives the current of a needle; `applyMyelin()` switches
+  the kinds in `MYELIN` (called by `showLayers()`). The section "Simulation: the membrane
+  voltage" uses no DOM: `tools/test_simulation.js` runs it.
 - Output texts that the script creates via `translate('English text')`.
 
 ## Geometry for the animation
@@ -246,19 +250,24 @@ cable shape from it and keeps it in the same proportion when the needle is moved
 
 `node tools/test_simulation.js` checks part of it; the rest was tested by hand.
 
-- Membrane after HH with resting potential −70 mV, rates for 12 °C, channels shifted so
-  that they are almost closed at rest (only then do EPSPs add up). Action potential about
-  +35 mV, 1 ms wide; about 140 units/ms. The axon hillock has more sodium channels: the
-  action potential starts there.
+- Membrane after HH with resting potential −70 mV, rates for 12 °C. `GATE_OFFSET`: the
+  channels open higher than in the paper, potassium 5 mV later than sodium; only then do
+  EPSPs add up instead of being pulled back. Action potential about +39 mV, 1 ms wide;
+  about 140 units/ms. Soma 105, hillock 150 mS/cm² sodium: the action potential starts at
+  the axon hillock.
 - Needle current scaled with the input conductance of the touched point (pulses of 1 ms),
-  so that one setting acts alike everywhere: threshold for 1 ms about 20 to 26 mV.
+  so that one setting acts alike everywhere: threshold for 1 ms about 24 to 30 mV.
 - Cell body: a cylinder of the drawn diameter, 48 units long. Dendrites: half the drawn
-  membrane, 40 times the drawn conductance along them; one EPSP: about 12 mV at the
-  synapse, 5 mV at the cell body. Fiber ends at the edge of the picture lead to a resting
+  membrane, 40 times the drawn conductance along them; one EPSP: about 8 mV at the
+  synapse, 4.5 mV at the cell body. Fiber ends at the edge of the picture lead to a resting
   cell body outside.
-- Generator 1 (turquoise axon, 3 synapses) alone: 17 mV, no action potential. Together
-  with generator 2 (green), or as a pulse train with a gap of 2 or 5 ms: action potential.
-  A needle of generator 1 on the inhibitory axon in addition: no action potential.
+- Generator 1 (turquoise axon, 3 synapses) alone: 13 mV, no action potential. Together
+  with generator 2 (green), or as a pulse train with a gap of 2 or 5 ms: action potential;
+  with a gap of 20 ms: none. A needle of generator 1 on the inhibitory axon in addition:
+  none. These hold with and without myelin; the synapse strength (1100) lies in the middle
+  of a window of about ±10 %.
+- Myelin sheath (`MYELIN`): internodes 2 % of the membrane without channels, nodes short
+  with dense channels. From oscilloscope 2 to 3: about 2.1 ms without, 0.3 ms with it.
 
 ## Still open: clarify with the user
 
@@ -285,8 +294,9 @@ The line length counts bytes: a Chinese character counts three times.
 
 Then test in the browser, **by double-click and via a web server**
 (`python3 -m http.server`): controls, single pulse (with key F the excitation runs along
-the axon), on/off, pulse buttons, play/pause/stop, reset with confirmation (also
-Escape), slow motion, both checkboxes, keys P and F (not with Ctrl),
+the axon), on/off, pulse buttons, oscilloscope traces, play/pause/stop, reset with
+confirmation (also Escape), slow motion, both checkboxes (myelin: oscilloscopes 2 and 3
+closer together in time), keys P and F (not with Ctrl),
 dragging needles (also with arrow keys), all five languages including title and footer,
 keyboard use with Tab and space, print view. No errors may appear in the console.
 

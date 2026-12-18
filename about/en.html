@@ -49,8 +49,9 @@
     <h2>Action potential</h2>
     <p>
       When the voltage at the axon hillock reaches the <strong>threshold</strong> of about
-      <strong>−55 mV</strong>, voltage-gated Na⁺ channels open. The action potential then
-      runs through three phases:
+      <strong>−55 mV</strong>, voltage-gated Na⁺ channels open; the axon hillock has a
+      particularly large number of them. The action potential then runs through three
+      phases:
     </p>
     <ol>
       <li>
@@ -162,10 +163,16 @@
         point. The cell body is a single point.
       </li>
       <li>
-        Each point has a membrane that stores charge, ion channels for Na⁺ and K⁺ and a
-        small leak current. How the channels respond to the voltage is described by the
-        model of Hodgkin and Huxley (1952). It is based on measurements on the giant axon of
-        the squid.
+        Each point has a membrane that stores charge and a small leak current. The cell
+        body, the axon hillock and the axon also have voltage-gated Na⁺ and K⁺ channels, the
+        axon hillock more Na⁺ channels than the cell body; that is why the action potential
+        starts there. How the channels respond to the voltage is described by the model of
+        Hodgkin and Huxley (1952). It is based on measurements on the giant axon of the
+        squid.
+      </li>
+      <li>
+        The dendrites have no voltage-gated channels. An EPSP spreads in them and becomes
+        weaker on its way to the cell body.
       </li>
       <li>
         In every very short time step, the simulation calculates the currents of each
@@ -194,7 +201,9 @@
       </li>
       <li>
         An oscilloscope shows the voltage at the tip of its needle. The beam runs freely
-        from left to right and starts again on the left when it reaches the right edge.
+        from left to right and starts again on the left when it reaches the right edge. The
+        resting potential lies two divisions above the bottom edge. The buttons “Pulse 1”
+        and “Pulse 2” show the pulses of the pulse generators below it.
       </li>
     </ul>
 
@@ -209,8 +218,19 @@
         about −55 mV); the values of the model are adjusted for this.
       </li>
       <li>
+        The channels are adjusted compared with the model of the squid axon: they open only
+        somewhat further above the resting potential, the K⁺ channels a little later still,
+        and they switch faster. Only then do EPSPs add up and does the axon also follow fast
+        pulse trains.
+      </li>
+      <li>
         In real neurons, many inputs often have to come together before the threshold is
         reached. In the simulation the EPSPs are chosen so large that a few are enough.
+      </li>
+      <li>
+        So that enough of an EPSP reaches the axon hillock, the dendrites conduct
+        particularly well in the simulation, and the cell body is calculated smaller than it
+        is drawn.
       </li>
       <li>The cell body is a single point, the fibers are chains of points.</li>
       <li>
@@ -219,8 +239,9 @@
         model signals outside the cells.
       </li>
       <li>
-        A stimulus acts as a current on the point closest to the needle. Needles that only
-        sit in the medium have no effect.
+        A stimulus acts as a current on the point closest to the needle. Its strength is
+        chosen so that the same setting acts about equally strongly everywhere. Needles that
+        only sit in the medium have no effect.
       </li>
       <li>
         The processes at the synapse are summarized: Ca²⁺, vesicles, path and breakdown of
@@ -236,7 +257,8 @@
       </li>
       <li>
         Of the postsynaptic cells, only dendrites are shown; they do not form action
-        potentials themselves.
+        potentials themselves. Fibers that end at the edge of the picture continue outside
+        it: a cell body there takes up current.
       </li>
     </ul>
 
@@ -258,6 +280,10 @@
       <li>
         Wikipedia: “Action potential”, section on the refractory period.
         <a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: “Graded potential”.
+        <a href="https://en.wikipedia.org/wiki/Graded_potential">en.wikipedia.org</a>
       </li>
       <li>
         A. L. Hodgkin, A. F. Huxley (1952): A quantitative description of membrane current

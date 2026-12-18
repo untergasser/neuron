@@ -50,8 +50,9 @@
     <h2>Potentiel d’action</h2>
     <p>
       Lorsque la tension au cône axonique atteint le <strong>seuil</strong> d’environ
-      <strong>−55 mV</strong>, des canaux Na⁺ voltage-dépendants s’ouvrent. Le potentiel
-      d’action se déroule alors en trois phases&nbsp;:
+      <strong>−55 mV</strong>, des canaux Na⁺ voltage-dépendants s’ouvrent&nbsp;; le cône
+      axonique en possède particulièrement beaucoup. Le potentiel d’action se déroule alors
+      en trois phases&nbsp;:
     </p>
     <ol>
       <li>
@@ -167,10 +168,16 @@
         un point. Le corps cellulaire est un seul point.
       </li>
       <li>
-        Chaque point possède une membrane qui stocke des charges, des canaux ioniques pour
-        Na⁺ et K⁺ et un petit courant de fuite. La façon dont les canaux réagissent à la
-        tension est décrite par le modèle de Hodgkin et Huxley (1952), fondé sur des mesures
-        sur l’axone géant du calmar.
+        Chaque point possède une membrane qui stocke des charges et un petit courant de
+        fuite. Le corps cellulaire, le cône axonique et l’axone ont en plus des canaux Na⁺ et
+        K⁺ voltage-dépendants, le cône axonique davantage de canaux Na⁺ que le corps
+        cellulaire&nbsp;; c’est pourquoi le potentiel d’action y commence. La façon dont les
+        canaux réagissent à la tension est décrite par le modèle de Hodgkin et Huxley (1952),
+        fondé sur des mesures sur l’axone géant du calmar.
+      </li>
+      <li>
+        Les dendrites n’ont pas de canaux voltage-dépendants. Un PPSE s’y propage et
+        s’affaiblit en chemin vers le corps cellulaire.
       </li>
       <li>
         À chaque pas de temps, très court, la simulation calcule pour chaque point les
@@ -200,7 +207,9 @@
       <li>
         Un oscilloscope affiche la tension à la pointe de son aiguille. Le faisceau balaie
         librement l’écran de gauche à droite et recommence à gauche lorsqu’il atteint le bord
-        droit.
+        droit. Le potentiel de repos se trouve deux divisions au-dessus du bord inférieur.
+        Les boutons «&nbsp;Impulsion 1&nbsp;» et «&nbsp;Impulsion 2&nbsp;» affichent en
+        dessous les impulsions des stimulateurs.
       </li>
     </ul>
 
@@ -215,9 +224,20 @@
         d’environ −55 mV)&nbsp;; les valeurs du modèle sont ajustées en conséquence.
       </li>
       <li>
+        Les canaux sont ajustés par rapport au modèle de l’axone du calmar&nbsp;: ils
+        s’ouvrent un peu plus loin au-dessus du potentiel de repos, les canaux K⁺ encore un
+        peu plus tard, et ils basculent plus vite. Ce n’est qu’ainsi que les PPSE
+        s’additionnent et que l’axone suit aussi des trains d’impulsions rapides.
+      </li>
+      <li>
         Dans les neurones réels, de nombreuses entrées doivent souvent se cumuler pour
         atteindre le seuil. Dans la simulation, les PPSE sont choisis assez grands pour que
         quelques-uns suffisent.
+      </li>
+      <li>
+        Pour qu’une part suffisante d’un PPSE atteigne le cône axonique, les dendrites
+        conduisent particulièrement bien dans la simulation, et le corps cellulaire est
+        calculé plus petit qu’il n’est dessiné.
       </li>
       <li>Le corps cellulaire est un seul point, les fibres sont des chaînes de points.</li>
       <li>
@@ -227,8 +247,9 @@
         cellules.
       </li>
       <li>
-        Un stimulus agit comme un courant sur le point le plus proche de l’aiguille. Les
-        aiguilles qui se trouvent seulement dans le milieu n’ont aucun effet.
+        Un stimulus agit comme un courant sur le point le plus proche de l’aiguille. Son
+        intensité est choisie pour que le même réglage agisse à peu près aussi fort partout.
+        Les aiguilles qui se trouvent seulement dans le milieu n’ont aucun effet.
       </li>
       <li>
         Les processus à la synapse sont résumés&nbsp;: le Ca²⁺, les vésicules, le trajet et
@@ -245,7 +266,8 @@
       </li>
       <li>
         Des cellules postsynaptiques, seules les dendrites sont représentées&nbsp;; elles ne
-        produisent pas elles-mêmes de potentiels d’action.
+        produisent pas elles-mêmes de potentiels d’action. Les fibres qui s’arrêtent au bord
+        de l’image se poursuivent au-delà&nbsp;: un corps cellulaire y absorbe du courant.
       </li>
     </ul>
 
@@ -269,6 +291,10 @@
         Wikipédia&nbsp;: «&nbsp;Action potential&nbsp;», section sur la période réfractaire
         (en anglais).
         <a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipédia&nbsp;: «&nbsp;Graded potential&nbsp;» (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Graded_potential">en.wikipedia.org</a>
       </li>
       <li>
         A. L. Hodgkin, A. F. Huxley (1952)&nbsp;: A quantitative description of membrane

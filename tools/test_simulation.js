@@ -97,22 +97,27 @@ function nearest(shape, x, y) {
   return best;
 }
 
-/** From rest: a pulse from 0.5 ms on at the targets, then onStep after every step. */
-function run({ targets, voltage, duration, total, onStep }) {
+/** From rest: the pulses ({ point, start, voltage, duration }), onStep after every step. */
+function runPulses(pulses, total, onStep) {
   engine.restCell(cell);
-  const start = 0.5;
   const steps = Math.round(total / STEP);
   for (let s = 0; s < steps; s++) {
     const t = cell.time;
-    const inside = Math.min(t + STEP, start + duration) - Math.max(t, start);
-    const share = Math.max(inside, 0) / STEP;
     cell.current.fill(0);
-    targets.forEach((point) => {
+    pulses.forEach(({ point, start, voltage, duration }) => {
+      const inside = Math.min(t + STEP, start + duration) - Math.max(t, start);
+      const share = Math.max(inside, 0) / STEP;
       cell.current[point] += engine.needleCurrent(cell, point, voltage) * share;
     });
     engine.stepCell(cell);
     if (onStep) onStep();
   }
+}
+
+/** From rest: one pulse from 0.5 ms on at all targets. */
+function run({ targets, voltage, duration, total, onStep }) {
+  const pulses = targets.map((point) => ({ point, start: 0.5, voltage, duration }));
+  runPulses(pulses, total, onStep);
 }
 
 /** Highest voltage at each watched point, and when it first passed 0 mV. */
@@ -254,6 +259,106 @@ const tip = nearest('cell', 745, 191);
 const passive = watch([soma, tip], { targets: [tip], voltage: 70, duration: 1, total: 20 });
 check('dendrite tip stimulated: cell body stays below threshold', passive.peak.get(soma),
   passive.peak.get(soma) < -60, 'mV');
+
+
+// ----- Synapses: the experiments with the needles in their initial position -----
+
+const needles = {
+  turquoise: nearest('axon_bottom', 205, 768),          // pulse generator 1
+  green: greenNeedle,                                   // pulse generator 2
+  salmon: nearest('axon_middle', 300, 352),
+  inhibitory: nearest('axon_inhibitory', 300, 575),
+};
+const hillock = nearest('cell', 795, 505);            // its first point beside the body
+const START_LEVEL = -20;        // mV: an action potential has started when it passes this
+const oscilloscope4 = nearest('dendrite_top', 1880, 290);
+const greenSynapse = cell.synapses.find((synapse) => {
+  return model.points[synapse.from].shape === 'axon_top';
+});
+
+/** Pulses of 70 mV and 1 ms at these needles, each at the given start times. */
+function synaptic(starts, total = 40) {
+  const pulses = [];
+  Object.entries(starts).forEach(([name, times]) => {
+    times.forEach((start) => {
+      pulses.push({ point: needles[name], start, voltage: 70, duration: 1 });
+    });
+  });
+  const result = {
+    somaHigh: -Infinity, somaLow: Infinity, localHigh: -Infinity, postHigh: -Infinity,
+    fired: false, hillockFirst: null, somaFirst: null,
+  };
+  let hillockBefore = REST;
+  let somaBefore = REST;
+  // Time at which the voltage passed START_LEVEL, between the last two steps
+  const passed = (before, now) => {
+    if (before >= START_LEVEL || now < START_LEVEL) return null;
+    return cell.time - STEP + (START_LEVEL - before) / (now - before) * STEP;
+  };
+  runPulses(pulses, total, () => {
+    const voltage = cell.voltage[soma];
+    result.somaHigh = Math.max(result.somaHigh, voltage);
+    result.somaLow = Math.min(result.somaLow, voltage);
+    result.localHigh = Math.max(result.localHigh, cell.voltage[greenSynapse.to]);
+    result.postHigh = Math.max(result.postHigh, cell.voltage[oscilloscope4]);
+    if (cell.voltage[terminal1] >= 0) result.fired = true;
+    if (result.hillockFirst === null) {
+      result.hillockFirst = passed(hillockBefore, cell.voltage[hillock]);
+    }
+    if (result.somaFirst === null) result.somaFirst = passed(somaBefore, voltage);
+    hillockBefore = cell.voltage[hillock];
+    somaBefore = voltage;
+  });
+  return result;
+}
+
+/** Start times of a pulse train with this gap, during 40 ms. */
+function train(gap) {
+  const times = [];
+  for (let start = 0.5; start < 40; start += 1 + gap) times.push(start);
+  return times;
+}
+
+const kinds = cell.synapses.map((synapse) => synapse.kind);
+const inhibitory = kinds.filter((kind) => kind === 'inhibitory').length;
+check('synapses found (excitatory + inhibitory)', (kinds.length - inhibitory) + ' + '
+  + inhibitory, kinds.length === 11 && inhibitory === 1);
+
+const oneSynapse = synaptic({ green: [0.5] });
+check('generator 2 (green, 1 synapse): EPSP at the cell body', oneSynapse.somaHigh - REST,
+  !oneSynapse.fired && oneSynapse.somaHigh - REST >= 2 && oneSynapse.somaHigh - REST <= 8,
+  'mV');
+check('the same EPSP at the synapse: at least 1.5 times stronger',
+  oneSynapse.localHigh - REST,
+  oneSynapse.localHigh - REST >= 1.5 * (oneSynapse.somaHigh - REST), 'mV');
+
+const turquoise = synaptic({ turquoise: [0.5] });
+check('generator 1 (turquoise, 3 synapses): below threshold', turquoise.somaHigh - REST,
+  !turquoise.fired && turquoise.somaHigh - REST >= 10, 'mV');
+
+const both = synaptic({ turquoise: [0.5], green: [0.5] });
+check('generators 1 and 2 together: action potential at terminal 1', both.fired ? 'yes' : 'no',
+  both.fired);
+const shownTime = (time) => (time === null ? '-' : time.toFixed(2));
+check('it starts at the axon hillock (ms: hillock, cell body)',
+  shownTime(both.hillockFirst) + ', ' + shownTime(both.somaFirst),
+  both.hillockFirst !== null && (both.somaFirst === null || both.hillockFirst < both.somaFirst));
+check('the postsynaptic dendrite at oscilloscope 4: EPSP', both.postHigh - REST,
+  both.postHigh - REST >= 5 && both.postHigh - REST <= 40, 'mV');
+
+const fastTrain = synaptic({ turquoise: train(5) });
+check('generator 1, pulse train with 5 ms gap: action potential', fastTrain.fired ? 'yes' : 'no',
+  fastTrain.fired);
+const slowTrain = synaptic({ turquoise: train(20) });
+check('generator 1, pulse train with 20 ms gap: none', slowTrain.fired ? 'yes' : 'no',
+  !slowTrain.fired);
+
+const inhibited = synaptic({ turquoise: [0.5], green: [0.5], inhibitory: [0.5] });
+check('generators 1 and 2 with the inhibitory axon: none', inhibited.fired ? 'yes' : 'no',
+  !inhibited.fired);
+const ipsp = synaptic({ inhibitory: [0.5] });
+check('inhibitory synapse alone: IPSP at the cell body', ipsp.somaLow - REST,
+  ipsp.somaLow - REST <= -1, 'mV');
 
 // Speed of the calculation (only reported)
 const steps = 20000;

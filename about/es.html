@@ -49,8 +49,9 @@
     <h2>Potencial de acción</h2>
     <p>
       Cuando la tensión en el cono axónico alcanza el <strong>umbral</strong> de unos
-      <strong>−55 mV</strong>, se abren canales de Na⁺ dependientes de voltaje. Entonces el
-      potencial de acción pasa por tres fases:
+      <strong>−55 mV</strong>, se abren canales de Na⁺ dependientes de voltaje; en el cono
+      axónico hay especialmente muchos. Entonces el potencial de acción pasa por tres
+      fases:
     </p>
     <ol>
       <li>
@@ -163,10 +164,16 @@
         cuerpo celular es un único punto.
       </li>
       <li>
-        Cada punto tiene una membrana que almacena carga, canales iónicos para Na⁺ y K⁺ y
-        una pequeña corriente de fuga. Cómo reaccionan los canales a la tensión lo describe
-        el modelo de Hodgkin y Huxley (1952), basado en mediciones en el axón gigante del
-        calamar.
+        Cada punto tiene una membrana que almacena carga y una pequeña corriente de fuga. El
+        cuerpo celular, el cono axónico y el axón tienen además canales de Na⁺ y K⁺
+        dependientes de voltaje; el cono axónico tiene más canales de Na⁺ que el cuerpo
+        celular, por eso el potencial de acción empieza allí. Cómo reaccionan los canales a
+        la tensión lo describe el modelo de Hodgkin y Huxley (1952), basado en mediciones en
+        el axón gigante del calamar.
+      </li>
+      <li>
+        Las dendritas no tienen canales dependientes de voltaje. Un PEPS se propaga por ellas
+        y se debilita en su camino hacia el cuerpo celular.
       </li>
       <li>
         En cada paso de tiempo, muy breve, la simulación calcula las corrientes de cada
@@ -196,7 +203,9 @@
       <li>
         Un osciloscopio muestra la tensión en la punta de su aguja. El haz recorre la
         pantalla libremente de izquierda a derecha y vuelve a empezar por la izquierda al
-        llegar al borde derecho.
+        llegar al borde derecho. El potencial de reposo está dos divisiones por encima del
+        borde inferior. Los botones «Pulso 1» y «Pulso 2» muestran debajo los pulsos de los
+        estimuladores.
       </li>
     </ul>
 
@@ -211,8 +220,19 @@
         −70 mV, umbral de unos −55 mV); los valores del modelo están ajustados a ellos.
       </li>
       <li>
+        Los canales están ajustados respecto al modelo del axón del calamar: se abren algo
+        más por encima del potencial de reposo, los de K⁺ todavía un poco más tarde, y
+        conmutan más rápido. Solo así se suman los PEPS y el axón sigue también trenes de
+        pulsos rápidos.
+      </li>
+      <li>
         En las neuronas reales, a menudo tienen que coincidir muchas entradas para alcanzar
         el umbral. En la simulación, los PEPS son tan grandes que bastan unos pocos.
+      </li>
+      <li>
+        Para que llegue suficiente PEPS al cono axónico, en la simulación las dendritas
+        conducen especialmente bien y el cuerpo celular se calcula más pequeño de lo que está
+        dibujado.
       </li>
       <li>El cuerpo celular es un único punto; las fibras son cadenas de puntos.</li>
       <li>
@@ -221,8 +241,9 @@
         no reproduce señales fuera de las células.
       </li>
       <li>
-        Un estímulo actúa como una corriente en el punto más cercano a la aguja. Las agujas
-        que solo están en el medio no tienen efecto.
+        Un estímulo actúa como una corriente en el punto más cercano a la aguja. Su
+        intensidad está elegida de modo que el mismo ajuste actúe con una fuerza parecida en
+        todas partes. Las agujas que solo están en el medio no tienen efecto.
       </li>
       <li>
         Los procesos de la sinapsis están resumidos: el Ca²⁺, las vesículas, el recorrido y
@@ -239,7 +260,8 @@
       </li>
       <li>
         De las células postsinápticas solo se muestran dendritas; no generan potenciales de
-        acción propios.
+        acción propios. Las fibras que terminan en el borde de la imagen continúan fuera de
+        ella: allí un cuerpo celular absorbe corriente.
       </li>
     </ul>
 
@@ -261,6 +283,10 @@
       <li>
         Wikipedia: «Action potential», sección sobre el período refractario (en inglés).
         <a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Graded potential» (en inglés).
+        <a href="https://en.wikipedia.org/wiki/Graded_potential">en.wikipedia.org</a>
       </li>
       <li>
         A. L. Hodgkin, A. F. Huxley (1952): A quantitative description of membrane current

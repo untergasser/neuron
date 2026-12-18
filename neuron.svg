@@ -217,6 +217,8 @@
     .trace {
       fill: none;
       stroke-width: 3;
+      stroke-linejoin: round;
+      stroke-linecap: round;
     }
 
     .pulse-trace {
@@ -1543,7 +1545,7 @@
         M 20 82 H 280 M 20 108 H 280 M 20 134 H 280 M 20 160 H 280 M 20 186 H 280
         M 20 212 H 280
       " />
-      <path id="oscilloscope_1_trace" class="trace" d="M 20 147 H 280" stroke="#2e9e6b" />
+      <path id="oscilloscope_1_trace" class="trace" d="M 20 186 H 280" stroke="#2e9e6b" />
       <path id="oscilloscope_1_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_1_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
@@ -1614,7 +1616,7 @@
         M 20 82 H 280 M 20 108 H 280 M 20 134 H 280 M 20 160 H 280 M 20 186 H 280
         M 20 212 H 280
       " />
-      <path id="oscilloscope_2_trace" class="trace" d="M 20 147 H 280" stroke="#2f7fd1" />
+      <path id="oscilloscope_2_trace" class="trace" d="M 20 186 H 280" stroke="#2f7fd1" />
       <path id="oscilloscope_2_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_2_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
@@ -1685,7 +1687,7 @@
         M 20 82 H 280 M 20 108 H 280 M 20 134 H 280 M 20 160 H 280 M 20 186 H 280
         M 20 212 H 280
       " />
-      <path id="oscilloscope_3_trace" class="trace" d="M 20 147 H 280" stroke="#9158cf" />
+      <path id="oscilloscope_3_trace" class="trace" d="M 20 186 H 280" stroke="#9158cf" />
       <path id="oscilloscope_3_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_3_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
@@ -1756,7 +1758,7 @@
         M 20 82 H 280 M 20 108 H 280 M 20 134 H 280 M 20 160 H 280 M 20 186 H 280
         M 20 212 H 280
       " />
-      <path id="oscilloscope_4_trace" class="trace" d="M 20 147 H 280" stroke="#dd8418" />
+      <path id="oscilloscope_4_trace" class="trace" d="M 20 186 H 280" stroke="#dd8418" />
       <path id="oscilloscope_4_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_4_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
@@ -2400,7 +2402,7 @@
           control.parentNode.querySelector('.single-pulse')
             .setAttribute('aria-disabled', steps[next] === 0 ? 'true' : 'false');
         }
-        drawPulseTraces();
+        drawScopes();
       }
 
       const FLASH_DURATION = 200;     // ms that the lightning button stays blue
@@ -2422,56 +2424,23 @@
       }
 
 
-      // ----- Oscilloscopes: show the pulses of the generators on the screen -----
+      // ----- Oscilloscopes: screen and buttons (the beam follows in the simulation) -----
 
-      // Screen in the coordinates of the device: 10 divisions of 26 units each
-      const SCREEN = { left: 20, right: 280, division: 26 };
+      // Screen in the coordinates of the device: 10 x 7 divisions of 26 units each
+      const SCREEN = { left: 20, right: 280, top: 56, bottom: 238, division: 26 };
 
-      // Position of the pulse traces at the bottom of the screen (not to scale in mV)
+      // Thin strips at the bottom of the screen for the pulses (not to scale in mV)
       const PULSE_TRACE = {
-        1: { top: 180, bottom: 202 },
-        2: { top: 210, bottom: 232 },
+        1: { top: 205, bottom: 216 },
+        2: { top: 223, bottom: 234 },
       };
 
       const controlValue = (id) => Number(byId(id).dataset.value);
 
-      /** Calculates the pulse train of a generator as a line for the screen. */
-      function pulseLine(generator, msPerDivision) {
-        const { top, bottom } = PULSE_TRACE[generator];
-        const duration = controlValue('generator_' + generator + '_pulse_duration');
-        const gap      = controlValue('generator_' + generator + '_pulse_gap');
-        const perMs = SCREEN.division / msPerDivision;
-        const round = (number) => Math.round(number * 100) / 100;
-
-        let line = `M ${SCREEN.left} ${bottom}`;
-        if (duration > 0) {
-          // Preview until the simulation exists: the first pulse starts after one division
-          let x = SCREEN.left + SCREEN.division;
-          do {
-            const end = Math.min(x + duration * perMs, SCREEN.right);
-            line += ` H ${round(x)} V ${top} H ${round(end)}`;
-            if (end < SCREEN.right) line += ` V ${bottom}`;
-            x += (duration + gap) * perMs;
-          } while (gap > 0 && x < SCREEN.right);
-        }
-        return line + ` H ${SCREEN.right}`;
-      }
-
-      /** Draws the pulses on all oscilloscopes where they are selected. */
-      function drawPulseTraces() {
-        document.querySelectorAll('.pulse-button').forEach((button) => {
-          const oscilloscope = button.parentNode.id;
-          const generator = button.dataset.generator;
-          const selected = button.getAttribute('aria-pressed') === 'true';
-          byId(oscilloscope + '_trace_pulse_' + generator).setAttribute('d',
-            selected ? pulseLine(generator, controlValue(oscilloscope + '_time')) : '');
-        });
-      }
-
       function togglePulseButton(button) {
         const selected = button.getAttribute('aria-pressed') === 'true';
         button.setAttribute('aria-pressed', selected ? 'false' : 'true');
-        drawPulseTraces();
+        drawScopes();
       }
 
       /** Switches the pulse train of a generator on or off. */
@@ -2511,6 +2480,7 @@
           time = simulate(time + elapsed / slowMotion);
           showTime(time);
           drawVoltages();
+          drawScopes();
         }
         lastFrame = now;
         nextFrame = requestAnimationFrame(drawFrame);
@@ -2565,6 +2535,7 @@
         const myelinSheath = isOn(byId('toggle_myelin_sheath'));
         showGroup('labels_general', labels);
         showGroup('myelin_sheath', myelinSheath);
+        applyMyelin(cell, myelinSheath);
         // The myelin sheath takes its labels along
         showGroup('labels_myelin', labels && myelinSheath);
 
@@ -2690,6 +2661,7 @@
         needle.element.setAttribute('transform',
           `translate(${toTenths(needle.x)} ${toTenths(needle.y)}) rotate(${needle.angle})`);
         drawCable(needle);
+        refreshStoppedScopes();
       }
 
       /** Position of the pointer in the coordinates of the drawing. */
@@ -2767,7 +2739,6 @@
         initial.buttons.forEach((pressed, button) => {
           button.setAttribute('aria-pressed', pressed);
         });
-        drawPulseTraces();
         initial.checkboxes.forEach((checked, checkbox) => {
           checkbox.setAttribute('aria-checked', checked);
         });
@@ -2938,24 +2909,31 @@
 
       // Membrane after Hodgkin and Huxley (1952), changed towards a neuron of a mammal:
       // the resting potential is -70 mV instead of -65 mV and the reversal potentials move
-      // along, but the channels open only 6 mV further above rest than in the paper, so
-      // that they are almost closed at rest. They switch as fast as at 12 °C (Q10 = 3).
+      // along, but the channels open further above rest than in the paper, the potassium
+      // channels even more. Below the threshold they are then almost closed, and EPSPs add
+      // up. The channels switch as fast as at 12 °C (Q10 = 3).
       const REST = -70;               // mV
       const SODIUM_REVERSAL = 45;     // mV (paper: 50 mV at a resting potential of -65 mV)
       const POTASSIUM_REVERSAL = -82; // mV (paper: -77 mV)
-      const GATE_OFFSET = 1;          // mV: a gate behaves as in the paper this much lower
+      const GATE_OFFSET = { m: 4, h: 4, n: 9 };   // mV: each gate behaves as in the paper
+                                                  // at a voltage this much lower
       const RATE_FACTOR = 3 ** ((12 - 6.3) / 10);     // the paper measured at 6.3 °C
       const CAPACITY = 1;             // µF/cm² of membrane
       const MEMBRANE = {              // per kind: sodium, potassium and leak in mS/cm² (the
                                       // leak reversal is set so that every point rests), and
                                       // factors for the membrane area and the conductance
                                       // along the fiber, compared with the drawing
-        soma: { sodium: 120, potassium: 36, leak: 0.1, area: 1, axial: 1 },
-        hillock: { sodium: 200, potassium: 36, leak: 0.1, area: 1, axial: 1 },
+        soma: { sodium: 105, potassium: 36, leak: 0.1, area: 1, axial: 1 },
+        hillock: { sodium: 150, potassium: 36, leak: 0.1, area: 1, axial: 1 },
         axon: { sodium: 120, potassium: 36, leak: 0.1, area: 1, axial: 1 },
         myelinated: { sodium: 120, potassium: 36, leak: 0.1, area: 1, axial: 1 },
         node: { sodium: 120, potassium: 36, leak: 0.1, area: 1, axial: 1 },
         dendrite: { sodium: 0, potassium: 0, leak: 0.05, area: 0.5, axial: 40 },   // passive
+      };
+      const MYELIN = {                // instead of MEMBRANE while the myelin sheath is shown;
+                                      // the conductance along the fiber stays
+        myelinated: { sodium: 0, potassium: 0, leak: 0.1, area: 0.02 },   // under many layers
+        node: { sodium: 1200, potassium: 360, leak: 0.1, area: 0.1 },     // short and dense
       };
       const STEP = 0.05;              // ms of experiment time per calculation step
       const AXIAL = 625;              // conductance along the fibers: sets the speed
@@ -2996,11 +2974,11 @@
 
       /** Per voltage: the value a gate moves towards, and the share of the way left after
           one step. */
-      function gateTable(gate) {
+      function gateTable(gate, offset) {
         const target = new Float64Array(TABLE_SIZE);
         const remaining = new Float64Array(TABLE_SIZE);
         for (let i = 0; i < TABLE_SIZE; i++) {
-          const u = TABLE_START + i * TABLE_RESOLUTION - GATE_OFFSET;
+          const u = TABLE_START + i * TABLE_RESOLUTION - offset;
           const opening = gate.opening(u) * RATE_FACTOR;
           const closing = gate.closing(u) * RATE_FACTOR;
           target[i] = opening / (opening + closing);
@@ -3010,9 +2988,9 @@
       }
 
       const TABLES = {
-        m: gateTable(GATES.m),
-        h: gateTable(GATES.h),
-        n: gateTable(GATES.n),
+        m: gateTable(GATES.m, GATE_OFFSET.m),
+        h: gateTable(GATES.h, GATE_OFFSET.h),
+        n: gateTable(GATES.n, GATE_OFFSET.n),
       };
 
       /** Position of a voltage in the tables, between 0 and the last but one entry. */
@@ -3046,8 +3024,8 @@
       // Per kind: reversal potential in mV, rise and decay of the opening in ms, and the
       // conductance when fully open (in the units of the calculation, as AXIAL)
       const SYNAPSE_KINDS = {
-        excitatory: { reversal: 0, rise: 1, decay: 12, conductance: 1800 },
-        inhibitory: { reversal: -80, rise: 1, decay: 15, conductance: 10800 },
+        excitatory: { reversal: 0, rise: 1, decay: 12, conductance: 1100 },
+        inhibitory: { reversal: -80, rise: 1, decay: 15, conductance: 6600 },
       };
 
       // Per kind: the share of its two exponentials left after a step, and the height of
@@ -3104,7 +3082,9 @@
           m: new Float64Array(count),
           h: new Float64Array(count),
           n: new Float64Array(count),
-          area: new Float64Array(count),
+          kinds: points.map((point) => point.kind),
+          drawnArea: new Float64Array(count),   // membrane as drawn
+          area: new Float64Array(count),        // membrane that counts, see setMembrane
           inputConductance: null,               // what a needle meets at rest, see below
           capacity: new Float64Array(count),
           sodiumChannels: new Float64Array(count),     // conductance when all are open
@@ -3125,8 +3105,8 @@
           right: new Float64Array(count),
         };
 
-        // Membrane area: half of each link belongs to each end. Links to the cell body
-        // have no membrane of their own; the body counts as a whole.
+        // Membrane area as drawn: half of each link belongs to each end. Links to the cell
+        // body have no membrane of their own; the body counts as a whole.
         const isSoma = (i) => points[i].kind === 'soma';
         const neighbors = points.map(() => []);
         model.links.forEach(({ a, b, diameter, kind }) => {
@@ -3135,16 +3115,16 @@
           if (isSoma(a) || isSoma(b)) {
             length = POINT_DISTANCE / 2;        // no resistance inside the cell body
           } else {
-            const half = Math.PI * diameter * length / 2 * MEMBRANE[kind].area;
-            cell.area[a] += half;
-            cell.area[b] += half;
+            const half = Math.PI * diameter * length / 2;
+            cell.drawnArea[a] += half;
+            cell.drawnArea[b] += half;
           }
           const conductance = AXIAL * MEMBRANE[kind].axial * diameter * diameter / length;
           neighbors[a].push({ point: b, conductance });
           neighbors[b].push({ point: a, conductance });
         });
         points.forEach((point, i) => {
-          if (isSoma(i)) cell.area[i] = Math.PI * 2 * point.radius * SOMA_LENGTH;
+          if (isSoma(i)) cell.drawnArea[i] = Math.PI * 2 * point.radius * SOMA_LENGTH;
         });
 
         // Order for solving: a tree from a root in each connected part
@@ -3167,24 +3147,12 @@
           }
         }
 
-        // Channels; the leak reversal makes the resting potential exactly REST
-        const active = [];
+        // Membrane and channels of each point, without myelin sheath at the start
+        points.forEach((point, i) => setMembrane(cell, i, MEMBRANE[point.kind]));
+        cell.active = activePoints(cell);
         const m = steadyGate(TABLES.m, REST);
         const h = steadyGate(TABLES.h, REST);
         const n = steadyGate(TABLES.n, REST);
-        points.forEach((point, i) => {
-          const area = cell.area[i];
-          const membrane = MEMBRANE[point.kind];
-          cell.capacity[i] = CAPACITY * area;
-          cell.sodiumChannels[i] = membrane.sodium * area;
-          cell.potassiumChannels[i] = membrane.potassium * area;
-          cell.leak[i] = membrane.leak * area;
-          if (membrane.sodium > 0 || membrane.potassium > 0) active.push(i);
-          const sodium = membrane.sodium * m * m * m * h * (REST - SODIUM_REVERSAL);
-          const potassium = membrane.potassium * n * n * n * n * (REST - POTASSIUM_REVERSAL);
-          cell.leakReversal[i] = REST + (sodium + potassium) / membrane.leak;
-        });
-        cell.active = Int32Array.from(active);
 
         // Fibers that leave the picture end in a cell body outside it, at rest. There it
         // takes up current like the cell body here.
@@ -3206,6 +3174,43 @@
         cell.inputConductance = inputConductances(cell);
         restCell(cell);
         return cell;
+      }
+
+      /** Membrane of a point: its drawn area times the factor of the kind, and its
+          channels. The leak reversal makes the resting potential exactly REST. */
+      function setMembrane(cell, i, membrane) {
+        const area = cell.drawnArea[i] * membrane.area;
+        cell.area[i] = area;
+        cell.capacity[i] = CAPACITY * area;
+        cell.sodiumChannels[i] = membrane.sodium * area;
+        cell.potassiumChannels[i] = membrane.potassium * area;
+        cell.leak[i] = membrane.leak * area;
+        const m = steadyGate(TABLES.m, REST);
+        const h = steadyGate(TABLES.h, REST);
+        const n = steadyGate(TABLES.n, REST);
+        const sodium = membrane.sodium * m * m * m * h * (REST - SODIUM_REVERSAL);
+        const potassium = membrane.potassium * n * n * n * n * (REST - POTASSIUM_REVERSAL);
+        cell.leakReversal[i] = REST + (sodium + potassium) / membrane.leak;
+      }
+
+      /** Numbers of the points with channels: only their gates need calculating. */
+      function activePoints(cell) {
+        const active = [];
+        for (let i = 0; i < cell.count; i++) {
+          if (cell.sodiumChannels[i] > 0 || cell.potassiumChannels[i] > 0) active.push(i);
+        }
+        return Int32Array.from(active);
+      }
+
+      /** Shows or hides the myelin sheath for the calculation: the kinds in MYELIN get its
+          membrane, or back that of MEMBRANE. */
+      function applyMyelin(cell, on) {
+        cell.kinds.forEach((kind, i) => {
+          if (!(kind in MYELIN)) return;
+          setMembrane(cell, i, on ? MYELIN[kind] : MEMBRANE[kind]);
+        });
+        cell.active = activePoints(cell);
+        cell.inputConductance = inputConductances(cell);
       }
 
       /** Solves the equations of one step along the tree: for each point
@@ -3455,23 +3460,183 @@
         return Math.min(share, 1);
       }
 
+      // Oscilloscopes: each step, the voltage at each oscilloscope needle and the pulses of
+      // the generators go into a record as long as the longest sweep. The screens draw
+      // from it: the beam runs freely from left to right, ahead of it the last sweep.
+      const REST_LINE = SCREEN.bottom - 2 * SCREEN.division;   // y of the resting potential
+      const COLUMNS = SCREEN.right - SCREEN.left;              // the beam: one column per unit
+      const BEAM_GAP = 4;             // columns ahead of the beam stay empty
+      const RECORD = Math.ceil(10 * 100 / STEP) + 1;           // steps of the longest sweep
+
+      const scopes = [1, 2, 3, 4].map((number) => {
+        const id = 'oscilloscope_' + number;
+        return {
+          id,
+          needle: needles.find((needle) => needle.element.id === 'needle_' + id),
+          trace: byId(id + '_trace'),
+          record: new Float32Array(RECORD),     // mV at the needle per step, as a ring
+        };
+      });
+      const pulseRecord = new Uint8Array(RECORD);   // per step: 1, 2 or 3 as in simulate
+
+      /** Writes the step just calculated into the records: the voltage at the points
+          that the oscilloscope needles touch (0 mV in the medium) and the pulses. */
+      function recordStep(measured, pulses) {
+        const slot = cell.steps % RECORD;
+        scopes.forEach((scope, k) => {
+          scope.record[slot] = measured[k] < 0 ? 0 : cell.voltage[measured[k]];
+        });
+        pulseRecord[slot] = pulses;
+      }
+
+      /** Recorded value of a step; before the start the value at the start. */
+      function recorded(record, step) {
+        return record[Math.max(step, 0) % RECORD];
+      }
+
+      /** Value at a time between two steps, in steps from the start. */
+      function between(record, position) {
+        const before = Math.floor(position);
+        const share = position - before;
+        const after = recorded(record, before + 1);
+        return recorded(record, before) * (1 - share) + after * share;
+      }
+
+      /** For each column of the screen: the steps it shows (first, last), or the position
+          between two steps if it is narrower than a step (at), or null in the gap ahead of
+          the beam. Left of the beam the current sweep, right of it the last one. */
+      function screenColumns(scope) {
+        const sweep = 10 * controlValue(scope.id + '_time');    // ms
+        const sweepStart = Math.floor(cell.time / sweep) * sweep;
+        const beam = Math.floor((cell.time - sweepStart) / sweep * COLUMNS);
+        const columns = [];
+        for (let c = 0; c < COLUMNS; c++) {
+          const ahead = c - beam;
+          if (ahead > 0 && ahead <= BEAM_GAP) {
+            columns.push(null);
+            continue;
+          }
+          const start = (ahead > 0 ? sweepStart - sweep : sweepStart) + c * sweep / COLUMNS;
+          const end = start + sweep / COLUMNS;
+          const first = Math.ceil(start / STEP);
+          const last = Math.min(Math.ceil(end / STEP) - 1, cell.steps);
+          if (last >= first) {
+            columns.push({ first, last });
+          } else {
+            const at = Math.min((start + end) / 2 / STEP, cell.steps);
+            columns.push({ first: Math.floor(at), last: Math.floor(at), at });
+          }
+        }
+        return columns;
+      }
+
+      /** Draws the trace and the selected pulse strips of one oscilloscope. */
+      function drawScope(scope) {
+        const millivolts = controlValue(scope.id + '_voltage');
+        const toY = (value) => {
+          const y = REST_LINE - (value - REST) / millivolts * SCREEN.division;
+          return toTenths(Math.min(Math.max(y, SCREEN.top), SCREEN.bottom));
+        };
+        const columns = screenColumns(scope);
+
+        // The trace: in each column from the first value over lowest and highest to the
+        // last, so that no action potential gets lost at a long time per division
+        let trace = '';
+        let drawing = false;
+        columns.forEach((column, c) => {
+          if (column === null) {
+            drawing = false;
+            return;
+          }
+          const x = SCREEN.left + c + 0.5;
+          if (column.at !== undefined) {
+            const value = between(scope.record, column.at);
+            trace += (drawing ? ' L ' : ' M ') + x + ' ' + toY(value);
+            drawing = true;
+            return;
+          }
+          let low = Infinity;
+          let high = -Infinity;
+          for (let step = column.first; step <= column.last; step++) {
+            const value = recorded(scope.record, step);
+            low = Math.min(low, value);
+            high = Math.max(high, value);
+          }
+          trace += (drawing ? ' L ' : ' M ') + x + ' ' + toY(recorded(scope.record, column.first));
+          if (high > low) trace += ' L ' + x + ' ' + toY(high) + ' L ' + x + ' ' + toY(low);
+          trace += ' L ' + x + ' ' + toY(recorded(scope.record, column.last));
+          drawing = true;
+        });
+        scope.trace.setAttribute('d', trace.trim());
+
+        // The pulses of the generators whose button is pressed on this oscilloscope
+        [1, 2].forEach((generator) => {
+          const button = byId(scope.id + '_pulse_' + generator);
+          const strip = byId(scope.id + '_trace_pulse_' + generator);
+          if (button.getAttribute('aria-pressed') !== 'true') {
+            strip.setAttribute('d', '');
+            return;
+          }
+          const { top, bottom } = PULSE_TRACE[generator];
+          let line = '';
+          let level = null;
+          columns.forEach((column, c) => {
+            if (column === null) {
+              level = null;
+              return;
+            }
+            let on = false;
+            for (let step = Math.max(column.first, 0); step <= column.last; step++) {
+              if (pulseRecord[step % RECORD] & generator) on = true;
+            }
+            const y = on ? top : bottom;
+            const x = SCREEN.left + c;
+            if (level === null) {
+              line += ' M ' + x + ' ' + y;
+            } else if (y !== level) {
+              line += ' H ' + x + ' V ' + y;
+            }
+            level = y;
+            if (c === COLUMNS - 1 || columns[c + 1] === null) line += ' H ' + (x + 1);
+          });
+          strip.setAttribute('d', line.trim());
+        });
+      }
+
+      function drawScopes() {
+        scopes.forEach(drawScope);
+      }
+
+      /** While the clock stands at zero, the screens show at once what the needles touch. */
+      function refreshStoppedScopes() {
+        if (state !== 'stop') return;
+        recordStep(scopes.map((scope) => touchedPoint(scope.needle)), 0);
+        drawScopes();
+      }
+
+      recordStep(scopes.map((scope) => touchedPoint(scope.needle)), 0);   // the start
+
       /** Calculates until the experiment time reaches target, but for COMPUTE_BUDGET at
           most. Returns the time reached: on a slow computer the clock lags behind. */
       function simulate(target) {
         const settings = generators.map(generatorSettings);
+        const measured = scopes.map((scope) => touchedPoint(scope.needle));
         const deadline = performance.now() + COMPUTE_BUDGET;
         while (cell.time < target) {
           if (performance.now() > deadline) return cell.time;
           cell.current.fill(0);
+          let pulses = 0;               // 1: generator 1 sends, 2: generator 2, 3: both
           generators.forEach((generator, k) => {
             const { voltage, points } = settings[k];
             const share = pulseShare(generator, settings[k], cell.time);
-            if (share === 0) return;
+            if (share === 0 || voltage === 0) return;
+            pulses += generator.number;
             points.forEach((point) => {
               cell.current[point] += needleCurrent(cell, point, voltage) * share;
             });
           });
           stepCell(cell);
+          recordStep(measured, pulses);
         }
         return target;
       }
@@ -3494,7 +3659,9 @@
           generator.singleStart = null;
           if (generator.trainStart !== null) generator.trainStart = 0;
         });
+        recordStep(scopes.map((scope) => touchedPoint(scope.needle)), 0);
         drawVoltages();
+        drawScopes();
       }
 
       // Colors of the membrane voltage; in between, the colors are mixed
