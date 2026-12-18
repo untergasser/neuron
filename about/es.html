@@ -238,11 +238,19 @@
         Los canales están ajustados respecto al modelo del axón del calamar: se abren algo
         más por encima del potencial de reposo, los de K⁺ todavía un poco más tarde, y
         conmutan más rápido. Solo así se suman los PEPS y el axón sigue también trenes de
-        pulsos rápidos.
+        pulsos rápidos. También los canales de Na⁺ se inactivan solo algo más por encima del
+        potencial de reposo; si no, una neurona que los PEPS mantienen un rato algo por encima
+        del potencial de reposo deja de disparar.
       </li>
       <li>
         En las neuronas reales, a menudo tienen que coincidir muchas entradas para alcanzar
-        el umbral. En la simulación, los PEPS son tan grandes que bastan unos pocos.
+        el umbral. En la simulación, los PEPS son tan grandes que bastan unos pocos. La
+        sinapsis de cada uno de los dos axones superiores actúa con más fuerza que cada una de
+        las tres sinapsis del axón inferior: cada axón por sí solo queda por debajo del umbral,
+        dos cualesquiera juntos lo alcanzan. También en las neuronas reales las sinapsis
+        tienen distinta fuerza, según en cuántos sitios liberan el transmisor, con qué
+        fiabilidad lo hacen y cuánto actúa una sola vesícula; un potencial postsináptico puede
+        medir entre 0,4 y 20 mV.
       </li>
       <li>
         Para que llegue suficiente PEPS al cono axónico, en la simulación las dendritas
@@ -306,6 +314,10 @@
       <li>
         Wikipedia: «Neural backpropagation» (en inglés).
         <a href="https://en.wikipedia.org/wiki/Neural_backpropagation">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipedia: «Chemical synapse», sección «Synaptic strength» (en inglés).
+        <a href="https://en.wikipedia.org/wiki/Chemical_synapse">en.wikipedia.org</a>
       </li>
       <li>
         A. L. Hodgkin, A. F. Huxley (1952): A quantitative description of membrane current

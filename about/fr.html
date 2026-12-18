@@ -245,12 +245,20 @@
         Les canaux sont ajustés par rapport au modèle de l’axone du calmar&nbsp;: ils
         s’ouvrent un peu plus loin au-dessus du potentiel de repos, les canaux K⁺ encore un
         peu plus tard, et ils basculent plus vite. Ce n’est qu’ainsi que les PPSE
-        s’additionnent et que l’axone suit aussi des trains d’impulsions rapides.
+        s’additionnent et que l’axone suit aussi des trains d’impulsions rapides. Les canaux
+        Na⁺, eux aussi, ne s’inactivent qu’un peu plus loin au-dessus du potentiel de
+        repos&nbsp;; sinon, un neurone que des PPSE maintiennent un moment un peu au-dessus du
+        potentiel de repos se tait.
       </li>
       <li>
         Dans les neurones réels, de nombreuses entrées doivent souvent se cumuler pour
         atteindre le seuil. Dans la simulation, les PPSE sont choisis assez grands pour que
-        quelques-uns suffisent.
+        quelques-uns suffisent. La synapse de chacun des deux axones du haut agit plus
+        fortement que chacune des trois synapses de l’axone du bas&nbsp;: chaque axone seul
+        reste sous le seuil, deux axones quelconques ensemble l’atteignent. Dans les neurones
+        réels aussi, les synapses n’ont pas toutes la même force, selon le nombre de sites qui
+        libèrent le neurotransmetteur, la fiabilité de cette libération et l’effet d’une seule
+        vésicule&nbsp;; un potentiel postsynaptique peut mesurer de 0,4 à 20&nbsp;mV.
       </li>
       <li>
         Pour qu’une part suffisante d’un PPSE atteigne le cône axonique, les dendrites
@@ -317,6 +325,11 @@
       <li>
         Wikipédia&nbsp;: «&nbsp;Neural backpropagation&nbsp;» (en anglais).
         <a href="https://en.wikipedia.org/wiki/Neural_backpropagation">en.wikipedia.org</a>
+      </li>
+      <li>
+        Wikipédia&nbsp;: «&nbsp;Chemical synapse&nbsp;», section «&nbsp;Synaptic strength&nbsp;»
+        (en anglais).
+        <a href="https://en.wikipedia.org/wiki/Chemical_synapse">en.wikipedia.org</a>
       </li>
       <li>
         A. L. Hodgkin, A. F. Huxley (1952)&nbsp;: A quantitative description of membrane

@@ -82,8 +82,8 @@
     <ul>
       <li>图是示意性的，并非按比例绘制。长度和时间的选择是为了让过程清楚可见。</li>
       <li>电压参考教科书数值（静息电位 −70 mV，阈值约 −55 mV）；模型参数为此做了调整。</li>
-      <li>与枪乌贼轴突模型相比，通道做了调整：它们在高于静息电位稍多一些时才打开，K⁺ 通道还要再晚一些，并且开关更快。只有这样，EPSP 才能叠加，轴突也能跟上快速的脉冲串。</li>
-      <li>在真实神经元中，往往需要许多输入叠加才能达到阈值。在模拟中，EPSP 被设得较大，只需少数几个就够了。</li>
+      <li>与枪乌贼轴突模型相比，通道做了调整：它们在高于静息电位稍多一些时才打开，K⁺ 通道还要再晚一些，并且开关更快。只有这样，EPSP 才能叠加，轴突也能跟上快速的脉冲串。Na⁺ 通道也要在高于静息电位稍多一些时才失活；否则，被 EPSP 在略高于静息电位处维持一段时间的细胞就会沉默。</li>
+      <li>在真实神经元中，往往需要许多输入叠加才能达到阈值。在模拟中，EPSP 被设得较大，只需少数几个就够了。上方两条轴突各自的突触比下方轴突三个突触中的每一个作用更强：每条轴突单独都达不到阈值，任意两条一起就能达到。真实神经元中的突触强度也各不相同，取决于有多少位点释放递质、释放的可靠程度以及单个囊泡的作用大小；一个突触后电位可以在 0.4 到 20 mV 之间。</li>
       <li>为了让 EPSP 有足够部分到达轴丘，模拟中的树突导电性特别好，细胞体也按比图中更小的尺寸计算。</li>
       <li>细胞体是一个单独的点，神经纤维是由点组成的链。</li>
       <li>示波器显示的是跨膜电压，就好像针插在细胞内部一样。如果针只插在溶液中，则显示 0 mV。模拟不再现细胞外的信号。</li>
@@ -103,6 +103,7 @@
       <li>维基百科：“Action potential”，关于不应期的部分（英文）。<a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a></li>
       <li>维基百科：“Graded potential”（英文）。<a href="https://en.wikipedia.org/wiki/Graded_potential">en.wikipedia.org</a></li>
       <li>维基百科：“Neural backpropagation”（英文）。<a href="https://en.wikipedia.org/wiki/Neural_backpropagation">en.wikipedia.org</a></li>
+      <li>维基百科：“Chemical synapse”，“Synaptic strength”一节（英文）。<a href="https://en.wikipedia.org/wiki/Chemical_synapse">en.wikipedia.org</a></li>
       <li>A. L. Hodgkin, A. F. Huxley (1952): A quantitative description of membrane current
         and its application to conduction and excitation in nerve. The Journal of Physiology
         117, 500–544.

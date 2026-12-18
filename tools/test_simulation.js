@@ -313,11 +313,30 @@ function synaptic(starts, total = 40) {
   return result;
 }
 
-/** Start times of a pulse train with this gap, during 40 ms. */
-function train(gap) {
+/** Start times of a pulse train with this gap, during total ms. */
+function train(gap, total = 40) {
   const times = [];
-  for (let start = 0.5; start < 40; start += 1 + gap) times.push(start);
+  for (let start = 0.5; start < total; start += 1 + gap) times.push(start);
   return times;
+}
+
+/** Number of action potentials at terminal 1 for pulses of 70 mV and 1 ms at these
+    needles, each at the given start times. */
+function spikes(starts, total) {
+  const pulses = [];
+  Object.entries(starts).forEach(([name, times]) => {
+    times.forEach((start) => {
+      pulses.push({ point: needles[name], start, voltage: 70, duration: 1 });
+    });
+  });
+  let count = 0;
+  let before = REST;
+  runPulses(pulses, total, () => {
+    const voltage = cell.voltage[terminal1];
+    if (before < 0 && voltage >= 0) count += 1;
+    before = voltage;
+  });
+  return count;
 }
 
 const kinds = cell.synapses.map((synapse) => synapse.kind);
@@ -330,15 +349,25 @@ function synapseExperiments(prefix) {
   const oneSynapse = synaptic({ green: [0.5] });
   check(prefix + 'generator 2 (green, 1 synapse): EPSP at the cell body',
     oneSynapse.somaHigh - REST,
-    !oneSynapse.fired && oneSynapse.somaHigh - REST >= 2 && oneSynapse.somaHigh - REST <= 8,
+    !oneSynapse.fired && oneSynapse.somaHigh - REST >= 6 && oneSynapse.somaHigh - REST <= 12,
     'mV');
   check(prefix + 'the same EPSP at the synapse: at least 1.5 times stronger',
     oneSynapse.localHigh - REST,
     oneSynapse.localHigh - REST >= 1.5 * (oneSynapse.somaHigh - REST), 'mV');
 
+  const salmon = synaptic({ salmon: [0.5] });
+  check(prefix + 'salmon axon (1 synapse): below threshold',
+    salmon.somaHigh - REST, !salmon.fired && salmon.somaHigh - REST >= 6, 'mV');
   const turquoise = synaptic({ turquoise: [0.5] });
   check(prefix + 'generator 1 (turquoise, 3 synapses): below threshold',
     turquoise.somaHigh - REST, !turquoise.fired && turquoise.somaHigh - REST >= 10, 'mV');
+
+  // Spatial summation: any two of the three axons reach the threshold together
+  [['turquoise', 'salmon'], ['green', 'salmon']].forEach(([a, b]) => {
+    const pair = synaptic({ [a]: [0.5], [b]: [0.5] });
+    check(prefix + a + ' and ' + b + ' together: action potential',
+      pair.fired ? 'yes' : 'no', pair.fired);
+  });
 
   const both = synaptic({ turquoise: [0.5], green: [0.5] });
   check(prefix + 'generators 1 and 2 together: action potential at terminal 1',
@@ -351,19 +380,42 @@ function synapseExperiments(prefix) {
   check(prefix + 'the postsynaptic dendrite at oscilloscope 4: EPSP', both.postHigh - REST,
     both.postHigh - REST >= 5 && both.postHigh - REST <= 40, 'mV');
 
-  const fastTrain = synaptic({ turquoise: train(5) });
-  check(prefix + 'generator 1, pulse train with 5 ms gap: action potential',
-    fastTrain.fired ? 'yes' : 'no', fastTrain.fired);
-  const slowTrain = synaptic({ turquoise: train(20) });
-  check(prefix + 'generator 1, pulse train with 20 ms gap: none',
-    slowTrain.fired ? 'yes' : 'no', !slowTrain.fired);
+  // Temporal summation on every axon: a train with 5 ms gap fires within 40 ms (seven
+  // pulses), one with 20 ms gap does not
+  ['turquoise', 'green', 'salmon'].forEach((name) => {
+    const fastTrain = synaptic({ [name]: train(5) });
+    const slowTrain = synaptic({ [name]: train(20) });
+    check(prefix + name + ' axon, pulse train with 5 / 20 ms gap: AP',
+      (fastTrain.fired ? 'yes' : 'no') + ' / ' + (slowTrain.fired ? 'yes' : 'no'),
+      fastTrain.fired && !slowTrain.fired);
+  });
 
-  const inhibited = synaptic({ turquoise: [0.5], green: [0.5], inhibitory: [0.5] });
-  check(prefix + 'generators 1 and 2 with the inhibitory axon: none',
-    inhibited.fired ? 'yes' : 'no', !inhibited.fired);
+  // Inhibition: an IPSP makes an EPSP smaller
   const ipsp = synaptic({ inhibitory: [0.5] });
   check(prefix + 'inhibitory synapse alone: IPSP at the cell body', ipsp.somaLow - REST,
-    ipsp.somaLow - REST <= -1, 'mV');
+    ipsp.somaLow - REST <= -1.5, 'mV');
+  const lessened = synaptic({ green: [0.5], inhibitory: [0.5] });
+  check(prefix + 'green with the inhibitory axon: EPSP at least 1 mV smaller',
+    lessened.somaHigh - REST, lessened.somaHigh < oneSynapse.somaHigh - 1, 'mV');
+
+  // Pulse trains on two axons, the inhibitory axon in the same train: fewer action
+  // potentials, but at least a third of them
+  [['turquoise', 'green'], ['green', 'salmon']].forEach(([a, b]) => {
+    [5, 10].forEach((gap) => {
+      const times = train(gap, 300);
+      const plain = spikes({ [a]: times, [b]: times }, 300);
+      const inhibited = spikes({ [a]: times, [b]: times, inhibitory: times }, 300);
+      check(prefix + a + ' + ' + b + ', ' + gap + ' ms gap, 300 ms: APs, inhibited',
+        plain + ' -> ' + inhibited, inhibited < plain && inhibited >= plain / 3);
+    });
+  });
+
+  // One IPSP at the start does not silence the cell while the EPSPs go on
+  const trainTimes = train(10, 300);
+  const undisturbed = spikes({ turquoise: trainTimes, green: trainTimes }, 300);
+  const disturbed = spikes({ turquoise: trainTimes, green: trainTimes, inhibitory: [0.5] }, 300);
+  check(prefix + 'turquoise + green, 10 ms gap, one IPSP first: fires on',
+    undisturbed + ' -> ' + disturbed, disturbed >= undisturbed / 2);
 }
 
 synapseExperiments('');

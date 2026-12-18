@@ -3229,11 +3229,13 @@
       // the resting potential is -70 mV instead of -65 mV and the reversal potentials move
       // along, but the channels open further above rest than in the paper, the potassium
       // channels even more. Below the threshold they are then almost closed, and EPSPs add
-      // up. The channels switch as fast as at 12 °C (Q10 = 3).
+      // up. The sodium channels also inactivate only further above rest: otherwise a cell
+      // that EPSPs hold a little above rest for a while stops firing. The channels switch
+      // as fast as at 12 °C (Q10 = 3).
       const REST = -70;               // mV
       const SODIUM_REVERSAL = 45;     // mV (paper: 50 mV at a resting potential of -65 mV)
       const POTASSIUM_REVERSAL = -82; // mV (paper: -77 mV)
-      const GATE_OFFSET = { m: 4, h: 4, n: 9 };   // mV: each gate behaves as in the paper
+      const GATE_OFFSET = { m: 4, h: 8, n: 9 };   // mV: each gate behaves as in the paper
                                                   // at a voltage this much lower
       const RATE_FACTOR = 3 ** ((12 - 6.3) / 10);     // the paper measured at 6.3 °C
       const CAPACITY = 1;             // µF/cm² of membrane
@@ -3342,9 +3344,13 @@
       // Per kind: reversal potential in mV, rise and decay of the opening in ms, and the
       // conductance when fully open (in the units of the calculation, as AXIAL)
       const SYNAPSE_KINDS = {
-        excitatory: { reversal: 0, rise: 1, decay: 12, conductance: 1100 },
-        inhibitory: { reversal: -80, rise: 1, decay: 15, conductance: 6600 },
+        excitatory: { reversal: 0, rise: 1, decay: 12, conductance: 900 },
+        inhibitory: { reversal: -80, rise: 1, decay: 15, conductance: 3000 },
       };
+      // Synapses differ in strength: the single synapse of each upper axon acts more
+      // strongly than each of the three of the lower axon, so that any two axons together
+      // reach the threshold, but none alone. By the shape of the axon; all others: 1.
+      const SYNAPSE_WEIGHT = { axon_top: 2.7, axon_middle: 2.7 };
 
       // Per kind: the share of its two exponentials left after a step, and the height of
       // their difference at its peak (the opening is scaled to 1 there)
@@ -3380,7 +3386,12 @@
           });
           if (to < 0) return;
           const inhibitory = INHIBITORY_SHAPES.includes(terminal.shape);
-          synapses.push({ from, to, kind: inhibitory ? 'inhibitory' : 'excitatory' });
+          synapses.push({
+            from,
+            to,
+            kind: inhibitory ? 'inhibitory' : 'excitatory',
+            weight: SYNAPSE_WEIGHT[terminal.shape] || 1,
+          });
         });
         return synapses;
       }
@@ -3635,7 +3646,8 @@
           }
           synapse.fast *= kind.fastRemaining;
           synapse.slow *= kind.slowRemaining;
-          const conductance = kind.conductance * (synapse.slow - synapse.fast) / kind.peak;
+          const conductance = kind.conductance * synapse.weight
+            * (synapse.slow - synapse.fast) / kind.peak;
           synapseConductance[synapse.to] += conductance;
           synapseDrive[synapse.to] += conductance * kind.reversal;
         });

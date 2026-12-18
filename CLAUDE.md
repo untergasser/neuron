@@ -17,7 +17,7 @@ Planned address: https://untergasser.github.io/neuron/
 | Controls of all devices (steps with − and +) | |
 | Clock with play, pause, stop and slow motion | |
 | Action potentials on the model points (Hodgkin-Huxley) | |
-| Synapses: EPSP, IPSP, summation, transmission to the right | |
+| Synapses: EPSP, IPSP, summation on every axon, transmission to the right | |
 | Single pulse and pulse train stimulate what a needle touches | |
 | Oscilloscopes: scrolling picture or beam, up to 2 s/Div, center, pulse strips | |
 | Checkbox "Myelin sheath": saltatory conduction | |
@@ -273,6 +273,14 @@ cable shape from it and keeps it in the same proportion when the needle is moved
   then on the nearest point of that shape. In the medium a generator has no effect and an
   oscilloscope shows 0 mV.
 - Synapses form where an axon ends close to another cell; `axon_inhibitory` inhibits.
+- Summation: each axon alone stays below the threshold, any two together reach it
+  (spatial); each axon as a pulse train with a short gap fires after about 4 to 5 pulses
+  (temporal). The single synapse of each upper axon therefore acts more strongly
+  (`SYNAPSE_WEIGHT`); the background page says that synapses differ in strength.
+- Inhibition dampens, but does not block (2026-12-18): pulse trains on two axons with the
+  inhibitory axon in the same train fire less often, never not at all; a single IPSP may
+  let a pair of EPSPs through. IPSP and EPSP stay measurable on the oscilloscopes
+  ("Center" −70 mV, 1 to 2 mV/Div).
 - The checkbox "Voltage in color" (or key F) colors the cells by voltage, off at the
   start: grey rest, yellow threshold, orange action potential, blue below rest.
 - The checkbox "Myelin sheath" will change the conduction (step 4); off at the start.
@@ -285,27 +293,36 @@ cable shape from it and keeps it in the same proportion when the needle is moved
 
 - Membrane after HH with resting potential −70 mV, rates for 12 °C. `GATE_OFFSET`: the
   channels open higher than in the paper, potassium 5 mV later than sodium; only then do
-  EPSPs add up instead of being pulled back. Action potential about +39 mV, 1 ms wide;
-  about 140 units/ms. Soma 105, hillock 150 mS/cm² sodium: the action potential starts at
-  the axon hillock.
+  EPSPs add up instead of being pulled back. Sodium inactivation (h) 8 mV: with 4 mV a
+  cell that EPSPs held a little above rest (about −61 mV) stopped firing for good, and one
+  IPSP at the start of two pulse trains silenced it. Action potential about +39 mV, 1 ms
+  wide; about 150 units/ms. Soma 105, hillock 150 mS/cm² sodium: the action potential
+  starts at the axon hillock.
 - Needle current scaled with the input conductance of the touched point (pulses of 1 ms),
-  so that one setting acts alike everywhere: threshold for 1 ms about 24 to 30 mV.
+  so that one setting acts alike everywhere: threshold for 1 ms about 23 to 29 mV.
 - Cell body: a cylinder of the drawn diameter, 48 units long. Dendrites: half the drawn
-  membrane, 40 times the drawn conductance along them; one EPSP: about 8 mV at the
-  synapse, 4.5 mV at the cell body. Fiber ends at the edge of the picture lead to a resting
-  cell body outside.
-- Generator 1 (turquoise axon, 3 synapses) alone: 13 mV, no action potential. Together
-  with generator 2 (green), or as a pulse train with a gap of 2 or 5 ms: action potential;
-  with a gap of 20 ms: none. A needle of generator 1 on the inhibitory axon in addition:
-  none. These hold with and without myelin; the synapse strength (1100) lies in the middle
-  of a window of about ±10 %.
+  membrane, 40 times the drawn conductance along them; one EPSP of green: about 16 mV at
+  the synapse, 9 mV at the cell body. Fiber ends at the edge of the picture lead to a
+  resting cell body outside.
+- Synapses: excitatory 900, the upper axons weighted 2.7; inhibitory 3000 at −80 mV
+  (Cl⁻, as on the background page; not below `POTASSIUM_REVERSAL`). EPSP at the cell body:
+  green 9, salmon 10, turquoise (3 synapses) 11 mV, none fires alone; any two together:
+  action potential. Each axon as a pulse train with 5 ms gap: action potential after the
+  4th pulse; with 20 ms gap: none. IPSP −1.8 mV; together with green it takes about 3 mV
+  off the EPSP. Two axons as pulse trains with the inhibitory axon in the same train:
+  5 or 10 ms gap about 20 % fewer action potentials; 20 ms gap no change. These hold with
+  and without myelin and within ±10 % of each value, except: green + salmon at 10 ms gap
+  fall to none with 9 % less excitation, and with myelin turquoise fires at 20 ms gap
+  with 10 % more.
+- The turquoise axon follows a second pulse only 5 ms or more after the first
+  (refractory period); pulses closer than that are lost.
 - Myelin sheath (`MYELIN`): internodes 2 % of the membrane without channels, nodes short
-  with dense channels. From the 1st to the 3rd node: about 2.1 ms without, 0.3 ms with
-  it; from the axon hillock (oscilloscope 2) to the 3rd node (oscilloscope 3): 3.5 ms
+  with dense channels. From the 1st to the 3rd node: about 2.05 ms without, 0.3 ms with
+  it; from the axon hillock (oscilloscope 2) to the 3rd node (oscilloscope 3): 3.45 ms
   without, 0.75 ms with it.
-- Action potential at the cell body: about +34 mV after a needle pulse there, only about
-  +15 mV when synapses trigger it (axon +38 mV): the EPSPs depolarize the cell body for
-  milliseconds before, many of its Na⁺ channels are then inactivated. The background page
+- Action potential at the cell body: about +36 mV after a needle pulse there, about
+  +28 mV when synapses trigger it (axon +39.5 mV): the EPSPs depolarize the cell body for
+  milliseconds before, part of its Na⁺ channels are then inactivated. The background page
   says so.
 
 ## Still open: clarify with the user
@@ -314,6 +331,9 @@ cable shape from it and keeps it in the same proportion when the needle is moved
    inhibition?
 2. **Microseconds in the clock?** At 10000× the millisecond only changes every 10 seconds.
 3. A single pulse fired while the clock stands starts as soon as the clock runs.
+4. **Single pulses by hand:** clicks during a running pulse merge with it, and pulses less
+   than 5 ms apart fall into the refractory period. At 1000× slow motion temporal
+   summation by hand needs 5 to 10 s between clicks. A hint, or another way?
 
 Obvious learning goals: threshold and all-or-nothing, spatial and temporal summation,
 integration of EPSP and IPSP, refractory period, saltatory conduction (travel time
