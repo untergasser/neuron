@@ -59,7 +59,7 @@
       <li><strong>时间总和：</strong>同一突触上快速相继到达的多个信号也会相互叠加。</li>
       <li>IPSP 与 EPSP 作用相反，可以将其抵消。</li>
     </ul>
-    <p>只有总和达到阈值时，才会产生动作电位。单个 EPSP 往往不够。</p>
+    <p>只有总和达到阈值时，才会产生动作电位。单个 EPSP 往往不够。动作电位还会从轴丘反向传入细胞体，并视细胞类型不同，在树突中传播得或远或近。</p>
 
     <h2>实验装置</h2>
     <p>在模拟中，一个神经元位于盛有液体（溶液）的盘中。左侧有四条来自其他神经元的轴突终止于它的树突上：三条为兴奋性，一条为抑制性。右侧，这个细胞通过突触小体把信号传给突触后细胞的树突。两台脉冲发生器通过针施加刺激，四台示波器测量电压。所有仪器都与溶液中的公共接地相连。针可以移动；每台脉冲发生器有三根针。</p>
@@ -67,14 +67,14 @@
     <h2>模拟如何计算</h2>
     <ul>
       <li>神经纤维被分成许多短段，每一段作为一个点来计算。细胞体是一个单独的点。</li>
-      <li>每个点都有一层能储存电荷的膜和一个小的漏电流。细胞体、轴丘和轴突另外还有电压门控 Na⁺ 和 K⁺ 通道，其中轴丘的 Na⁺ 通道比细胞体多，因此动作电位从那里开始。通道如何随电压变化，由霍奇金和赫胥黎（1952）的模型描述，该模型基于对枪乌贼巨大轴突的测量。</li>
+      <li>每个点都有一层能储存电荷的膜和一个小的漏电流。细胞体、轴丘和轴突另外还有电压门控 Na⁺ 和 K⁺ 通道，其中轴丘的 Na⁺ 通道比细胞体多，因此动作电位从那里开始。如果 EPSP 事先已使细胞体去极化数毫秒，细胞体中的动作电位就会较弱：此时它的许多 Na⁺ 通道已经失活，K⁺ 通道也已打开。通道如何随电压变化，由霍奇金和赫胥黎（1952）的模型描述，该模型基于对枪乌贼巨大轴突的测量。</li>
       <li>树突没有电压门控通道。EPSP 在树突中扩散，在传向细胞体的途中逐渐减弱。</li>
       <li>在每个极短的时间步内，模拟为每个点计算电流：流向相邻点的电流（电压差越大，电流越大）、通过离子通道的电流、突触处的电流以及来自刺激针的电流。由此得到下一个时间步的电压。</li>
       <li>阈值、动作电位、不应期、兴奋传导和总和都不是预先设定的，而是由这些规则产生的。</li>
       <li>髓鞘下的膜几乎没有通道，储存的电荷也很少；郎飞结处有大量 Na⁺ 通道。因此兴奋从一个郎飞结跳到下一个。若取消勾选“髓鞘”，轴突便以连续方式传导。</li>
       <li>在突触处，动作电位到达后不久，突触后膜上的通道打开。兴奋性突触使电压向阈值移动，抑制性突触使电压远离阈值。</li>
       <li>时钟显示的是模拟时间。慢放只改变计算的播放速度，而不改变计算本身。</li>
-      <li>示波器显示其针尖处的电压。光迹自由地从左向右扫过屏幕，到达右边缘后从左边重新开始。静息电位位于屏幕下边缘上方两格处。按下“脉冲 1”和“脉冲 2”按钮，其下方会显示脉冲发生器的脉冲。</li>
+      <li>示波器显示其针尖处的电压。光迹自由地从左向右扫过屏幕，到达右边缘后从左边重新开始。静息电位位于屏幕下边缘上方两格处。按下“脉冲 1”和“脉冲 2”按钮，其下方会显示脉冲发生器的脉冲。切换慢放时，示波器会在其设置范围内调整每格时间，使一次扫描的时长保持不变。勾选“所有示波器时间相同”时，四台示波器的时间会同时改变。</li>
     </ul>
 
     <h2>简化之处</h2>
@@ -101,6 +101,7 @@
         Potential” 和 12.5 “Communication Between Neurons”（英文）。<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue">12.2</a>，<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential">12.4</a>，<a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons">12.5</a></li>
       <li>维基百科：“Action potential”，关于不应期的部分（英文）。<a href="https://en.wikipedia.org/wiki/Action_potential">en.wikipedia.org</a></li>
       <li>维基百科：“Graded potential”（英文）。<a href="https://en.wikipedia.org/wiki/Graded_potential">en.wikipedia.org</a></li>
+      <li>维基百科：“Neural backpropagation”（英文）。<a href="https://en.wikipedia.org/wiki/Neural_backpropagation">en.wikipedia.org</a></li>
       <li>A. L. Hodgkin, A. F. Huxley (1952): A quantitative description of membrane current
         and its application to conduction and excitation in nerve. The Journal of Physiology
         117, 500–544.

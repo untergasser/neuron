@@ -27,7 +27,8 @@
                                    oscilloscope_1 to oscilloscope_4
     control_box                    clock, slow_motion, language_choice,
                                    toggle_labels, toggle_myelin_sheath,
-                                   playback, reset
+                                   toggle_same_time, playback, reset,
+                                   language_list (open while choosing)
     needles                        needle_generator_1, needle_generator_1_b,
                                    needle_generator_1_c, ..., needle_oscilloscope_4
     cables                         cables_ground, cables_needles, plugs
@@ -211,8 +212,8 @@
     }
     .grid {
       fill: none;
-      stroke: #2c5147;
-      stroke-width: 1;
+      stroke: #3f6d60;
+      stroke-width: 1.5;
     }
     .trace {
       fill: none;
@@ -239,6 +240,8 @@
     .pulse-button rect,
     .power rect,
     .option rect,
+    .dropdown rect,
+    .language rect,
     .symbol rect,
     .box {
       fill: #ffffff;
@@ -303,6 +306,27 @@
     .option[aria-checked="true"] text {
       fill: #ffffff;
     }
+    .dropdown text,
+    .language text {
+      font-size: 19px;
+    }
+    .dropdown path {                  /* arrow: the list opens below */
+      fill: none;
+      stroke: #2f6690;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .language[aria-selected="true"] rect {
+      fill: #2f6690;
+    }
+    .language[aria-selected="true"] text {
+      fill: #ffffff;
+    }
+    .language:focus rect {            /* the entry that Enter would choose */
+      stroke: #2f6690;
+      stroke-width: 3;
+    }
     .symbol path {
       fill: #2f6690;
     }
@@ -340,6 +364,8 @@
     .power,
     .pulse-button,
     .option,
+    .dropdown,
+    .language,
     .symbol,
     .checkbox,
     .answer {
@@ -353,6 +379,8 @@
     .power[aria-pressed="false"]:hover rect,
     .pulse-button[aria-pressed="false"]:hover rect,
     .option[aria-checked="false"]:hover rect,
+    .dropdown:hover rect,
+    .language[aria-selected="false"]:hover rect,
     .symbol[aria-pressed="false"]:hover rect,
     #reset:hover rect,
     .answer:hover rect,
@@ -368,6 +396,7 @@
     .power:focus-visible,
     .pulse-button:focus-visible,
     .option:focus-visible,
+    .dropdown:focus-visible,
     .symbol:focus-visible,
     .checkbox:focus-visible,
     .answer:focus-visible {
@@ -1537,61 +1566,61 @@
       <text class="device-name" x="150" y="32" data-max-width="276">Oscilloscope 1</text>
       <path class="stripe" d="M 16 46 H 284" stroke="#2e9e6b" />
 
-      <!-- Screen: 10 x 7 divisions of 26 units each -->
-      <rect class="screen" x="20" y="56" width="260" height="182" />
+      <!-- Screen: 11 x 10 divisions of 20 units each -->
+      <rect class="screen" x="40" y="56" width="220" height="200" />
       <path class="grid" d="
-        M 46 56 V 238 M 72 56 V 238 M 98 56 V 238 M 124 56 V 238 M 150 56 V 238
-        M 176 56 V 238 M 202 56 V 238 M 228 56 V 238 M 254 56 V 238
-        M 20 82 H 280 M 20 108 H 280 M 20 134 H 280 M 20 160 H 280 M 20 186 H 280
-        M 20 212 H 280
+        M 60 56 V 256 M 80 56 V 256 M 100 56 V 256 M 120 56 V 256 M 140 56 V 256
+        M 160 56 V 256 M 180 56 V 256 M 200 56 V 256 M 220 56 V 256 M 240 56 V 256
+        M 40 76 H 260 M 40 96 H 260 M 40 116 H 260 M 40 136 H 260 M 40 156 H 260
+        M 40 176 H 260 M 40 196 H 260 M 40 216 H 260 M 40 236 H 260
       " />
-      <path id="oscilloscope_1_trace" class="trace" d="M 20 186 H 280" stroke="#2e9e6b" />
+      <path id="oscilloscope_1_trace" class="trace" d="M 40 216 H 260" stroke="#2e9e6b" />
       <path id="oscilloscope_1_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_1_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
       <!-- Latching buttons: show the pulses of the generators on the screen -->
       <g id="oscilloscope_1_pulse_1" class="pulse-button pulse-1" role="button" tabindex="0"
          data-generator="1" aria-pressed="false">
-        <rect x="20" y="248" width="126" height="36" rx="6" />
-        <text x="83" y="273" data-max-width="116">Pulse 1</text>
+        <rect x="20" y="266" width="126" height="36" rx="6" />
+        <text x="83" y="291" data-max-width="116">Pulse 1</text>
       </g>
       <g id="oscilloscope_1_pulse_2" class="pulse-button pulse-2" role="button" tabindex="0"
          data-generator="2" aria-pressed="false">
-        <rect x="154" y="248" width="126" height="36" rx="6" />
-        <text x="217" y="273" data-max-width="116">Pulse 2</text>
+        <rect x="154" y="266" width="126" height="36" rx="6" />
+        <text x="217" y="291" data-max-width="116">Pulse 2</text>
       </g>
 
       <g id="oscilloscope_1_voltage" class="control"
          data-control="volts_per_div" data-value="20">
-        <text class="field-name" x="20" y="321" data-max-width="88">Voltage</text>
-        <rect class="readout" x="142" y="296" width="106" height="38" />
-        <text class="value" x="195" y="322" data-max-width="94">20 mV/Div</text>
+        <text class="field-name" x="20" y="339" data-max-width="88">Voltage</text>
+        <rect class="readout" x="142" y="314" width="106" height="38" />
+        <text class="value" x="195" y="340" data-max-width="94">20 mV/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="110" y="296" width="36" height="38" rx="6" />
-          <path d="M 120 315 h 16" />
+          <rect x="110" y="314" width="36" height="38" rx="6" />
+          <path d="M 120 333 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="244" y="296" width="36" height="38" rx="6" />
-          <path d="M 254 315 h 16 M 262 307 v 16" />
+          <rect x="244" y="314" width="36" height="38" rx="6" />
+          <path d="M 254 333 h 16 M 262 325 v 16" />
         </g>
       </g>
 
       <g id="oscilloscope_1_time" class="control"
          data-control="time_per_div" data-value="2">
-        <text class="field-name" x="20" y="367" data-max-width="88">Time</text>
-        <rect class="readout" x="142" y="342" width="106" height="38" />
-        <text class="value" x="195" y="368" data-max-width="94">2 ms/Div</text>
+        <text class="field-name" x="20" y="385" data-max-width="88">Time</text>
+        <rect class="readout" x="142" y="360" width="106" height="38" />
+        <text class="value" x="195" y="386" data-max-width="94">2 ms/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease time">
-          <rect x="110" y="342" width="36" height="38" rx="6" />
-          <path d="M 120 361 h 16" />
+          <rect x="110" y="360" width="36" height="38" rx="6" />
+          <path d="M 120 379 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase time">
-          <rect x="244" y="342" width="36" height="38" rx="6" />
-          <path d="M 254 361 h 16 M 262 353 v 16" />
+          <rect x="244" y="360" width="36" height="38" rx="6" />
+          <path d="M 254 379 h 16 M 262 371 v 16" />
         </g>
       </g>
 
@@ -1608,61 +1637,61 @@
       <text class="device-name" x="150" y="32" data-max-width="276">Oscilloscope 2</text>
       <path class="stripe" d="M 16 46 H 284" stroke="#2f7fd1" />
 
-      <!-- Screen: 10 x 7 divisions of 26 units each -->
-      <rect class="screen" x="20" y="56" width="260" height="182" />
+      <!-- Screen: 11 x 10 divisions of 20 units each -->
+      <rect class="screen" x="40" y="56" width="220" height="200" />
       <path class="grid" d="
-        M 46 56 V 238 M 72 56 V 238 M 98 56 V 238 M 124 56 V 238 M 150 56 V 238
-        M 176 56 V 238 M 202 56 V 238 M 228 56 V 238 M 254 56 V 238
-        M 20 82 H 280 M 20 108 H 280 M 20 134 H 280 M 20 160 H 280 M 20 186 H 280
-        M 20 212 H 280
+        M 60 56 V 256 M 80 56 V 256 M 100 56 V 256 M 120 56 V 256 M 140 56 V 256
+        M 160 56 V 256 M 180 56 V 256 M 200 56 V 256 M 220 56 V 256 M 240 56 V 256
+        M 40 76 H 260 M 40 96 H 260 M 40 116 H 260 M 40 136 H 260 M 40 156 H 260
+        M 40 176 H 260 M 40 196 H 260 M 40 216 H 260 M 40 236 H 260
       " />
-      <path id="oscilloscope_2_trace" class="trace" d="M 20 186 H 280" stroke="#2f7fd1" />
+      <path id="oscilloscope_2_trace" class="trace" d="M 40 216 H 260" stroke="#2f7fd1" />
       <path id="oscilloscope_2_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_2_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
       <!-- Latching buttons: show the pulses of the generators on the screen -->
       <g id="oscilloscope_2_pulse_1" class="pulse-button pulse-1" role="button" tabindex="0"
          data-generator="1" aria-pressed="false">
-        <rect x="20" y="248" width="126" height="36" rx="6" />
-        <text x="83" y="273" data-max-width="116">Pulse 1</text>
+        <rect x="20" y="266" width="126" height="36" rx="6" />
+        <text x="83" y="291" data-max-width="116">Pulse 1</text>
       </g>
       <g id="oscilloscope_2_pulse_2" class="pulse-button pulse-2" role="button" tabindex="0"
          data-generator="2" aria-pressed="false">
-        <rect x="154" y="248" width="126" height="36" rx="6" />
-        <text x="217" y="273" data-max-width="116">Pulse 2</text>
+        <rect x="154" y="266" width="126" height="36" rx="6" />
+        <text x="217" y="291" data-max-width="116">Pulse 2</text>
       </g>
 
       <g id="oscilloscope_2_voltage" class="control"
          data-control="volts_per_div" data-value="20">
-        <text class="field-name" x="20" y="321" data-max-width="88">Voltage</text>
-        <rect class="readout" x="142" y="296" width="106" height="38" />
-        <text class="value" x="195" y="322" data-max-width="94">20 mV/Div</text>
+        <text class="field-name" x="20" y="339" data-max-width="88">Voltage</text>
+        <rect class="readout" x="142" y="314" width="106" height="38" />
+        <text class="value" x="195" y="340" data-max-width="94">20 mV/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="110" y="296" width="36" height="38" rx="6" />
-          <path d="M 120 315 h 16" />
+          <rect x="110" y="314" width="36" height="38" rx="6" />
+          <path d="M 120 333 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="244" y="296" width="36" height="38" rx="6" />
-          <path d="M 254 315 h 16 M 262 307 v 16" />
+          <rect x="244" y="314" width="36" height="38" rx="6" />
+          <path d="M 254 333 h 16 M 262 325 v 16" />
         </g>
       </g>
 
       <g id="oscilloscope_2_time" class="control"
          data-control="time_per_div" data-value="2">
-        <text class="field-name" x="20" y="367" data-max-width="88">Time</text>
-        <rect class="readout" x="142" y="342" width="106" height="38" />
-        <text class="value" x="195" y="368" data-max-width="94">2 ms/Div</text>
+        <text class="field-name" x="20" y="385" data-max-width="88">Time</text>
+        <rect class="readout" x="142" y="360" width="106" height="38" />
+        <text class="value" x="195" y="386" data-max-width="94">2 ms/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease time">
-          <rect x="110" y="342" width="36" height="38" rx="6" />
-          <path d="M 120 361 h 16" />
+          <rect x="110" y="360" width="36" height="38" rx="6" />
+          <path d="M 120 379 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase time">
-          <rect x="244" y="342" width="36" height="38" rx="6" />
-          <path d="M 254 361 h 16 M 262 353 v 16" />
+          <rect x="244" y="360" width="36" height="38" rx="6" />
+          <path d="M 254 379 h 16 M 262 371 v 16" />
         </g>
       </g>
 
@@ -1679,61 +1708,61 @@
       <text class="device-name" x="150" y="32" data-max-width="276">Oscilloscope 3</text>
       <path class="stripe" d="M 16 46 H 284" stroke="#9158cf" />
 
-      <!-- Screen: 10 x 7 divisions of 26 units each -->
-      <rect class="screen" x="20" y="56" width="260" height="182" />
+      <!-- Screen: 11 x 10 divisions of 20 units each -->
+      <rect class="screen" x="40" y="56" width="220" height="200" />
       <path class="grid" d="
-        M 46 56 V 238 M 72 56 V 238 M 98 56 V 238 M 124 56 V 238 M 150 56 V 238
-        M 176 56 V 238 M 202 56 V 238 M 228 56 V 238 M 254 56 V 238
-        M 20 82 H 280 M 20 108 H 280 M 20 134 H 280 M 20 160 H 280 M 20 186 H 280
-        M 20 212 H 280
+        M 60 56 V 256 M 80 56 V 256 M 100 56 V 256 M 120 56 V 256 M 140 56 V 256
+        M 160 56 V 256 M 180 56 V 256 M 200 56 V 256 M 220 56 V 256 M 240 56 V 256
+        M 40 76 H 260 M 40 96 H 260 M 40 116 H 260 M 40 136 H 260 M 40 156 H 260
+        M 40 176 H 260 M 40 196 H 260 M 40 216 H 260 M 40 236 H 260
       " />
-      <path id="oscilloscope_3_trace" class="trace" d="M 20 186 H 280" stroke="#9158cf" />
+      <path id="oscilloscope_3_trace" class="trace" d="M 40 216 H 260" stroke="#9158cf" />
       <path id="oscilloscope_3_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_3_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
       <!-- Latching buttons: show the pulses of the generators on the screen -->
       <g id="oscilloscope_3_pulse_1" class="pulse-button pulse-1" role="button" tabindex="0"
          data-generator="1" aria-pressed="false">
-        <rect x="20" y="248" width="126" height="36" rx="6" />
-        <text x="83" y="273" data-max-width="116">Pulse 1</text>
+        <rect x="20" y="266" width="126" height="36" rx="6" />
+        <text x="83" y="291" data-max-width="116">Pulse 1</text>
       </g>
       <g id="oscilloscope_3_pulse_2" class="pulse-button pulse-2" role="button" tabindex="0"
          data-generator="2" aria-pressed="false">
-        <rect x="154" y="248" width="126" height="36" rx="6" />
-        <text x="217" y="273" data-max-width="116">Pulse 2</text>
+        <rect x="154" y="266" width="126" height="36" rx="6" />
+        <text x="217" y="291" data-max-width="116">Pulse 2</text>
       </g>
 
       <g id="oscilloscope_3_voltage" class="control"
          data-control="volts_per_div" data-value="20">
-        <text class="field-name" x="20" y="321" data-max-width="88">Voltage</text>
-        <rect class="readout" x="142" y="296" width="106" height="38" />
-        <text class="value" x="195" y="322" data-max-width="94">20 mV/Div</text>
+        <text class="field-name" x="20" y="339" data-max-width="88">Voltage</text>
+        <rect class="readout" x="142" y="314" width="106" height="38" />
+        <text class="value" x="195" y="340" data-max-width="94">20 mV/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="110" y="296" width="36" height="38" rx="6" />
-          <path d="M 120 315 h 16" />
+          <rect x="110" y="314" width="36" height="38" rx="6" />
+          <path d="M 120 333 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="244" y="296" width="36" height="38" rx="6" />
-          <path d="M 254 315 h 16 M 262 307 v 16" />
+          <rect x="244" y="314" width="36" height="38" rx="6" />
+          <path d="M 254 333 h 16 M 262 325 v 16" />
         </g>
       </g>
 
       <g id="oscilloscope_3_time" class="control"
          data-control="time_per_div" data-value="2">
-        <text class="field-name" x="20" y="367" data-max-width="88">Time</text>
-        <rect class="readout" x="142" y="342" width="106" height="38" />
-        <text class="value" x="195" y="368" data-max-width="94">2 ms/Div</text>
+        <text class="field-name" x="20" y="385" data-max-width="88">Time</text>
+        <rect class="readout" x="142" y="360" width="106" height="38" />
+        <text class="value" x="195" y="386" data-max-width="94">2 ms/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease time">
-          <rect x="110" y="342" width="36" height="38" rx="6" />
-          <path d="M 120 361 h 16" />
+          <rect x="110" y="360" width="36" height="38" rx="6" />
+          <path d="M 120 379 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase time">
-          <rect x="244" y="342" width="36" height="38" rx="6" />
-          <path d="M 254 361 h 16 M 262 353 v 16" />
+          <rect x="244" y="360" width="36" height="38" rx="6" />
+          <path d="M 254 379 h 16 M 262 371 v 16" />
         </g>
       </g>
 
@@ -1750,61 +1779,61 @@
       <text class="device-name" x="150" y="32" data-max-width="276">Oscilloscope 4</text>
       <path class="stripe" d="M 16 46 H 284" stroke="#dd8418" />
 
-      <!-- Screen: 10 x 7 divisions of 26 units each -->
-      <rect class="screen" x="20" y="56" width="260" height="182" />
+      <!-- Screen: 11 x 10 divisions of 20 units each -->
+      <rect class="screen" x="40" y="56" width="220" height="200" />
       <path class="grid" d="
-        M 46 56 V 238 M 72 56 V 238 M 98 56 V 238 M 124 56 V 238 M 150 56 V 238
-        M 176 56 V 238 M 202 56 V 238 M 228 56 V 238 M 254 56 V 238
-        M 20 82 H 280 M 20 108 H 280 M 20 134 H 280 M 20 160 H 280 M 20 186 H 280
-        M 20 212 H 280
+        M 60 56 V 256 M 80 56 V 256 M 100 56 V 256 M 120 56 V 256 M 140 56 V 256
+        M 160 56 V 256 M 180 56 V 256 M 200 56 V 256 M 220 56 V 256 M 240 56 V 256
+        M 40 76 H 260 M 40 96 H 260 M 40 116 H 260 M 40 136 H 260 M 40 156 H 260
+        M 40 176 H 260 M 40 196 H 260 M 40 216 H 260 M 40 236 H 260
       " />
-      <path id="oscilloscope_4_trace" class="trace" d="M 20 186 H 280" stroke="#dd8418" />
+      <path id="oscilloscope_4_trace" class="trace" d="M 40 216 H 260" stroke="#dd8418" />
       <path id="oscilloscope_4_trace_pulse_1" class="pulse-trace pulse-1" d="" />
       <path id="oscilloscope_4_trace_pulse_2" class="pulse-trace pulse-2" d="" />
 
       <!-- Latching buttons: show the pulses of the generators on the screen -->
       <g id="oscilloscope_4_pulse_1" class="pulse-button pulse-1" role="button" tabindex="0"
          data-generator="1" aria-pressed="false">
-        <rect x="20" y="248" width="126" height="36" rx="6" />
-        <text x="83" y="273" data-max-width="116">Pulse 1</text>
+        <rect x="20" y="266" width="126" height="36" rx="6" />
+        <text x="83" y="291" data-max-width="116">Pulse 1</text>
       </g>
       <g id="oscilloscope_4_pulse_2" class="pulse-button pulse-2" role="button" tabindex="0"
          data-generator="2" aria-pressed="false">
-        <rect x="154" y="248" width="126" height="36" rx="6" />
-        <text x="217" y="273" data-max-width="116">Pulse 2</text>
+        <rect x="154" y="266" width="126" height="36" rx="6" />
+        <text x="217" y="291" data-max-width="116">Pulse 2</text>
       </g>
 
       <g id="oscilloscope_4_voltage" class="control"
          data-control="volts_per_div" data-value="20">
-        <text class="field-name" x="20" y="321" data-max-width="88">Voltage</text>
-        <rect class="readout" x="142" y="296" width="106" height="38" />
-        <text class="value" x="195" y="322" data-max-width="94">20 mV/Div</text>
+        <text class="field-name" x="20" y="339" data-max-width="88">Voltage</text>
+        <rect class="readout" x="142" y="314" width="106" height="38" />
+        <text class="value" x="195" y="340" data-max-width="94">20 mV/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease voltage">
-          <rect x="110" y="296" width="36" height="38" rx="6" />
-          <path d="M 120 315 h 16" />
+          <rect x="110" y="314" width="36" height="38" rx="6" />
+          <path d="M 120 333 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase voltage">
-          <rect x="244" y="296" width="36" height="38" rx="6" />
-          <path d="M 254 315 h 16 M 262 307 v 16" />
+          <rect x="244" y="314" width="36" height="38" rx="6" />
+          <path d="M 254 333 h 16 M 262 325 v 16" />
         </g>
       </g>
 
       <g id="oscilloscope_4_time" class="control"
          data-control="time_per_div" data-value="2">
-        <text class="field-name" x="20" y="367" data-max-width="88">Time</text>
-        <rect class="readout" x="142" y="342" width="106" height="38" />
-        <text class="value" x="195" y="368" data-max-width="94">2 ms/Div</text>
+        <text class="field-name" x="20" y="385" data-max-width="88">Time</text>
+        <rect class="readout" x="142" y="360" width="106" height="38" />
+        <text class="value" x="195" y="386" data-max-width="94">2 ms/Div</text>
         <g class="step" role="button" tabindex="0" data-step="-1"
            aria-label="Decrease time">
-          <rect x="110" y="342" width="36" height="38" rx="6" />
-          <path d="M 120 361 h 16" />
+          <rect x="110" y="360" width="36" height="38" rx="6" />
+          <path d="M 120 379 h 16" />
         </g>
         <g class="step" role="button" tabindex="0" data-step="1"
            aria-label="Increase time">
-          <rect x="244" y="342" width="36" height="38" rx="6" />
-          <path d="M 254 361 h 16 M 262 353 v 16" />
+          <rect x="244" y="360" width="36" height="38" rx="6" />
+          <path d="M 254 379 h 16 M 262 371 v 16" />
         </g>
       </g>
 
@@ -1861,33 +1890,13 @@
       </g>
     </g>
 
-    <!-- Language: preselected from the browser settings -->
-    <g id="language_choice" role="radiogroup" aria-label="Language">
-      <g class="option" role="radio" tabindex="0" lang="de"
-         data-language="de" aria-label="Deutsch" aria-checked="false">
-        <rect x="18" y="272" width="84" height="46" />
-        <text x="60" y="302">DE</text>
-      </g>
-      <g class="option" role="radio" tabindex="0" lang="en"
-         data-language="en" aria-label="English" aria-checked="true">
-        <rect x="102" y="272" width="84" height="46" />
-        <text x="144" y="302">EN</text>
-      </g>
-      <g class="option" role="radio" tabindex="0" lang="es"
-         data-language="es" aria-label="Español" aria-checked="false">
-        <rect x="186" y="272" width="84" height="46" />
-        <text x="228" y="302">ES</text>
-      </g>
-      <g class="option" role="radio" tabindex="0" lang="fr"
-         data-language="fr" aria-label="Français" aria-checked="false">
-        <rect x="270" y="272" width="84" height="46" />
-        <text x="312" y="302">FR</text>
-      </g>
-      <g class="option" role="radio" tabindex="0" lang="zh-Hans"
-         data-language="zh" aria-label="中文" aria-checked="false">
-        <rect x="354" y="272" width="82" height="46" />
-        <text x="395" y="302">中文</text>
-      </g>
+    <!-- Language: a drop-down list (group "language_list"), preselected from the browser
+         settings; each language with its own name -->
+    <g id="language_choice" class="dropdown" role="button" tabindex="0"
+       aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+      <rect x="18" y="272" width="180" height="46" />
+      <text id="language_current" x="32" y="302" lang="en" data-max-width="126">English</text>
+      <path d="M 168 290 l 8 9 l 8 -9" />
     </g>
 
     <!-- Show and hide all labels -->
@@ -1906,6 +1915,15 @@
       <rect class="box" x="22" y="390" width="26" height="26" rx="5" />
       <path class="checkmark" d="M 28 403 l 6 7 l 10 -13" />
       <text x="60" y="410">Myelin sheath</text>
+    </g>
+
+    <!-- Couple the time per division of the four oscilloscopes -->
+    <g id="toggle_same_time" class="checkbox"
+       role="checkbox" tabindex="0" aria-checked="true">
+      <rect class="hit-area" x="18" y="424" width="418" height="38" />
+      <rect class="box" x="22" y="430" width="26" height="26" rx="5" />
+      <path class="checkmark" d="M 28 443 l 6 7 l 10 -13" />
+      <text x="60" y="450" data-max-width="370">Same time on all oscilloscopes</text>
     </g>
 
     <!-- Playback: exactly one state is active -->
@@ -1933,6 +1951,37 @@
       <rect x="378" y="468" width="58" height="52" rx="8" />
       <path class="arrow" d="M 416.5 488.5 A 11 11 0 1 1 407 483" />
       <path d="M 405 477 L 413 483 L 405 489 Z" />
+    </g>
+
+    <!-- The languages to choose from: below the field, over everything else, open only
+         while choosing. A new language needs an entry here, in LANGUAGES and in
+         TRANSLATIONS. -->
+    <g id="language_list" role="listbox" aria-label="Language" display="none">
+      <g class="language" role="option" tabindex="-1" lang="de"
+         data-language="de" aria-selected="false">
+        <rect x="18" y="318" width="180" height="40" />
+        <text x="32" y="345" data-max-width="150">Deutsch</text>
+      </g>
+      <g class="language" role="option" tabindex="-1" lang="en"
+         data-language="en" aria-selected="true">
+        <rect x="18" y="358" width="180" height="40" />
+        <text x="32" y="385" data-max-width="150">English</text>
+      </g>
+      <g class="language" role="option" tabindex="-1" lang="es"
+         data-language="es" aria-selected="false">
+        <rect x="18" y="398" width="180" height="40" />
+        <text x="32" y="425" data-max-width="150">Español</text>
+      </g>
+      <g class="language" role="option" tabindex="-1" lang="fr"
+         data-language="fr" aria-selected="false">
+        <rect x="18" y="438" width="180" height="40" />
+        <text x="32" y="465" data-max-width="150">Français</text>
+      </g>
+      <g class="language" role="option" tabindex="-1" lang="zh-Hans"
+         data-language="zh" aria-selected="false">
+        <rect x="18" y="478" width="180" height="40" />
+        <text x="32" y="505" data-max-width="150">中文</text>
+      </g>
     </g>
 
   </g>
@@ -2426,13 +2475,14 @@
 
       // ----- Oscilloscopes: screen and buttons (the beam follows in the simulation) -----
 
-      // Screen in the coordinates of the device: 10 x 7 divisions of 26 units each
-      const SCREEN = { left: 20, right: 280, top: 56, bottom: 238, division: 26 };
+      // Screen in the coordinates of the device: 11 x 10 divisions of 20 units each
+      const SCREEN = { left: 40, right: 260, top: 56, bottom: 256, division: 20 };
 
-      // Thin strips at the bottom of the screen for the pulses (not to scale in mV)
+      // Thin strips at the bottom of the screen for the pulses (not to scale in mV), below
+      // the undershoot of an action potential at 20 mV/Div
       const PULSE_TRACE = {
-        1: { top: 205, bottom: 216 },
-        2: { top: 223, bottom: 234 },
+        1: { top: 234, bottom: 242 },
+        2: { top: 246, bottom: 254 },
       };
 
       const controlValue = (id) => Number(byId(id).dataset.value);
@@ -2454,8 +2504,9 @@
       // ----- Control box: time, slow motion and playback -----
 
       let time = 0;                   // experiment time in milliseconds
-      let slowMotion = 1;             // 1000 = a thousand times slower than real time;
-                                      // at the start as marked in the drawing
+      let slowMotion = Number(        // 1000 = a thousand times slower than real time;
+        document.querySelector('#slow_motion [aria-checked="true"]').dataset.factor
+      );                              // at the start as marked in the drawing
       let state = 'stop';             // 'play', 'pause' or 'stop'
       let lastFrame = null;           // clock time of the previous frame
       let nextFrame = null;           // id of the requested frame
@@ -2513,6 +2564,63 @@
         document.querySelectorAll('#slow_motion .option').forEach((other) => {
           other.setAttribute('aria-checked', other === option ? 'true' : 'false');
         });
+        followSlowMotion();
+      }
+
+
+      // ----- Oscilloscopes: time per division, following the slow motion, coupled -----
+
+      // A sweep keeps its real duration when the slow motion changes: each time control
+      // remembers its real time per division and then takes the step nearest to it. At
+      // the ends of its steps the sweep runs faster or slower; the real time stays, so
+      // going back to the old slow motion also brings back the old time per division.
+      const timeControls = Array.from(document.querySelectorAll('.control'))
+        .filter((control) => control.dataset.control === 'time_per_div');
+      const realTime = new Map();     // time control: ms of real time per division
+      let lastTimeControl = timeControls[0];        // the one the user set last
+
+      function rememberRealTime(control) {
+        realTime.set(control, Number(control.dataset.value) * slowMotion);
+      }
+      timeControls.forEach(rememberRealTime);
+
+      /** The step of the time per division nearest to ms, on a logarithmic scale. */
+      function nearestTimeStep(ms) {
+        let nearest = null;
+        CONTROLS.time_per_div.steps.forEach((step) => {
+          const distance = Math.abs(Math.log(step / ms));
+          if (nearest === null || distance < Math.abs(Math.log(nearest / ms))) {
+            nearest = step;
+          }
+        });
+        return nearest;
+      }
+
+      /** After a change of the slow motion: each oscilloscope changes its time per
+          division so that a sweep takes as long as before. */
+      function followSlowMotion() {
+        timeControls.forEach((control) => {
+          control.dataset.value = nearestTimeStep(realTime.get(control) / slowMotion);
+          setControl(control, 0);
+        });
+      }
+
+      /** The user has set this time per division; while "Same time on all oscilloscopes"
+          is ticked, the others take it over. */
+      function chooseTime(control) {
+        lastTimeControl = control;
+        rememberRealTime(control);
+        if (isOn(byId('toggle_same_time'))) coupleTimes();
+      }
+
+      /** Gives all oscilloscopes the time per division that the user set last. */
+      function coupleTimes() {
+        timeControls.forEach((control) => {
+          if (control === lastTimeControl) return;
+          control.dataset.value = lastTimeControl.dataset.value;
+          realTime.set(control, realTime.get(lastTimeControl));
+          setControl(control, 0);
+        });
       }
 
 
@@ -2545,7 +2653,11 @@
 
       function toggleCheckbox(checkbox) {
         checkbox.setAttribute('aria-checked', isOn(checkbox) ? 'false' : 'true');
-        showLayers();
+        if (checkbox.id === 'toggle_same_time') {
+          if (isOn(checkbox)) coupleTimes();
+        } else {
+          showLayers();
+        }
       }
 
 
@@ -2564,17 +2676,80 @@
       }
 
       makeOperable('.step', (button) => {
-        setControl(button.closest('.control'), Number(button.dataset.step));
+        const control = button.closest('.control');
+        setControl(control, Number(button.dataset.step));
+        if (control.dataset.control === 'time_per_div') chooseTime(control);
       });
       makeOperable('.single-pulse', fireSinglePulse);
       makeOperable('.power', togglePower);
       makeOperable('.pulse-button', togglePulseButton);
       makeOperable('#slow_motion .option', chooseSlowMotion);
-      makeOperable('#language_choice .option', (option) => {
-        chooseLanguage(option.dataset.language);
-      });
       makeOperable('#playback .symbol', (symbol) => playback(symbol.dataset.state));
       makeOperable('.checkbox', toggleCheckbox);
+
+
+      // ----- Control box: the language as a drop-down list -----
+
+      const languageField = byId('language_choice');
+      const languageList = byId('language_list');
+      const languageEntries = Array.from(languageList.querySelectorAll('.language'));
+
+      const languageListIsOpen = () => languageList.getAttribute('display') !== 'none';
+
+      /** Opens the list below the field; the focus goes to the chosen language. */
+      function openLanguageList() {
+        showGroup('language_list', true);
+        languageField.setAttribute('aria-expanded', 'true');
+        languageList.querySelectorAll('[data-max-width]').forEach(fitText);
+        languageEntries.find((entry) => entry.dataset.language === language).focus();
+      }
+
+      /** Closes the list; if the focus was in it, it goes back to the field. */
+      function closeLanguageList() {
+        const focusWasInList = languageList.contains(document.activeElement);
+        showGroup('language_list', false);
+        languageField.setAttribute('aria-expanded', 'false');
+        if (focusWasInList) languageField.focus();
+      }
+
+      makeOperable('#language_choice', () => {
+        if (languageListIsOpen()) {
+          closeLanguageList();
+        } else {
+          openLanguageList();
+        }
+      });
+      languageField.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        openLanguageList();
+      });
+      makeOperable('#language_list .language', (entry) => {
+        chooseLanguage(entry.dataset.language);
+        closeLanguageList();
+      });
+
+      // In the open list the arrow keys move, Escape and Tab close it
+      const LIST_KEYS = { ArrowDown: 1, ArrowUp: -1, Home: -Infinity, End: Infinity };
+      languageList.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' || event.key === 'Tab') {
+          event.preventDefault();
+          closeLanguageList();
+          return;
+        }
+        if (!(event.key in LIST_KEYS)) return;
+        event.preventDefault();
+        const position = languageEntries.indexOf(document.activeElement) + LIST_KEYS[event.key];
+        const last = languageEntries.length - 1;
+        languageEntries[Math.min(Math.max(position, 0), last)].focus();
+      });
+
+      // A click anywhere else closes the list
+      document.addEventListener('pointerdown', (event) => {
+        if (!languageListIsOpen()) return;
+        if (languageList.contains(event.target) || languageField.contains(event.target)) return;
+        closeLanguageList();
+      });
 
 
       // ----- Needles: move them with mouse, finger or arrow keys -----
@@ -2736,6 +2911,8 @@
           control.dataset.value = value;
           setControl(control, 0);
         });
+        timeControls.forEach(rememberRealTime);
+        lastTimeControl = timeControls[0];
         initial.buttons.forEach((pressed, button) => {
           button.setAttribute('aria-pressed', pressed);
         });
@@ -3465,8 +3642,10 @@
       // from it: the beam runs freely from left to right, ahead of it the last sweep.
       const REST_LINE = SCREEN.bottom - 2 * SCREEN.division;   // y of the resting potential
       const COLUMNS = SCREEN.right - SCREEN.left;              // the beam: one column per unit
+      const DIVISIONS = COLUMNS / SCREEN.division;             // across the screen
       const BEAM_GAP = 4;             // columns ahead of the beam stay empty
-      const RECORD = Math.ceil(10 * 100 / STEP) + 1;           // steps of the longest sweep
+      const LONGEST_SWEEP = DIVISIONS * Math.max(...CONTROLS.time_per_div.steps);   // ms
+      const RECORD = Math.ceil(LONGEST_SWEEP / STEP) + 1;      // steps of the longest sweep
 
       const scopes = [1, 2, 3, 4].map((number) => {
         const id = 'oscilloscope_' + number;
@@ -3506,7 +3685,7 @@
           between two steps if it is narrower than a step (at), or null in the gap ahead of
           the beam. Left of the beam the current sweep, right of it the last one. */
       function screenColumns(scope) {
-        const sweep = 10 * controlValue(scope.id + '_time');    // ms
+        const sweep = DIVISIONS * controlValue(scope.id + '_time');    // ms
         const sweepStart = Math.floor(cell.time / sweep) * sweep;
         const beam = Math.floor((cell.time - sweepStart) / sweep * COLUMNS);
         const columns = [];
@@ -3901,6 +4080,7 @@
           'Language': 'Sprache',
           'Labels': 'Beschriftung',
           'Myelin sheath': 'Myelinscheide',
+          'Same time on all oscilloscopes': 'Gleiche Zeit an allen Oszilloskopen',
           'Playback': 'Wiedergabe',
           'Start': 'Start',
           'Pause': 'Pause',
@@ -3957,6 +4137,7 @@
           'Language': 'Idioma',
           'Labels': 'Etiquetas',
           'Myelin sheath': 'Vaina de mielina',
+          'Same time on all oscilloscopes': 'Mismo tiempo en todos los osciloscopios',
           'Playback': 'Reproducción',
           'Start': 'Iniciar',
           'Pause': 'Pausa',
@@ -4012,6 +4193,7 @@
           'Language': 'Langue',
           'Labels': 'Légendes',
           'Myelin sheath': 'Gaine de myéline',
+          'Same time on all oscilloscopes': 'Même temps sur tous les oscilloscopes',
           'Playback': 'Lecture',
           'Start': 'Démarrer',
           'Pause': 'Pause',
@@ -4067,6 +4249,7 @@
           'Language': '语言',
           'Labels': '标注',
           'Myelin sheath': '髓鞘',
+          'Same time on all oscilloscopes': '所有示波器时间相同',
           'Playback': '播放',
           'Start': '开始',
           'Pause': '暂停',
@@ -4192,8 +4375,11 @@
         textBlocks.push({ lines, english });
       });
       document.querySelectorAll('text').forEach((text) => {
-        // Labels are collected above already, values and clock change all the time
-        if (text.closest('g[id^="label_"], .value, #clock')) return;
+        // Labels are collected above already, values and clock change all the time, the
+        // names of the languages stay as they are
+        if (text.closest('g[id^="label_"], .value, #clock, #language_choice, #language_list')) {
+          return;
+        }
         textBlocks.push({ lines: [text], english: text.textContent });
       });
       const ariaTexts = [];
@@ -4232,9 +4418,17 @@
         });
         description.textContent = language === 'en' ? descriptionEnglish : DESCRIPTIONS[language];
 
-        document.querySelectorAll('#language_choice .option').forEach((option) => {
-          const chosen = option.dataset.language === language;
-          option.setAttribute('aria-checked', chosen ? 'true' : 'false');
+        // The list marks the chosen language, the field shows its name
+        languageEntries.forEach((entry) => {
+          const chosen = entry.dataset.language === language;
+          entry.setAttribute('aria-selected', chosen ? 'true' : 'false');
+          if (!chosen) return;
+          const current = byId('language_current');
+          current.textContent = entry.textContent.trim();
+          current.setAttribute('lang', entry.getAttribute('lang'));
+          fitText(current);
+          languageField.setAttribute('aria-label',
+            translate('Language') + ': ' + current.textContent);
         });
         // Numbers with decimal comma or point, "0 (off)" translated
         document.querySelectorAll('.control').forEach((control) => setControl(control, 0));

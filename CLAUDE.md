@@ -90,8 +90,10 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
   the ground. All needles can be moved freely in the picture; their tilt stays the same.
 - The control box is not a device: no fill, only a thin frame. Play, pause, stop at the
   bottom right, followed after a small gap by "Reset". Time in the format `h:mm:ss ms`.
-  Slow motion up to 10000×, 1000× at the start. Below it the language choice DE EN ES FR 中文, then the
-  checkboxes "Labels" (all of them) and "Myelin sheath", without headings.
+  Slow motion up to 10000×, 1000× at the start. Below it the language choice as a
+  drop-down list (each language in its own name; more languages may follow), then the
+  checkboxes "Labels" (all of them), "Myelin sheath" and "Same time on all oscilloscopes",
+  without headings.
 - "Reset" asks inside the picture (group `confirm`, not `confirm()`: Chrome blocks that
   under `file://`) and then sets everything back to the start; only the language stays.
 - Generator: bottom left the single pulse (lightning, blue for 200 ms when fired), on the
@@ -101,7 +103,10 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
 - Language preselected from the browser, otherwise English. Legal notice and privacy
   policy stay German; only their link texts and the title are translated.
 - At the start, labels and myelin sheath are off: checkboxes `false`, the three groups
-  in the SVG with `display="none"`. The script switches via this attribute.
+  in the SVG with `display="none"`. The script switches via this attribute. "Same time on
+  all oscilloscopes" is on at the start.
+- Oscilloscope screens: 11 × 10 divisions, grid a bit stronger. The beam overwrites the
+  last sweep; no roll mode.
 - The myelin sheath takes its labels along when it is hidden. The axon runs
   continuously underneath.
 
@@ -113,7 +118,10 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
   0 = no train, single pulses only.
 - **Pulse duration** 0 = no pulse at all; "single pulse" is then disabled.
 - **Slow motion** 1000 = the experiment time runs a thousand times slower than real time.
-- **Div** = one division. Screen: 10 × 7 divisions of 26 units each.
+- **Div** = one division. Screen: 11 × 10 divisions of 20 units each.
+- **Time** of an oscilloscope follows the slow motion: a sweep keeps its real duration
+  (within the steps 0.1 to 100 ms/Div). With "Same time on all oscilloscopes" all four
+  take the time the user set last.
 
 ## Structure of the SVG
 
@@ -142,8 +150,10 @@ ID patterns (n = device number, k = generator 1 or 2):
 - `needle_generator_n`, `needle_generator_n_b`, `needle_generator_n_c`,
   `needle_oscilloscope_n`; each cable is named `cable_` instead of `needle_`
 - `label_...`: one group per label, holding all of its lines
-- `toggle_labels` (all labels), `toggle_myelin_sheath`, `language_choice`, `reset`,
+- `toggle_labels` (all labels), `toggle_myelin_sheath`, `toggle_same_time`, `reset`,
   `confirm` with `confirm_yes` and `confirm_no`
+- `language_choice` (the field, text `language_current`) and `language_list` (the open
+  list, one `.language` per language)
 
 ### Script
 
@@ -162,7 +172,9 @@ ID patterns (n = device number, k = generator 1 or 2):
 - On/off of the generators is the `aria-pressed` of `generator_n_power`.
 - Oscilloscopes: `recordStep()` writes every step into a ring as long as the longest
   sweep (voltage at each oscilloscope needle, pulses of the generators); `drawScope()`
-  draws from it, so a change of ms/Div while paused redraws at once.
+  draws from it, so a change of ms/Div while paused redraws at once. Each time control
+  remembers its real time per division (`realTime`); `followSlowMotion()` sets the
+  steps after a change of the slow motion.
 - `needles`: all needles with `x`, `y` (tip) and `angle`, always up to date.
   `touchedPoint(needle)` gives the model point it touches, -1 in the medium.
 - `buildModel()` returns the points (`x`, `y`, `kind`, `shape`; the cell body also
@@ -268,6 +280,10 @@ cable shape from it and keeps it in the same proportion when the needle is moved
   of a window of about ±10 %.
 - Myelin sheath (`MYELIN`): internodes 2 % of the membrane without channels, nodes short
   with dense channels. From oscilloscope 2 to 3: about 2.1 ms without, 0.3 ms with it.
+- Action potential at the cell body: about +34 mV after a needle pulse there, only about
+  +15 mV when synapses trigger it (axon +38 mV): the EPSPs depolarize the cell body for
+  milliseconds before, many of its Na⁺ channels are then inactivated. The background page
+  says so.
 
 ## Still open: clarify with the user
 
@@ -275,6 +291,8 @@ cable shape from it and keeps it in the same proportion when the needle is moved
    inhibition?
 2. **Microseconds in the clock?** At 10000× the millisecond only changes every 10 seconds.
 3. A single pulse fired while the clock stands starts as soon as the clock runs.
+4. **Time per division beyond 100 ms/Div?** Only then does a sweep keep its duration at
+   10× and 1× slow motion (2 ms/Div at 1000× would need 2000 ms/Div at 1×).
 
 Obvious learning goals: threshold and all-or-nothing, spatial and temporal summation,
 integration of EPSP and IPSP, refractory period, saltatory conduction (travel time
@@ -295,8 +313,9 @@ The line length counts bytes: a Chinese character counts three times.
 Then test in the browser, **by double-click and via a web server**
 (`python3 -m http.server`): controls, single pulse (with key F the excitation runs along
 the axon), on/off, pulse buttons, oscilloscope traces, play/pause/stop, reset with
-confirmation (also Escape), slow motion, both checkboxes (myelin: oscilloscopes 2 and 3
-closer together in time), keys P and F (not with Ctrl),
+confirmation (also Escape), slow motion (the time per division follows), the checkboxes
+(myelin: oscilloscopes 2 and 3 closer together in time; same time: all four follow),
+language list (mouse, arrow keys, Escape, a click elsewhere), keys P and F (not with Ctrl),
 dragging needles (also with arrow keys), all five languages including title and footer,
 keyboard use with Tab and space, print view. No errors may appear in the console.
 

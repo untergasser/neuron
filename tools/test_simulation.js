@@ -67,7 +67,8 @@ function loadEngine() {
     functionSource(text, 'pointsAlong'),
     functionSource(text, 'buildModel'),
     text.slice(engineStart, engineEnd),
-    'return { buildModel, createCell, stepCell, restCell, needleCurrent, REST, STEP };',
+    'return { buildModel, createCell, stepCell, restCell, needleCurrent, applyMyelin,',
+    '  REST, STEP };',
   ].join('\n');
   return new Function('document', 'byId', source)(document, byId);
 }
@@ -324,41 +325,69 @@ const inhibitory = kinds.filter((kind) => kind === 'inhibitory').length;
 check('synapses found (excitatory + inhibitory)', (kinds.length - inhibitory) + ' + '
   + inhibitory, kinds.length === 11 && inhibitory === 1);
 
-const oneSynapse = synaptic({ green: [0.5] });
-check('generator 2 (green, 1 synapse): EPSP at the cell body', oneSynapse.somaHigh - REST,
-  !oneSynapse.fired && oneSynapse.somaHigh - REST >= 2 && oneSynapse.somaHigh - REST <= 8,
-  'mV');
-check('the same EPSP at the synapse: at least 1.5 times stronger',
-  oneSynapse.localHigh - REST,
-  oneSynapse.localHigh - REST >= 1.5 * (oneSynapse.somaHigh - REST), 'mV');
+/** The experiments with the synapses; prefix goes before the name of each check. */
+function synapseExperiments(prefix) {
+  const oneSynapse = synaptic({ green: [0.5] });
+  check(prefix + 'generator 2 (green, 1 synapse): EPSP at the cell body',
+    oneSynapse.somaHigh - REST,
+    !oneSynapse.fired && oneSynapse.somaHigh - REST >= 2 && oneSynapse.somaHigh - REST <= 8,
+    'mV');
+  check(prefix + 'the same EPSP at the synapse: at least 1.5 times stronger',
+    oneSynapse.localHigh - REST,
+    oneSynapse.localHigh - REST >= 1.5 * (oneSynapse.somaHigh - REST), 'mV');
 
-const turquoise = synaptic({ turquoise: [0.5] });
-check('generator 1 (turquoise, 3 synapses): below threshold', turquoise.somaHigh - REST,
-  !turquoise.fired && turquoise.somaHigh - REST >= 10, 'mV');
+  const turquoise = synaptic({ turquoise: [0.5] });
+  check(prefix + 'generator 1 (turquoise, 3 synapses): below threshold',
+    turquoise.somaHigh - REST, !turquoise.fired && turquoise.somaHigh - REST >= 10, 'mV');
 
-const both = synaptic({ turquoise: [0.5], green: [0.5] });
-check('generators 1 and 2 together: action potential at terminal 1', both.fired ? 'yes' : 'no',
-  both.fired);
-const shownTime = (time) => (time === null ? '-' : time.toFixed(2));
-check('it starts at the axon hillock (ms: hillock, cell body)',
-  shownTime(both.hillockFirst) + ', ' + shownTime(both.somaFirst),
-  both.hillockFirst !== null && (both.somaFirst === null || both.hillockFirst < both.somaFirst));
-check('the postsynaptic dendrite at oscilloscope 4: EPSP', both.postHigh - REST,
-  both.postHigh - REST >= 5 && both.postHigh - REST <= 40, 'mV');
+  const both = synaptic({ turquoise: [0.5], green: [0.5] });
+  check(prefix + 'generators 1 and 2 together: action potential at terminal 1',
+    both.fired ? 'yes' : 'no', both.fired);
+  const shownTime = (time) => (time === null ? '-' : time.toFixed(2));
+  check(prefix + 'it starts at the axon hillock (ms: hillock, cell body)',
+    shownTime(both.hillockFirst) + ', ' + shownTime(both.somaFirst),
+    both.hillockFirst !== null
+      && (both.somaFirst === null || both.hillockFirst < both.somaFirst));
+  check(prefix + 'the postsynaptic dendrite at oscilloscope 4: EPSP', both.postHigh - REST,
+    both.postHigh - REST >= 5 && both.postHigh - REST <= 40, 'mV');
 
-const fastTrain = synaptic({ turquoise: train(5) });
-check('generator 1, pulse train with 5 ms gap: action potential', fastTrain.fired ? 'yes' : 'no',
-  fastTrain.fired);
-const slowTrain = synaptic({ turquoise: train(20) });
-check('generator 1, pulse train with 20 ms gap: none', slowTrain.fired ? 'yes' : 'no',
-  !slowTrain.fired);
+  const fastTrain = synaptic({ turquoise: train(5) });
+  check(prefix + 'generator 1, pulse train with 5 ms gap: action potential',
+    fastTrain.fired ? 'yes' : 'no', fastTrain.fired);
+  const slowTrain = synaptic({ turquoise: train(20) });
+  check(prefix + 'generator 1, pulse train with 20 ms gap: none',
+    slowTrain.fired ? 'yes' : 'no', !slowTrain.fired);
 
-const inhibited = synaptic({ turquoise: [0.5], green: [0.5], inhibitory: [0.5] });
-check('generators 1 and 2 with the inhibitory axon: none', inhibited.fired ? 'yes' : 'no',
-  !inhibited.fired);
-const ipsp = synaptic({ inhibitory: [0.5] });
-check('inhibitory synapse alone: IPSP at the cell body', ipsp.somaLow - REST,
-  ipsp.somaLow - REST <= -1, 'mV');
+  const inhibited = synaptic({ turquoise: [0.5], green: [0.5], inhibitory: [0.5] });
+  check(prefix + 'generators 1 and 2 with the inhibitory axon: none',
+    inhibited.fired ? 'yes' : 'no', !inhibited.fired);
+  const ipsp = synaptic({ inhibitory: [0.5] });
+  check(prefix + 'inhibitory synapse alone: IPSP at the cell body', ipsp.somaLow - REST,
+    ipsp.somaLow - REST <= -1, 'mV');
+}
+
+synapseExperiments('');
+
+
+// ----- Myelin sheath: faster conduction, and the synapse experiments still hold -----
+
+const node3 = nearest('cell', 1405, 500);
+
+/** Time from the 1st to the 3rd node of Ranvier after a pulse into the cell body. */
+function nodeToNode() {
+  const { firstAbove } = watch([node1, node3], {
+    targets: [soma], voltage: 70, duration: 1, total: 20,
+  });
+  return firstAbove.get(node3) - firstAbove.get(node1);
+}
+
+const withoutSheath = nodeToNode();
+engine.applyMyelin(cell, true);
+const withSheath = nodeToNode();
+check('myelin: node 1 to 3 at least 4x faster (ms: without, with)',
+  withoutSheath.toFixed(2) + ', ' + withSheath.toFixed(2), withoutSheath >= 4 * withSheath);
+synapseExperiments('myelin: ');
+engine.applyMyelin(cell, false);
 
 // Speed of the calculation (only reported)
 const steps = 20000;
