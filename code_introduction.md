@@ -175,7 +175,8 @@ The checkbox "Myelin sheath" calls `applyMyelin`. It only gives two kinds of poi
 membrane, `MEMBRANE_WITH_MYELIN`. Below the sheath there are no sodium and potassium channels,
 and the membrane counts only 2 % of its area, so it stores hardly any charge. At the nodes of
 Ranvier the channels are ten times as dense. From oscilloscope 2 to 3 the action potential now
-needs 0.65 ms instead of 3.45 ms. Again, no line of the program says that it should jump.
+needs 0.65 ms instead of 3.45 ms, measured from peak to peak. Again, no line of the program says
+that it should jump.
 
 ## 6. From the click to the curve
 

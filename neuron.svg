@@ -2906,7 +2906,12 @@
       makeOperable('.power', togglePower);
       makeOperable('.pulse-button', togglePulseButton);
       makeOperable('#slow_motion .option', chooseSlowMotion);
-      makeOperable('#playback .symbol', (symbol) => setPlayState(symbol.dataset.state));
+      // A second click on pause lets the clock go on, just like start
+      makeOperable('#playback .symbol', (symbol) => {
+        const state = symbol.dataset.state;
+        const goesOn = state === 'pause' && playState === 'pause';
+        setPlayState(goesOn ? 'play' : state);
+      });
       makeOperable('.checkbox', toggleCheckbox);
 
 
@@ -3593,16 +3598,21 @@
         kind.slowRemaining = Math.exp(-TIME_STEP / kind.decay);
       });
 
-      /** Finds the synapses: each end of an axon (a terminal) forms one with the nearest
-          point of another cell, if that lies within SYNAPSE_REACH. */
-      function findSynapses(model) {
-        const { points, links } = model;
-        // A point with only one link is the end of a fiber
-        const linkCount = new Array(points.length).fill(0);
-        links.forEach(({ start, end }) => {
+      /** How many links each point has. A point with only one is the end of a fiber. */
+      function countLinks(model) {
+        const linkCount = new Array(model.points.length).fill(0);
+        model.links.forEach(({ start, end }) => {
           linkCount[start] += 1;
           linkCount[end] += 1;
         });
+        return linkCount;
+      }
+
+      /** Finds the synapses: each end of an axon (a terminal) forms one with the nearest
+          point of another cell, if that lies within SYNAPSE_REACH. */
+      function findSynapses(model) {
+        const points = model.points;
+        const linkCount = countLinks(model);
         const synapses = [];
         points.forEach((terminal, from) => {
           if (terminal.kind !== 'axon' || linkCount[from] !== 1) return;
@@ -3628,15 +3638,14 @@
         return synapses;
       }
 
-      /** Prepares everything the calculation needs to know about the neurons. A
-          Float64Array is a list of numbers with one entry per point: neurons.voltage[5] is
-          the voltage of point 5. Fibers are cylinders, the cell body is a short cylinder of
-          its drawn diameter. All amounts are per point, so they already contain the area of
-          its membrane (units²). */
-      function createNeurons(model) {
+      /** The lists in which the calculation keeps what it knows about the neurons, still empty.
+          A Float64Array is a list of numbers with one entry per point: neurons.voltage[5] is
+          the voltage of point 5. All amounts are per point, so they already contain the area
+          of its membrane (units²). */
+      function emptyNeurons(model) {
         const points = model.points;
         const count = points.length;
-        const neurons = {
+        return {
           count,                                // number of points
           stepCount: 0,                         // steps calculated since the start
           time: 0,                              // ms that the calculation has reached
@@ -3667,9 +3676,15 @@
           ownFactor: new Float64Array(count),   // equations of a step, see solveEquations
           rightSide: new Float64Array(count),
         };
+      }
 
-        // Membrane area as drawn: half of each link belongs to each end. Links to the cell
-        // body have no membrane of their own; the body counts as a whole.
+      /** Measures the fibers: sets the membrane area of each point as drawn, and returns for
+          each point its neighbors, with the conductance of the fiber to them. Fibers are
+          cylinders, and half of each link belongs to each end. Links to the cell body have no
+          membrane of their own; the body counts as a whole, as a short cylinder of its drawn
+          diameter. */
+      function measureFibers(neurons, model) {
+        const points = model.points;
         const isSoma = (index) => points[index].kind === 'soma';
         const neighbors = points.map(() => []);
         model.links.forEach(({ start, end, diameter, kind }) => {
@@ -3690,52 +3705,66 @@
         points.forEach((point, index) => {
           if (isSoma(index)) neurons.drawnArea[index] = Math.PI * 2 * point.radius * SOMA_LENGTH;
         });
+        return neighbors;
+      }
 
-        // Order for solving the equations: in each neuron start at one point, the root, go
-        // on to its neighbors, then to theirs and so on. The neighbor on the side of the
-        // root is the parent.
+      /** Finds the order for solving the equations: in each neuron start at one point, the
+          root, go on to its neighbors, then to theirs and so on. The neighbor on the side of
+          the root is the parent. */
+      function orderPoints(neurons, neighbors) {
+        const { count, order, parent, conductanceToParent, conductanceToNeighbors } = neurons;
         const visited = new Uint8Array(count);
         for (let root = 0; root < count; root++) {
           if (visited[root]) continue;
           visited[root] = 1;
-          neurons.order.push(root);
-          for (let place = neurons.order.length - 1; place < neurons.order.length; place++) {
-            const index = neurons.order[place];
+          order.push(root);
+          for (let place = order.length - 1; place < order.length; place++) {
+            const index = order[place];
             neighbors[index].forEach(({ neighbor, conductance }) => {
               if (visited[neighbor]) return;    // this is the parent; the model has no rings
               visited[neighbor] = 1;
-              neurons.parent[neighbor] = index;
-              neurons.conductanceToParent[neighbor] = conductance;
-              neurons.conductanceToNeighbors[neighbor] += conductance;
-              neurons.conductanceToNeighbors[index] += conductance;
-              neurons.order.push(neighbor);
+              parent[neighbor] = index;
+              conductanceToParent[neighbor] = conductance;
+              conductanceToNeighbors[neighbor] += conductance;
+              conductanceToNeighbors[index] += conductance;
+              order.push(neighbor);
             });
           }
         }
+      }
 
-        // Membrane and channels of each point, without myelin sheath at the start
-        points.forEach((point, index) => setMembrane(neurons, index, MEMBRANE[point.kind]));
-        neurons.withChannels = pointsWithChannels(neurons);
-
-        // Fibers that leave the picture end in a cell body outside it, at rest. There it
-        // takes up current like the cell body here.
+      /** Fibers that leave the picture end in a cell body outside it, at rest. There it takes
+          up current like the cell body here. */
+      function connectToOutside(neurons, model) {
+        const points = model.points;
         const somaIndex = points.findIndex((point) => point.kind === 'soma');
         const somaConductance = openSodiumAtRest(neurons.sodiumChannels[somaIndex])
           + openPotassiumAtRest(neurons.potassiumChannels[somaIndex]) + neurons.leak[somaIndex];
         const xPositions = points.map((point) => point.x);
         const leftmost = Math.min(...xPositions);
         const rightmost = Math.max(...xPositions);
-        const linkCount = new Array(count).fill(0);
-        model.links.forEach(({ start, end }) => {
-          linkCount[start] += 1;
-          linkCount[end] += 1;
-        });
+        const linkCount = countLinks(model);
         points.forEach((point, index) => {
           const atEdge = point.x - leftmost < EDGE_ZONE || rightmost - point.x < EDGE_ZONE;
           if (linkCount[index] === 1 && atEdge) {
             neurons.conductanceToOutside[index] = somaConductance;
           }
         });
+      }
+
+      /** Prepares everything the calculation needs to know about the neurons. Each function
+          fills some of the lists from emptyNeurons and needs those filled before it. */
+      function createNeurons(model) {
+        const neurons = emptyNeurons(model);
+        const neighbors = measureFibers(neurons, model);
+        orderPoints(neurons, neighbors);
+
+        // Membrane and channels of each point, without myelin sheath at the start
+        model.points.forEach((point, index) => {
+          setMembrane(neurons, index, MEMBRANE[point.kind]);
+        });
+        neurons.withChannels = pointsWithChannels(neurons);
+        connectToOutside(neurons, model);
         neurons.inputConductance = inputConductances(neurons);
         putToRest(neurons);
         return neurons;
@@ -4284,7 +4313,56 @@
         return columns;
       }
 
-      /** Draws the trace and the selected pulse strips of one oscilloscope. */
+      /** The trace as a path: in each column from the first value over the highest and lowest
+          to the last, so that no action potential gets lost at a long time per division.
+          screenY(voltage) is the height of a voltage on the screen. */
+      function tracePath(columns, screenY) {
+        let path = '';
+        let drawing = false;
+        columns.forEach((column, columnNumber) => {
+          if (column === null) {
+            drawing = false;
+            return;
+          }
+          const x = SCREEN.left + columnNumber + 0.5;
+          path += (drawing ? ' L ' : ' M ') + x + ' ' + screenY(column.first);
+          if (column.high > column.low) {
+            path += ' L ' + x + ' ' + screenY(column.high) + ' L ' + x + ' ' + screenY(column.low);
+            path += ' L ' + x + ' ' + screenY(column.last);
+          }
+          drawing = true;
+        });
+        return path.trim();
+      }
+
+      /** The pulses of one generator as a path: a line at the bottom of the screen that jumps
+          up while a pulse lasts. */
+      function pulsePath(columns, generator) {
+        const { top, bottom } = PULSE_TRACE[generator];
+        let path = '';
+        let level = null;
+        columns.forEach((column, columnNumber) => {
+          if (column === null) {
+            level = null;
+            return;
+          }
+          // & tells if the generator is contained in the number: 3 contains 1 and 2
+          const y = (column.pulses & generator) ? top : bottom;
+          const x = SCREEN.left + columnNumber;
+          if (level === null) {
+            path += ' M ' + x + ' ' + y;
+          } else if (y !== level) {
+            path += ' H ' + x + ' V ' + y;
+          }
+          level = y;
+          if (columnNumber === COLUMNS - 1 || columns[columnNumber + 1] === null) {
+            path += ' H ' + (x + 1);
+          }
+        });
+        return path.trim();
+      }
+
+      /** Draws the line of 0 mV, the trace and the selected pulses of one oscilloscope. */
       function drawOscilloscope(oscilloscope) {
         const millivolts = controlValue(oscilloscope.id + '_voltage');
         const center = controlValue(oscilloscope.id + '_center');
@@ -4293,66 +4371,22 @@
         const exactY = (value) => CENTER_LINE - (value - center) / millivolts * SCREEN.division;
         const screenY = (value) =>
           toTenths(Math.min(Math.max(exactY(value), SCREEN.top), SCREEN.bottom));
-        const columns = screenColumns(oscilloscope);
 
         // The line of 0 mV, only while it lies on the screen
         const zero = exactY(0);
-        if (zero >= SCREEN.top && zero <= SCREEN.bottom) {
-          oscilloscope.zero.setAttribute('d',
-            'M ' + SCREEN.left + ' ' + toTenths(zero) + ' H ' + SCREEN.right);
-        } else {
-          oscilloscope.zero.setAttribute('d', '');
-        }
+        const zeroIsVisible = zero >= SCREEN.top && zero <= SCREEN.bottom;
+        oscilloscope.zero.setAttribute('d', zeroIsVisible
+          ? 'M ' + SCREEN.left + ' ' + toTenths(zero) + ' H ' + SCREEN.right : '');
 
-        // The trace: in each column from the first value over the highest and lowest to the
-        // last, so that no action potential gets lost at a long time per division
-        let trace = '';
-        let drawing = false;
-        columns.forEach((column, columnNumber) => {
-          if (column === null) {
-            drawing = false;
-            return;
-          }
-          const x = SCREEN.left + columnNumber + 0.5;
-          trace += (drawing ? ' L ' : ' M ') + x + ' ' + screenY(column.first);
-          if (column.high > column.low) {
-            trace += ' L ' + x + ' ' + screenY(column.high) + ' L ' + x + ' ' + screenY(column.low);
-            trace += ' L ' + x + ' ' + screenY(column.last);
-          }
-          drawing = true;
-        });
-        oscilloscope.trace.setAttribute('d', trace.trim());
+        const columns = screenColumns(oscilloscope);
+        oscilloscope.trace.setAttribute('d', tracePath(columns, screenY));
 
         // The pulses of the generators whose button is pressed on this oscilloscope
         [1, 2].forEach((generator) => {
           const button = byId(oscilloscope.id + '_pulse_' + generator);
-          const strip = byId(oscilloscope.id + '_trace_pulse_' + generator);
-          if (button.getAttribute('aria-pressed') !== 'true') {
-            strip.setAttribute('d', '');
-            return;
-          }
-          const { top, bottom } = PULSE_TRACE[generator];
-          let line = '';
-          let level = null;
-          columns.forEach((column, columnNumber) => {
-            if (column === null) {
-              level = null;
-              return;
-            }
-            // & tells if the generator is contained in the number: 3 contains 1 and 2
-            const y = (column.pulses & generator) ? top : bottom;
-            const x = SCREEN.left + columnNumber;
-            if (level === null) {
-              line += ' M ' + x + ' ' + y;
-            } else if (y !== level) {
-              line += ' H ' + x + ' V ' + y;
-            }
-            level = y;
-            if (columnNumber === COLUMNS - 1 || columns[columnNumber + 1] === null) {
-              line += ' H ' + (x + 1);
-            }
-          });
-          strip.setAttribute('d', line.trim());
+          const isSelected = button.getAttribute('aria-pressed') === 'true';
+          byId(oscilloscope.id + '_trace_pulse_' + generator)
+            .setAttribute('d', isSelected ? pulsePath(columns, generator) : '');
         });
       }
 
@@ -4480,14 +4514,15 @@
       // voltage it shows, shown is the present color.
       const coloredParts = [];
 
-      /** Builds the colored areas: the cell body as a circle, one band per link, a circle
-          at the end of each fiber. Each is as wide as the drawing there, cut to its shape
-          and faded out where the drawing fades out. */
-      function buildVoltageColors() {
-        const layer = byId('voltage_colors');
-        const definitions = newElement('defs', {});
-        layer.appendChild(definitions);
+      /** Puts a colored part into the group of its shape and notes whose voltage it shows. */
+      function addColoredPart(group, element, paint, start, end) {
+        group.appendChild(element);
+        coloredParts.push({ element, paint, start, end, shown: '' });
+      }
 
+      /** Builds the mask that lets the colors fade out on the left and on the right, where the
+          drawing fades out, too: white shows everything, black nothing. */
+      function buildFade(definitions) {
         const width = FADE.right[1] - FADE.left[0];
         const fade = newElement('linearGradient', {
           id: 'voltage_fade', gradientUnits: 'userSpaceOnUse',
@@ -4502,42 +4537,41 @@
           fade.appendChild(newElement('stop', { offset, 'stop-color': color }));
         });
         definitions.appendChild(fade);
+
         const picture = document.documentElement.viewBox.baseVal;
         const mask = newElement('mask', { id: 'voltage_mask', maskUnits: 'userSpaceOnUse',
           x: picture.x, y: picture.y, width: picture.width, height: picture.height });
         mask.appendChild(newElement('rect', { x: picture.x, y: picture.y,
           width: picture.width, height: picture.height, fill: 'url(#voltage_fade)' }));
         definitions.appendChild(mask);
-        const faded = newElement('g', { mask: 'url(#voltage_mask)' });
-        layer.appendChild(faded);
+      }
 
-        // One group per shape, cut to its outline
+      /** Makes one group per neuron shape, cut to its outline. Returns the groups by the id of
+          their shape. */
+      function buildShapeGroups(definitions, parent) {
         const groups = new Map();
         neuronShapes.forEach((shape) => {
           const clip = newElement('clipPath', { id: 'voltage_clip_' + shape.id });
           clip.appendChild(newElement('path', { d: shape.getAttribute('d') }));
           definitions.appendChild(clip);
           const group = newElement('g', { 'clip-path': 'url(#voltage_clip_' + shape.id + ')' });
-          faded.appendChild(group);
+          parent.appendChild(group);
           groups.set(shape.id, group);
         });
-        const addColoredPart = (element, paint, start, end, shape) => {
-          groups.get(shape).appendChild(element);
-          coloredParts.push({ element, paint, start, end, shown: '' });
-        };
+        return groups;
+      }
 
-        // The cell body: a larger circle below everything else, fills the gaps between
-        // the beginnings of the fibers
-        const somas = [];
-        model.points.forEach((point, index) => {
-          if (point.kind !== 'soma') return;
-          somas.push(index);
-          const circle = newElement('circle', { cx: point.x, cy: point.y, r: point.radius * 1.3 });
-          addColoredPart(circle, 'fill', index, index, point.shape);
-        });
+      /** The cell body as a circle; scale makes it larger than it is in the model. */
+      function colorCellBody(groups, scale) {
+        const index = model.points.findIndex((point) => point.kind === 'soma');
+        const { x, y, radius, shape } = model.points[index];
+        const circle = newElement('circle', { cx: x, cy: y, r: radius * scale });
+        addColoredPart(groups.get(shape), circle, 'fill', index, index);
+      }
 
-        // Ends of the fibers, for example the synaptic terminals: as far as the drawing
-        // reaches from the end forwards and to the sides
+      /** Ends of the fibers, for example the synaptic terminals: circles as far as the drawing
+          reaches from the end forwards and to the sides. */
+      function colorFiberEnds(groups) {
         const neighbors = model.points.map(() => []);
         model.links.forEach(({ start, end }) => {
           neighbors[start].push(end);
@@ -4557,10 +4591,12 @@
           const circle = newElement('circle', {
             cx: toTenths(point.x), cy: toTenths(point.y), r: radius + COLOR_MARGIN,
           });
-          addColoredPart(circle, 'fill', index, index, point.shape);
+          addColoredPart(groups.get(point.shape), circle, 'fill', index, index);
         });
+      }
 
-        // Fibers: one band per link, as wide as the drawing across its middle
+      /** Fibers: one band per link, as wide as the drawing across its middle. */
+      function colorFibers(groups) {
         model.links.forEach(({ start, end }) => {
           const startPoint = model.points[start];
           const endPoint = model.points[end];
@@ -4579,17 +4615,29 @@
             x2: toTenths(endPoint.x), y2: toTenths(endPoint.y),
             'stroke-width': 2 * (halfWidth + COLOR_MARGIN),
           });
-          addColoredPart(line, 'stroke', start, end, startPoint.shape);
+          addColoredPart(groups.get(startPoint.shape), line, 'stroke', start, end);
         });
+      }
 
+      /** Builds the colored areas, from back to front. Each is as wide as the drawing there,
+          cut to its shape and faded out where the drawing fades out. */
+      function buildVoltageColors() {
+        const layer = byId('voltage_colors');
+        const definitions = newElement('defs', {});
+        layer.appendChild(definitions);
+        buildFade(definitions);
+        const faded = newElement('g', { mask: 'url(#voltage_mask)' });
+        layer.appendChild(faded);
+        const groups = buildShapeGroups(definitions, faded);
+
+        // First a larger cell body: it fills the gaps between the beginnings of the fibers
+        colorCellBody(groups, 1.3);
+        colorFiberEnds(groups);
+        colorFibers(groups);
         // The cell body again on top, covering the rounded ends of the fibers; the nucleus
         // stays visible
-        somas.forEach((index) => {
-          const point = model.points[index];
-          const circle = newElement('circle', { cx: point.x, cy: point.y, r: point.radius });
-          addColoredPart(circle, 'fill', index, index, point.shape);
-          groups.get(point.shape).appendChild(newElement('use', { href: '#nucleus' }));
-        });
+        colorCellBody(groups, 1);
+        groups.get('cell').appendChild(newElement('use', { href: '#nucleus' }));
       }
 
       /** Shows the voltages as colors: between the last two steps, as far as the clock is. */
@@ -5043,6 +5091,12 @@
           tutorial: translate('Tutorial'),
         }, '*');
       }
+
+      // The page asks for them once, in case the drawing was ready first and it has missed them
+      window.addEventListener('message', (event) => {
+        if (window.parent === window || event.source !== window.parent) return;
+        if (event.data && event.data.ask === 'texts') notifyPage();
+      });
 
       /** Shows all texts in the language with this code (de, en, es, fr, zh). */
       function chooseLanguage(code) {

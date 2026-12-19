@@ -2,17 +2,16 @@
 
 Simulation of a neuron in the browser, pure SVG + JavaScript, without libraries.
 Model for structure and look: https://github.com/untergasser/eudiometer
-Target repository: https://github.com/untergasser/neuron (GPL-3.0)
-Planned address: https://untergasser.github.io/neuron/
+Repository: https://github.com/untergasser/neuron (GPL-3.0)
+Address: https://untergasser.github.io/neuron/
 
-## Status (2026-12-18)
+## Status (2026-12-19)
 
 - Drawing, devices, control box, legal notice and privacy policy are done.
 - The simulation works: calculation, stimulus, synapses, oscilloscopes, myelin sheath,
   voltage colors. The background pages in `about/` describe this state, the tutorial in
   `tutorial/` works with it.
-- Planned next: a Word document with the tasks of the tutorial and gaps to fill in.
-- On GitHub the repository last contained only `LICENSE`; GitHub Pages was not set up yet.
+- The simulation is online with GitHub Pages; what is pushed to `main` appears there.
 
 | Works | Still missing |
 |---|---|
@@ -54,10 +53,10 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
 ## Fixed rules
 
 1. **The script stays in the SVG.** Only then does the page also work on double-click
-   (`file://`). A script in `index.html` could not reach the SVG there; that is where
-   the eudiometer fails. Only exception: `index.html` receives language, title and link
-   texts via `postMessage`. Check the sender with `window.frames[0]`, because the
-   `contentWindow` of the `<object>` is `null` in Firefox under `file://`.
+   (`file://`). A script in `index.html` could not reach the SVG there. Only exception:
+   `index.html` receives language, title and link texts via `postMessage`, and asks for them
+   once, in case the drawing was ready first. Check the sender with `window.frames[0]`,
+   because the `contentWindow` of the `<object>` is `null` in Firefox under `file://`.
 2. **Load nothing from other servers, no cookies, no localStorage.** That is what
    `legal/privacy.html` promises. Whoever changes this must adapt the text there.
 3. **The SVG must also look right in Inkscape and LibreOffice.** Therefore no CSS
@@ -106,8 +105,8 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
   the ground. All needles can be moved freely in the picture; their tilt stays the same.
 - The control box is not a device: no fill, only a thin frame. Play, pause, stop at the
   bottom right, followed after a small gap by the snowflake (all needles to the ground) and
-  "Reset". Time in the format `h:mm:ss ms`.
-  Slow motion up to 10000×, 1000× at the start. Below it the language choice as a
+  "Reset". A second click on pause lets the clock go on, just like start. Time in the format
+  `h:mm:ss ms`. Slow motion up to 10000×, 1000× at the start. Below it the language choice as a
   drop-down list (each language in its own name; more languages may follow), then the
   checkboxes in two columns, without headings: "Labels" (all of them) and "Voltage in
   color" (the same as key F), "Myelin sheath" and "Scrolling picture", then across the
@@ -222,7 +221,8 @@ ID patterns (n = device number, k = generator 1 or 2):
 - `buildModel()` returns the points (`x`, `y`, `kind`, `shape`; the cell body also
   `radius`) and the links (`start`, `end`, `diameter`, `kind`). `POINT_DISTANCE` sets the
   spacing.
-- `createNeurons(model)` prepares the calculation (membrane per kind: `MEMBRANE`; synapses:
+- `createNeurons(model)` prepares the calculation with `measureFibers()`, `orderPoints()` and
+  `connectToOutside()` (membrane per kind: `MEMBRANE`; synapses:
   `findSynapses()`), `calculateStep(neurons)` calculates one `TIME_STEP` (0.05 ms) with the
   currents in `neurons.current`: synapses, gates, voltages; `needleCurrent()` gives the
   current of a needle; `applyMyelin()` switches the kinds in `MEMBRANE_WITH_MYELIN` (called
@@ -345,7 +345,8 @@ cable shape from it and keeps it in the same proportion when the needle is moved
 - Myelin sheath (`MEMBRANE_WITH_MYELIN`): internodes 2 % of the membrane without channels,
   nodes short with dense channels. From the 1st to the 3rd node: about 2.05 ms without,
   0.3 ms with it; from the axon hillock (oscilloscope 2) to the 3rd node (oscilloscope 3):
-  3.45 ms without, 0.75 ms with it.
+  3.45 ms without, 0.75 ms with it (measured where the voltage passes 0 mV; from peak to peak
+  it is 0.65 ms with it).
 - Action potential at the cell body: about +36 mV after a needle pulse there, about
   +28 mV when synapses trigger it (axon +39.5 mV): the EPSPs depolarize the cell body for
   milliseconds before, part of its Na⁺ channels are then inactivated. The background page

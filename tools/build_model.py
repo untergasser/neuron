@@ -241,6 +241,7 @@ def branches(neighbors):
 
 
 def length_of(points, way):
+    """Length of a branch, given as the numbers of its points."""
     steps = np.diff(points[way], axis=0)
     return float(np.hypot(steps[:, 0], steps[:, 1]).sum())
 
@@ -312,6 +313,7 @@ def center_lines(inside, with_soma):
 # ----- Kinds of the branches -----
 
 def distance_between(a, b):
+    """Distance between two points (x, y)."""
     return float(np.hypot(a[0] - b[0], a[1] - b[1]))
 
 
@@ -418,6 +420,7 @@ def kinds_of_main_cell(soma, cell_branches, sheaths):
     center = (soma['x'], soma['y'])
 
     def nearer_to_center(a, b):
+        """True if a lies nearer to the center of the cell body than b."""
         return distance_between(a, center) < distance_between(b, center)
 
     axon_index = find_axon(soma, cell_branches)
@@ -439,12 +442,14 @@ def kinds_of_main_cell(soma, cell_branches, sheaths):
 
 
 def further_left(a, b):
+    """True if a lies further to the left than b."""
     return a[0] < b[0]
 
 
 # ----- Markup -----
 
 def path_markup(branch):
+    """A branch as a path element, with short lines."""
     pairs = []
     for x, y in branch['points']:
         pairs.append(f'{x} {y}')
@@ -469,6 +474,7 @@ def path_markup(branch):
 
 
 def model_markup(soma, groups):
+    """The whole group "model" as text for the SVG file."""
     lines = list(MODEL_COMMENT)
     lines.append('  <g id="model" display="none">')
     lines.append(f'    <circle id="model_soma" data-kind="soma" cx="{soma["x"]}"'
@@ -494,6 +500,7 @@ def replace_model(svg_text, markup):
 
 
 def main():
+    """Calculates the model from the shapes and writes it into the file."""
     if len(sys.argv) > 2:
         sys.exit('Usage: python3 tools/build_model.py [file.svg]')
     svg_file = SVG_FILE

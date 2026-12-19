@@ -280,6 +280,14 @@ body {
   background: #eef2f5;
 }
 
+/* Phones: a wide table scrolls within itself, so that the page stays in place */
+@media (max-width: 619px) {
+  .tutorial table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 .tutorial figure {
   margin: 16px 0;
 }

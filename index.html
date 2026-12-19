@@ -57,6 +57,11 @@
       tutorial.textContent = texts.tutorial;
       tutorial.href = 'tutorial/' + file;
     });
+
+    // If the drawing was ready before this page, its first message is lost. So ask for it.
+    if (window.frames[0]) {
+      window.frames[0].postMessage({ ask: 'texts' }, '*');
+    }
   </script>
 
 </body>
