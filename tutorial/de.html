@@ -28,7 +28,8 @@
     <ul>
       <li>
         Die <a href="../index.html" target="_blank">Simulation</a> in einem eigenen Fenster öffnen
-        und neben das Tutorial legen.
+        und neben das Tutorial legen. Ist die Steuerbox rechts dann nicht zu sehen, besser zwischen
+        zwei Tabs wechseln.
       </li>
       <li>
         Jeder Versuch beginnt mit <strong>Zurücksetzen</strong>, dem Knopf mit dem Kreispfeil unten
@@ -784,8 +785,9 @@
           2&nbsp;ms nach einem Aktionspotenzial hilft auch der starke Reiz nicht: Die Na⁺-Kanäle
           sind noch inaktiviert. Das ist die <strong>absolute Refraktärzeit</strong>. Nach 4&nbsp;ms
           gelingt es nur dem starken Reiz, denn K⁺ strömt noch aus und wirkt der Depolarisation
-          entgegen. Das ist die <strong>relative Refraktärzeit</strong>. Nach 6&nbsp;ms genügt
-          wieder der schwächere Reiz.
+          entgegen. Das ist die <strong>relative Refraktärzeit</strong>. Die Aktionspotenziale sind
+          dann auch kleiner, weil außerdem ein Teil der Na⁺-Kanäle noch inaktiviert ist. Nach
+          6&nbsp;ms genügt wieder der schwächere Reiz.
         </p>
       </details>
     </section>
@@ -793,8 +795,8 @@
     <section class="task" id="task-5">
       <h4>Aufgabe 5: Starke und schwache Reize</h4>
       <p>
-        Alle Aktionspotenziale sind gleich hoch. Wie kann eine Nervenzelle trotzdem melden, dass ein
-        Reiz stark ist? Warum gibt es dabei eine Obergrenze?
+        Ein stärkerer Reiz macht das Aktionspotenzial nicht höher. Wie kann eine Nervenzelle
+        trotzdem melden, dass ein Reiz stark ist? Warum gibt es dabei eine Obergrenze?
       </p>
       <details>
         <summary>Lösung</summary>
@@ -912,9 +914,9 @@
         <summary>Lösung</summary>
         <p>
           Die Aktionspotenziale werden langsamer weitergeleitet, weil durch die nicht mehr isolierte
-          Membran Strom verloren geht. Signale kommen verspätet an. Die Simulation zeigt das nur
-          ungefähr: Ohne Myelinscheide hat ihr Axon überall Na⁺-Kanäle, eine geschädigte Nervenfaser
-          hat sie dagegen nur an den Schnürringen.
+          Membran Strom verloren geht. Signale kommen verspätet an oder fallen ganz aus. Den Ausfall
+          zeigt die Simulation nicht: Ohne Myelinscheide hat ihr Axon überall Na⁺-Kanäle, eine
+          geschädigte Nervenfaser hat sie dagegen zunächst nur an den Schnürringen.
         </p>
       </details>
     </section>
@@ -938,8 +940,8 @@
       </p>
       <ol>
         <li>
-          An Impulsgenerator 2 den Einzelimpuls drücken, dann „Start“. Nach einer Schirmbreite
-          „Pause“ drücken.
+          An Impulsgenerator 2 den Einzelimpuls drücken, dann „Start“. Kurz bevor der Impuls am
+          linken Rand verschwindet, „Pause“ drücken.
         </li>
         <li>
           Zum genauen Ablesen an Oszilloskop 2 die Mitte auf −60&nbsp;mV und die Spannung auf
@@ -1024,8 +1026,8 @@
       </p>
       <ol>
         <li>
-          An Impulsgenerator 1 den Einzelimpuls drücken, dann „Start“. Nach einer Schirmbreite
-          „Pause“ drücken.
+          An Impulsgenerator 1 den Einzelimpuls drücken, dann „Start“. Kurz bevor der Impuls am
+          linken Rand verschwindet, „Pause“ drücken.
         </li>
       </ol>
       <ol class="questions">
@@ -1284,16 +1286,20 @@
     <section class="experiment" id="experiment-15">
       <h4>Versuch 15: Ein Axon, viele Impulse</h4>
       <p>
-        <strong>Aufbau:</strong> Zurücksetzen. Zeitlupe 100×, dann Zeit 10&nbsp;ms/Div. Gereizt wird
-        nur das grüne Axon.
+        <strong>Aufbau:</strong> Zurücksetzen. An Oszilloskop 1 Mitte −60&nbsp;mV und Spannung
+        2&nbsp;mV/Div einstellen. Zeitlupe 100×, dann Zeit 10&nbsp;ms/Div. Gereizt wird nur das
+        grüne Axon.
       </p>
       <ol>
         <li>
           An Impulsgenerator 2 den Impulsabstand auf 50&nbsp;ms stellen, einschalten und „Start“
-          drücken. Nach einer Schirmbreite „Pause“ drücken und den höchsten Wert an Oszilloskop 1
-          notieren.
+          drücken. Kurz bevor der erste Impuls am linken Rand verschwindet, „Pause“ drücken und den
+          höchsten Wert an Oszilloskop 1 notieren.
         </li>
-        <li>„Stop“ drücken und mit 20, 10 und 5&nbsp;ms Impulsabstand wiederholen.</li>
+        <li>
+          „Stop“ drücken und mit 20, 10 und 5&nbsp;ms Impulsabstand wiederholen. Ob die gelbe Zelle
+          feuert, ist an Oszilloskop 2 zu sehen.
+        </li>
       </ol>
       <ol class="questions">
         <li>Was geschieht mit den EPSP, wenn die Impulse schneller aufeinander folgen?</li>
@@ -1312,7 +1318,10 @@
             <tr><td>50&nbsp;ms</td><td>−61&nbsp;mV</td></tr>
             <tr><td>20&nbsp;ms</td><td>−59&nbsp;mV</td></tr>
             <tr><td>10&nbsp;ms</td><td>−57&nbsp;mV</td></tr>
-            <tr><td>5&nbsp;ms</td><td>Aktionspotenziale, das erste nach dem dritten Impuls</td></tr>
+            <tr>
+              <td>5&nbsp;ms</td>
+              <td>Aktionspotenziale an Oszilloskop 2, das erste nach dem dritten Impuls</td>
+            </tr>
           </tbody>
         </table>
         <p class="key">
@@ -1388,12 +1397,18 @@
           auf dem Schirm zählen.
         </li>
         <li>
-          Eine zweite Nadel von Impulsgenerator 2 ins rote Axon setzen, weiterlaufen lassen, zählen.
+          Eine zweite Nadel von Impulsgenerator 2 ins rote Axon setzen, „Start“ drücken, nach zwei
+          Schirmbreiten „Pause“. Dann ist auf dem Schirm nichts mehr von vorher zu sehen. Wieder
+          zählen.
         </li>
         <li>
-          Die dritte Nadel von Impulsgenerator 2 ins lachsfarbene Axon setzen und wieder zählen.
+          Die dritte Nadel von Impulsgenerator 2 ins lachsfarbene Axon setzen, wieder zwei
+          Schirmbreiten laufen lassen und zählen.
         </li>
-        <li>Die Nadel aus dem roten Axon ins Medium ziehen und ein letztes Mal zählen.</li>
+        <li>
+          Die Nadel aus dem roten Axon ins Medium ziehen, noch einmal zwei Schirmbreiten laufen
+          lassen und ein letztes Mal zählen.
+        </li>
       </ol>
       <ol class="questions">
         <li>Wie wirkt die Hemmung auf ein erregendes Axon, wie auf zwei?</li>
@@ -1477,7 +1492,7 @@
           <tbody>
             <tr>
               <th scope="row">Höhe</th>
-              <td>immer gleich, alles oder nichts</td>
+              <td>hängt nicht von der Reizstärke ab, alles oder nichts</td>
               <td>abgestuft, je nach Signal</td>
             </tr>
             <tr><th scope="row">Dauer</th><td>rund 2&nbsp;ms</td><td>einige 10&nbsp;ms</td></tr>
@@ -1775,7 +1790,7 @@
         <tr>
           <th scope="row">Beispiele</th>
           <td>Riechzellen der Nase, Tastsinneszellen der Haut</td>
-          <td>Geschmackszellen der Zunge, Haarzellen im Innenohr</td>
+          <td>Haarzellen im Innenohr (Hören, Gleichgewicht)</td>
         </tr>
       </tbody>
     </table>
@@ -1783,7 +1798,7 @@
       <h4>Aufgabe 12: Versuch 18 einordnen</h4>
       <ol class="questions">
         <li>Welche Art von Sinneszelle stellt Versuch 18 nach? Woran ist das zu erkennen?</li>
-        <li>Wo entsteht beim Schmecken das erste Aktionspotenzial?</li>
+        <li>Wo entsteht beim Hören das erste Aktionspotenzial?</li>
       </ol>
       <details>
         <summary>Lösung</summary>
@@ -1793,8 +1808,7 @@
             Aktionspotenziale.
           </li>
           <li>
-            In der Nervenzelle hinter der Synapse. Die Geschmackszelle selbst gibt nur Transmitter
-            ab.
+            In der Nervenzelle hinter der Synapse. Die Haarzelle selbst gibt nur Transmitter ab.
           </li>
         </ol>
       </details>
@@ -1881,8 +1895,8 @@
             Botenstoffs wie cAMP aus, und der aktiviert Enzyme.
           </li>
           <li>
-            Er würde immer weiter steigen, denn CRH und ACTH würden trotz viel Cortisol nicht
-            gebremst.
+            Er würde höher steigen und länger hoch bleiben, denn CRH und ACTH würden trotz viel
+            Cortisol nicht gebremst.
           </li>
         </ol>
       </details>
@@ -2048,6 +2062,12 @@
         4</a> Endplattenpotenzial, Curare und Neostigmin
       </li>
       <li>
+        C. Lubetzki, B. Stankoff (2014): Demyelination in multiple sclerosis. Handbook of Clinical
+        Neurology 122, 89–99 (englisch).
+        <a href="https://doi.org/10.1016/B978-0-444-52001-2.00004-2">doi:10.1016/B978-0-444-52001-2.00004-2</a>
+        Leitung nach Verlust der Myelinscheide
+      </li>
+      <li>
         Wikipedia (englisch): <a href="https://en.wikipedia.org/wiki/Resting_potential">Resting
         potential</a>, <a href="https://en.wikipedia.org/wiki/Chemical_synapse">Chemical
         synapse</a>, <a href="https://en.wikipedia.org/wiki/Acetylcholine">Acetylcholine</a>,
@@ -2062,7 +2082,9 @@
         Wikipedia: <a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische
         Endplatte</a>, auch Abbau von ACh und Aufnahme von Cholin;
         <a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>, primäre und sekundäre
-        Sinneszellen
+        Sinneszellen;
+        <a href="https://de.wikipedia.org/wiki/Refrakt%C3%A4rzeit">Refraktärzeit</a>, kleinere
+        Aktionspotenziale
       </li>
     </ul>
 

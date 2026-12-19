@@ -2706,9 +2706,10 @@
         nextFrame = requestAnimationFrame(drawFrame);
       }
 
-      /** Switches between 'play', 'pause' and 'stop' (stop: time zero, cell at rest). */
+      /** Switches between 'play', 'pause' and 'stop' (stop: time zero, cell at rest). Stop
+          also works while stopped: it forgets single pulses that wait for the start. */
       function playback(newState) {
-        if (newState === state) return;
+        if (newState === state && newState !== 'stop') return;
         if (newState === 'pause' && state === 'stop') return;
         state = newState;
 
@@ -3619,11 +3620,20 @@
       /** Shows or hides the myelin sheath for the calculation: the kinds in MYELIN get its
           membrane, or back that of MEMBRANE. */
       function applyMyelin(cell, on) {
+        const activeBefore = new Set(cell.active);
         cell.kinds.forEach((kind, i) => {
           if (!(kind in MYELIN)) return;
           setMembrane(cell, i, on ? MYELIN[kind] : MEMBRANE[kind]);
         });
         cell.active = activePoints(cell);
+        // Under the sheath the gates stood still. Set them to the present voltage, otherwise
+        // an old excitation could come back.
+        cell.active.forEach((i) => {
+          if (activeBefore.has(i)) return;
+          cell.m[i] = steadyGate(TABLES.m, cell.voltage[i]);
+          cell.h[i] = steadyGate(TABLES.h, cell.voltage[i]);
+          cell.n[i] = steadyGate(TABLES.n, cell.voltage[i]);
+        });
         cell.inputConductance = inputConductances(cell);
       }
 
@@ -3854,6 +3864,13 @@
       function overlap(t, start, duration) {
         const inside = Math.min(t + STEP, start + duration) - Math.max(t, start);
         return Math.max(inside, 0) / STEP;
+      }
+
+      /** Forgets a single pulse that is over: a longer pulse duration set later would
+          otherwise bring it back. */
+      function forgetEndedPulse(generator, duration, t) {
+        const { singleStart } = generator;
+        if (singleStart !== null && t >= singleStart + duration) generator.singleStart = null;
       }
 
       /** Share of the step from t on in which the generator sends a pulse: 0 to 1. */
@@ -4141,7 +4158,8 @@
           cell.current.fill(0);
           let pulses = 0;               // 1: generator 1 sends, 2: generator 2, 3: both
           generators.forEach((generator, k) => {
-            const { voltage, points } = settings[k];
+            const { voltage, duration, points } = settings[k];
+            forgetEndedPulse(generator, duration, cell.time);
             const share = pulseShare(generator, settings[k], cell.time);
             if (share === 0 || voltage === 0) return;
             pulses += generator.number;

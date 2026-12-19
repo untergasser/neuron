@@ -28,7 +28,8 @@
     <ul>
       <li>
         Abrir la <a href="../index.html" target="_blank">simulación</a> en una ventana propia y
-        colocarla junto al tutorial.
+        colocarla junto al tutorial. Si entonces no se ve el panel de control a la derecha, es mejor
+        alternar entre dos pestañas.
       </li>
       <li>
         Cada experimento empieza con <strong>Restablecer</strong>, el botón con la flecha circular
@@ -790,8 +791,9 @@
           2&nbsp;ms después de un potencial de acción no sirve ni el estímulo fuerte: los canales de
           Na⁺ siguen inactivados. Es el <strong>período refractario absoluto</strong>. Después de
           4&nbsp;ms solo lo consigue el estímulo fuerte, porque todavía sale K⁺ y contrarresta la
-          despolarización. Es el <strong>período refractario relativo</strong>. Después de 6&nbsp;ms
-          vuelve a bastar el estímulo más débil.
+          despolarización. Es el <strong>período refractario relativo</strong>. Los potenciales de
+          acción son entonces también más pequeños, porque además una parte de los canales de Na⁺
+          sigue inactivada. Después de 6&nbsp;ms vuelve a bastar el estímulo más débil.
         </p>
       </details>
     </section>
@@ -799,8 +801,8 @@
     <section class="task" id="task-5">
       <h4>Ejercicio 5: estímulos fuertes y débiles</h4>
       <p>
-        Todos los potenciales de acción tienen la misma altura. ¿Cómo puede comunicar una neurona
-        que un estímulo es fuerte? ¿Por qué hay un límite superior?
+        Un estímulo más fuerte no aumenta la altura del potencial de acción. ¿Cómo puede comunicar
+        una neurona que un estímulo es fuerte? ¿Por qué hay un límite superior?
       </p>
       <details>
         <summary>Solución</summary>
@@ -922,9 +924,10 @@
         <summary>Solución</summary>
         <p>
           Los potenciales de acción se conducen más despacio, porque se pierde corriente a través de
-          la membrana que ya no está aislada. Las señales llegan con retraso. La simulación solo lo
-          muestra de forma aproximada: sin vaina de mielina, su axón tiene canales de Na⁺ en todas
-          partes, mientras que una fibra nerviosa dañada solo los tiene en los nodos.
+          la membrana que ya no está aislada. Las señales llegan con retraso o no llegan. La
+          simulación no muestra este fallo: sin vaina de mielina, su axón tiene canales de Na⁺ en
+          todas partes, mientras que una fibra nerviosa dañada al principio solo los tiene en los
+          nodos.
         </p>
       </details>
     </section>
@@ -948,8 +951,8 @@
       </p>
       <ol>
         <li>
-          Pulsar el pulso único en el estimulador 2 y después «Iniciar». Tras un ancho de pantalla,
-          pulsar «Pausa».
+          Pulsar el pulso único en el estimulador 2 y después «Iniciar». Justo antes de que el pulso
+          desaparezca por el borde izquierdo, pulsar «Pausa».
         </li>
         <li>
           Para leer con precisión, ajustar en el osciloscopio 2 el centro a −60&nbsp;mV y la tensión
@@ -1034,8 +1037,8 @@
       </p>
       <ol>
         <li>
-          Pulsar el pulso único en el estimulador 1 y después «Iniciar». Tras un ancho de pantalla,
-          pulsar «Pausa».
+          Pulsar el pulso único en el estimulador 1 y después «Iniciar». Justo antes de que el pulso
+          desaparezca por el borde izquierdo, pulsar «Pausa».
         </li>
       </ol>
       <ol class="questions">
@@ -1302,16 +1305,20 @@
     <section class="experiment" id="experiment-15">
       <h4>Experimento 15: un axón, muchos pulsos</h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Cámara lenta 100×, después tiempo 10&nbsp;ms/Div.
-        Solo se estimula el axón verde.
+        <strong>Montaje:</strong> Restablecer. Ajustar en el osciloscopio 1 el centro a −60&nbsp;mV
+        y la tensión a 2&nbsp;mV/Div. Cámara lenta 100×, después tiempo 10&nbsp;ms/Div. Solo se
+        estimula el axón verde.
       </p>
       <ol>
         <li>
           Ajustar la pausa entre pulsos del estimulador 2 a 50&nbsp;ms, encenderlo y pulsar
-          «Iniciar». Tras un ancho de pantalla, pulsar «Pausa» y anotar el valor más alto en el
-          osciloscopio 1.
+          «Iniciar». Justo antes de que el primer pulso desaparezca por el borde izquierdo, pulsar
+          «Pausa» y anotar el valor más alto en el osciloscopio 1.
         </li>
-        <li>Pulsar «Detener» y repetir con pausas de 20, 10 y 5&nbsp;ms.</li>
+        <li>
+          Pulsar «Detener» y repetir con pausas de 20, 10 y 5&nbsp;ms. El osciloscopio 2 muestra si
+          la célula amarilla dispara.
+        </li>
       </ol>
       <ol class="questions">
         <li>¿Qué ocurre con los PEPS cuando los pulsos se suceden más deprisa?</li>
@@ -1332,7 +1339,9 @@
             <tr><td>10&nbsp;ms</td><td>−57&nbsp;mV</td></tr>
             <tr>
               <td>5&nbsp;ms</td>
-              <td>potenciales de acción, el primero después del tercer pulso</td>
+              <td>
+                potenciales de acción en el osciloscopio 2, el primero después del tercer pulso
+              </td>
             </tr>
           </tbody>
         </table>
@@ -1409,10 +1418,18 @@
           en la pantalla del osciloscopio 2.
         </li>
         <li>
-          Poner una segunda aguja del estimulador 2 en el axón rojo, dejar correr el reloj y contar.
+          Poner una segunda aguja del estimulador 2 en el axón rojo, pulsar «Iniciar» y, tras dos
+          anchos de pantalla, «Pausa». Así ya no queda en la pantalla nada de lo anterior. Contar de
+          nuevo.
         </li>
-        <li>Poner la tercera aguja del estimulador 2 en el axón salmón y contar de nuevo.</li>
-        <li>Sacar la aguja del axón rojo al medio y contar por última vez.</li>
+        <li>
+          Poner la tercera aguja del estimulador 2 en el axón salmón, dejar correr el reloj otros
+          dos anchos de pantalla y contar.
+        </li>
+        <li>
+          Sacar la aguja del axón rojo al medio, dejar correr el reloj otra vez dos anchos de
+          pantalla y contar por última vez.
+        </li>
       </ol>
       <ol class="questions">
         <li>¿Cómo actúa la inhibición sobre un axón excitador y cómo sobre dos?</li>
@@ -1496,7 +1513,7 @@
           <tbody>
             <tr>
               <th scope="row">Altura</th>
-              <td>siempre igual, todo o nada</td>
+              <td>no depende de la intensidad del estímulo, todo o nada</td>
               <td>graduada, según la señal</td>
             </tr>
             <tr>
@@ -1803,7 +1820,7 @@
         <tr>
           <th scope="row">Ejemplos</th>
           <td>células olfativas de la nariz, receptores del tacto de la piel</td>
-          <td>células gustativas de la lengua, células ciliadas del oído interno</td>
+          <td>células ciliadas del oído interno (audición, equilibrio)</td>
         </tr>
       </tbody>
     </table>
@@ -1811,7 +1828,7 @@
       <h4>Ejercicio 12: clasificar el experimento 18</h4>
       <ol class="questions">
         <li>¿Qué tipo de célula sensorial imita el experimento 18? ¿En qué se reconoce?</li>
-        <li>¿Dónde surge el primer potencial de acción cuando saboreamos algo?</li>
+        <li>¿Dónde surge el primer potencial de acción cuando oímos algo?</li>
       </ol>
       <details>
         <summary>Solución</summary>
@@ -1821,7 +1838,7 @@
             propio axón.
           </li>
           <li>
-            En la neurona que está detrás de la sinapsis. La propia célula gustativa solo libera
+            En la neurona que está detrás de la sinapsis. La propia célula ciliada solo libera
             neurotransmisor.
           </li>
         </ol>
@@ -1913,8 +1930,8 @@
             segundo mensajero como el AMPc, que activa enzimas.
           </li>
           <li>
-            Subiría cada vez más, porque la CRH y la ACTH no se frenarían a pesar de haber mucho
-            cortisol.
+            Subiría más y seguiría alto durante más tiempo, porque la CRH y la ACTH no se frenarían
+            a pesar de haber mucho cortisol.
           </li>
         </ol>
       </details>
@@ -2077,6 +2094,12 @@
         4</a> potencial de placa motora, curare y neostigmina
       </li>
       <li>
+        C. Lubetzki, B. Stankoff (2014): Demyelination in multiple sclerosis. Handbook of Clinical
+        Neurology 122, 89–99 (en inglés).
+        <a href="https://doi.org/10.1016/B978-0-444-52001-2.00004-2">doi:10.1016/B978-0-444-52001-2.00004-2</a>
+        conducción tras la pérdida de la vaina de mielina
+      </li>
+      <li>
         Wikipedia (en inglés): <a href="https://en.wikipedia.org/wiki/Resting_potential">Resting
         potential</a>, <a href="https://en.wikipedia.org/wiki/Chemical_synapse">Chemical
         synapse</a>, <a href="https://en.wikipedia.org/wiki/Acetylcholine">Acetylcholine</a>,
@@ -2092,7 +2115,9 @@
         <a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische Endplatte</a>,
         también degradación de la ACh y captación de colina;
         <a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>, células sensoriales
-        primarias y secundarias
+        primarias y secundarias;
+        <a href="https://de.wikipedia.org/wiki/Refrakt%C3%A4rzeit">Refraktärzeit</a>, potenciales de
+        acción más pequeños
       </li>
     </ul>
 

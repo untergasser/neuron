@@ -28,7 +28,8 @@
     <ul>
       <li>
         Open the <a href="../index.html" target="_blank">simulation</a> in a window of its own and
-        place it next to the tutorial.
+        place it next to the tutorial. If the control box on the right is then out of sight, it is
+        better to switch between two tabs.
       </li>
       <li>
         Every experiment starts with <strong>Reset</strong>, the button with the circular arrow at
@@ -792,7 +793,8 @@
           channels are still inactivated. This is the <strong>absolute refractory period</strong>.
           After 4&nbsp;ms only the strong stimulus succeeds, because K⁺ is still flowing out and
           works against the depolarization. This is the <strong>relative refractory period</strong>.
-          After 6&nbsp;ms the weaker stimulus is enough again.
+          The action potentials are then also smaller, because some of the Na⁺ channels are still
+          inactivated as well. After 6&nbsp;ms the weaker stimulus is enough again.
         </p>
       </details>
     </section>
@@ -800,8 +802,8 @@
     <section class="task" id="task-5">
       <h4>Task 5: Strong and weak stimuli</h4>
       <p>
-        All action potentials are equally high. How can a neuron still report that a stimulus is
-        strong? Why is there an upper limit?
+        A stronger stimulus does not make the action potential higher. How can a neuron still report
+        that a stimulus is strong? Why is there an upper limit?
       </p>
       <details>
         <summary>Solution</summary>
@@ -922,9 +924,9 @@
         <summary>Solution</summary>
         <p>
           The action potentials are conducted more slowly, because current is lost through the
-          membrane that is no longer insulated. Signals arrive late. The simulation only shows this
-          roughly: without the myelin sheath, its axon has Na⁺ channels everywhere, whereas a
-          damaged nerve fiber has them only at the nodes.
+          membrane that is no longer insulated. Signals arrive late or not at all. The simulation
+          does not show this failure: without the myelin sheath, its axon has Na⁺ channels
+          everywhere, whereas a damaged nerve fiber at first has them only at the nodes.
         </p>
       </details>
     </section>
@@ -948,8 +950,8 @@
       </p>
       <ol>
         <li>
-          Press the single pulse on pulse generator 2, then “Start”. After one width of the screen,
-          press “Pause”.
+          Press the single pulse on pulse generator 2, then “Start”. Shortly before the pulse
+          disappears at the left edge, press “Pause”.
         </li>
         <li>
           To read precisely, set the center on oscilloscope 2 to −60&nbsp;mV and the voltage to
@@ -1038,8 +1040,8 @@
       </p>
       <ol>
         <li>
-          Press the single pulse on pulse generator 1, then “Start”. After one width of the screen,
-          press “Pause”.
+          Press the single pulse on pulse generator 1, then “Start”. Shortly before the pulse
+          disappears at the left edge, press “Pause”.
         </li>
       </ol>
       <ol class="questions">
@@ -1293,16 +1295,20 @@
     <section class="experiment" id="experiment-15">
       <h4>Experiment 15: One axon, many pulses</h4>
       <p>
-        <strong>Setup:</strong> Reset. Slow motion 100×, then time 10&nbsp;ms/Div. Only the green
-        axon is stimulated.
+        <strong>Setup:</strong> Reset. On oscilloscope 1, set the center to −60&nbsp;mV and the
+        voltage to 2&nbsp;mV/Div. Slow motion 100×, then time 10&nbsp;ms/Div. Only the green axon is
+        stimulated.
       </p>
       <ol>
         <li>
           Set the gap between pulses on pulse generator 2 to 50&nbsp;ms, switch it on and press
-          “Start”. After one width of the screen, press “Pause” and note the highest value on
-          oscilloscope 1.
+          “Start”. Shortly before the first pulse disappears at the left edge, press “Pause” and
+          note the highest value on oscilloscope 1.
         </li>
-        <li>Press “Stop” and repeat with gaps of 20, 10 and 5&nbsp;ms.</li>
+        <li>
+          Press “Stop” and repeat with gaps of 20, 10 and 5&nbsp;ms. Oscilloscope 2 shows whether
+          the yellow cell fires.
+        </li>
       </ol>
       <ol class="questions">
         <li>What happens to the EPSPs when the pulses follow each other more quickly?</li>
@@ -1321,7 +1327,10 @@
             <tr><td>50&nbsp;ms</td><td>−61&nbsp;mV</td></tr>
             <tr><td>20&nbsp;ms</td><td>−59&nbsp;mV</td></tr>
             <tr><td>10&nbsp;ms</td><td>−57&nbsp;mV</td></tr>
-            <tr><td>5&nbsp;ms</td><td>action potentials, the first after the third pulse</td></tr>
+            <tr>
+              <td>5&nbsp;ms</td>
+              <td>action potentials on oscilloscope 2, the first after the third pulse</td>
+            </tr>
           </tbody>
         </table>
         <p class="key">
@@ -1399,11 +1408,18 @@
           the screen of oscilloscope 2.
         </li>
         <li>
-          Put a second needle of pulse generator 2 into the red axon, let the clock run on, and
-          count.
+          Put a second needle of pulse generator 2 into the red axon, press “Start”, and “Pause”
+          after two widths of the screen. Then nothing from before is left on the screen. Count
+          again.
         </li>
-        <li>Put the third needle of pulse generator 2 into the salmon axon and count again.</li>
-        <li>Drag the needle out of the red axon into the medium and count one last time.</li>
+        <li>
+          Put the third needle of pulse generator 2 into the salmon axon, let the clock run for
+          another two widths of the screen and count.
+        </li>
+        <li>
+          Drag the needle out of the red axon into the medium, let the clock run for two widths of
+          the screen once more and count one last time.
+        </li>
       </ol>
       <ol class="questions">
         <li>How does the inhibition act on one excitatory axon, and how on two?</li>
@@ -1489,7 +1505,7 @@
           <tbody>
             <tr>
               <th scope="row">Height</th>
-              <td>always the same, all or none</td>
+              <td>does not depend on the strength of the stimulus, all or none</td>
               <td>graded, depending on the signal</td>
             </tr>
             <tr><th scope="row">Duration</th><td>around 2&nbsp;ms</td><td>some tens of ms</td></tr>
@@ -1786,7 +1802,7 @@
         <tr>
           <th scope="row">Examples</th>
           <td>olfactory cells of the nose, touch receptors of the skin</td>
-          <td>taste cells of the tongue, hair cells in the inner ear</td>
+          <td>hair cells in the inner ear (hearing, balance)</td>
         </tr>
       </tbody>
     </table>
@@ -1794,7 +1810,7 @@
       <h4>Task 12: Classify experiment 18</h4>
       <ol class="questions">
         <li>Which kind of sensory cell does experiment 18 imitate? How can you tell?</li>
-        <li>Where does the first action potential arise when we taste something?</li>
+        <li>Where does the first action potential arise when we hear something?</li>
       </ol>
       <details>
         <summary>Solution</summary>
@@ -1804,7 +1820,7 @@
             own axon.
           </li>
           <li>
-            In the neuron behind the synapse. The taste cell itself only releases neurotransmitter.
+            In the neuron behind the synapse. The hair cell itself only releases neurotransmitter.
           </li>
         </ol>
       </details>
@@ -1895,8 +1911,8 @@
             messenger such as cAMP, which activates enzymes.
           </li>
           <li>
-            It would keep rising, because CRH and ACTH would not be slowed down despite a lot of
-            cortisol.
+            It would rise higher and stay high for longer, because CRH and ACTH would not be slowed
+            down despite a lot of cortisol.
           </li>
         </ol>
       </details>
@@ -2062,6 +2078,12 @@
         potential, curare and neostigmine
       </li>
       <li>
+        C. Lubetzki, B. Stankoff (2014): Demyelination in multiple sclerosis. Handbook of Clinical
+        Neurology 122, 89–99.
+        <a href="https://doi.org/10.1016/B978-0-444-52001-2.00004-2">doi:10.1016/B978-0-444-52001-2.00004-2</a>
+        conduction after loss of the myelin sheath
+      </li>
+      <li>
         Wikipedia: <a href="https://en.wikipedia.org/wiki/Resting_potential">Resting potential</a>,
         <a href="https://en.wikipedia.org/wiki/Chemical_synapse">Chemical synapse</a>,
         <a href="https://en.wikipedia.org/wiki/Acetylcholine">Acetylcholine</a>,
@@ -2077,7 +2099,9 @@
         <a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische Endplatte</a>, also
         breakdown of ACh and uptake of choline;
         <a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>, primary and secondary
-        sensory cells
+        sensory cells;
+        <a href="https://de.wikipedia.org/wiki/Refrakt%C3%A4rzeit">Refraktärzeit</a>, smaller action
+        potentials
       </li>
     </ul>
 

@@ -22,7 +22,7 @@
     <h1>教程：神经元与突触</h1>
     <p>本教程通过 19 个小实验带你了解这个模拟：先认识仪器，再学习神经元、突触和信号的整合。最好先自己测量并完成练习，然后再展开结果。</p>
     <ul>
-      <li>在单独的窗口中打开<a href="../index.html" target="_blank">模拟</a>，并把它放在教程旁边。</li>
+      <li>在单独的窗口中打开<a href="../index.html" target="_blank">模拟</a>，并把它放在教程旁边。如果这样看不到右侧的控制面板，最好改为在两个标签页之间切换。</li>
       <li>每个实验都从<strong>重置</strong>开始，即控制面板右下角带圆形箭头的按钮。之后针、旋钮和时钟都回到初始状态。</li>
       <li>自己测得的数值可以与结果略有不同，这取决于针的准确位置。</li>
       <li>标有<span class="level">提高水平</span>的部分只适用于提高课程，其他部分适用于基础课程和提高课程。</li>
@@ -551,14 +551,14 @@
           间隔为 5&nbsp;ms 时，每个脉冲之后都有动作电位；2&nbsp;ms 时，每两个脉冲才有一个；1&nbsp;ms 时，每三个脉冲才有一个。在 70&nbsp;mV 时，两个动作电位之间总是相隔 6&nbsp;ms，在 150&nbsp;mV 时只相隔 4&nbsp;ms。
         </p>
         <p>
-          动作电位之后 2&nbsp;ms，即使强刺激也不起作用：Na⁺ 通道仍处于失活状态。这就是<strong>绝对不应期</strong>。4&nbsp;ms 之后只有强刺激才能成功，因为 K⁺ 仍在流出，抵消去极化。这就是<strong>相对不应期</strong>。6&nbsp;ms 之后，较弱的刺激又足够了。
+          动作电位之后 2&nbsp;ms，即使强刺激也不起作用：Na⁺ 通道仍处于失活状态。这就是<strong>绝对不应期</strong>。4&nbsp;ms 之后只有强刺激才能成功，因为 K⁺ 仍在流出，抵消去极化。这就是<strong>相对不应期</strong>。这时动作电位也较小，因为还有一部分 Na⁺ 通道仍处于失活状态。6&nbsp;ms 之后，较弱的刺激又足够了。
         </p>
       </details>
     </section>
 
     <section class="task" id="task-5">
       <h4>练习 5：强刺激与弱刺激</h4>
-      <p>所有动作电位都一样高。那么神经元怎样报告刺激很强？为什么存在上限？</p>
+      <p>更强的刺激不会使动作电位更高。那么神经元怎样报告刺激很强？为什么存在上限？</p>
       <details>
         <summary>答案</summary>
         <p>通过频率：强刺激每秒引起的动作电位比弱刺激多。不应期限制了频率。间隔为 4&nbsp;ms 时，每秒最多 1000 / 4 = 250 个。</p>
@@ -630,7 +630,7 @@
       <p>在多发性硬化症中，髓鞘会被破坏。根据实验 8 和实验 9，传导会发生什么变化？</p>
       <details>
         <summary>答案</summary>
-        <p>动作电位传导变慢，因为电流会从不再绝缘的膜流失。信号到达得较晚。模拟只能大致显示这一点：没有髓鞘时，模拟中的轴突到处都有 Na⁺ 通道，而受损的神经纤维只在郎飞结处才有。</p>
+        <p>动作电位传导变慢，因为电流会从不再绝缘的膜流失。信号到达得较晚，甚至完全不能到达。模拟不能显示这种传导中断：没有髓鞘时，模拟中的轴突到处都有 Na⁺ 通道，而受损的神经纤维起初只在郎飞结处才有。</p>
       </details>
     </section>
 
@@ -646,7 +646,7 @@
         <strong>准备：</strong>重置。把示波器 1 的针插入绿色突触小体，把示波器 2 的针插入它正下方的黄色树突的分叉处。慢放 100×，然后时间 5&nbsp;ms/Div。
       </p>
       <ol>
-        <li>按脉冲发生器 2 的单个脉冲，再按“开始”。走过一个屏幕宽度后，按“暂停”。</li>
+        <li>按脉冲发生器 2 的单个脉冲，再按“开始”。在脉冲即将从左边缘消失时，按“暂停”。</li>
         <li>为了精确读数，把示波器 2 的中心设为 −60&nbsp;mV，电压设为 5&nbsp;mV/Div。测量两个信号的高度和持续时间。</li>
         <li>按“停止”。慢放 1000×，时间 0.5&nbsp;ms/Div。再按一次单个脉冲和“开始”。测量树突中的信号晚多久开始。</li>
       </ol>
@@ -704,7 +704,7 @@
       <h4>实验 13：单行道？</h4>
       <p><strong>准备：</strong>重置。把脉冲发生器 1 的针插入黄色细胞体，把示波器 1 的针插入绿色轴突。慢放 100×，然后时间 5&nbsp;ms/Div。</p>
       <ol>
-        <li>按脉冲发生器 1 的单个脉冲，再按“开始”。走过一个屏幕宽度后，按“暂停”。</li>
+        <li>按脉冲发生器 1 的单个脉冲，再按“开始”。在脉冲即将从左边缘消失时，按“暂停”。</li>
       </ol>
       <ol class="questions">
         <li>示波器 1（绿色）、3（黄色）和 4（紫色）显示什么？</li>
@@ -898,10 +898,10 @@
     <p>单独一条轴突也能使黄色细胞发放吗？</p>
     <section class="experiment" id="experiment-15">
       <h4>实验 15：一条轴突，许多脉冲</h4>
-      <p><strong>准备：</strong>重置。慢放 100×，然后时间 10&nbsp;ms/Div。只刺激绿色轴突。</p>
+      <p><strong>准备：</strong>重置。把示波器 1 的中心设为 −60&nbsp;mV，电压设为 2&nbsp;mV/Div。慢放 100×，然后时间 10&nbsp;ms/Div。只刺激绿色轴突。</p>
       <ol>
-        <li>把脉冲发生器 2 的脉冲间隔设为 50&nbsp;ms，打开它并按“开始”。走过一个屏幕宽度后，按“暂停”，记下示波器 1 上的最高值。</li>
-        <li>按“停止”，用 20、10 和 5&nbsp;ms 的脉冲间隔重复。</li>
+        <li>把脉冲发生器 2 的脉冲间隔设为 50&nbsp;ms，打开它并按“开始”。在第一个脉冲即将从左边缘消失时，按“暂停”，记下示波器 1 上的最高值。</li>
+        <li>按“停止”，用 20、10 和 5&nbsp;ms 的脉冲间隔重复。黄色细胞是否发放，可以从示波器 2 上看出。</li>
       </ol>
       <ol class="questions">
         <li>脉冲相继得更快时，EPSP 会怎样？</li>
@@ -920,7 +920,7 @@
             <tr><td>50&nbsp;ms</td><td>−61&nbsp;mV</td></tr>
             <tr><td>20&nbsp;ms</td><td>−59&nbsp;mV</td></tr>
             <tr><td>10&nbsp;ms</td><td>−57&nbsp;mV</td></tr>
-            <tr><td>5&nbsp;ms</td><td>动作电位，第一个出现在第三个脉冲之后</td></tr>
+            <tr><td>5&nbsp;ms</td><td>示波器 2 上出现动作电位，第一个在第三个脉冲之后</td></tr>
           </tbody>
         </table>
         <p class="key"><strong>时间总和：</strong>同一突触处的 EPSP 如果相继得很快，前一个还没有消退，就会相互叠加。</p>
@@ -973,9 +973,9 @@
       </p>
       <ol>
         <li>按“开始”，走过两个屏幕宽度后按“暂停”。数出示波器 2 屏幕上的动作电位。</li>
-        <li>把脉冲发生器 2 的第二根针插入红色轴突，让时钟继续走，然后计数。</li>
-        <li>把脉冲发生器 2 的第三根针插入橙红色轴突，再次计数。</li>
-        <li>把红色轴突中的针拖到溶液中，最后再数一次。</li>
+        <li>把脉冲发生器 2 的第二根针插入红色轴突，按“开始”，走过两个屏幕宽度后按“暂停”。这时屏幕上不再有之前的信号。再次计数。</li>
+        <li>把脉冲发生器 2 的第三根针插入橙红色轴突，再走过两个屏幕宽度，然后计数。</li>
+        <li>把红色轴突中的针拖到溶液中，再走过两个屏幕宽度，最后再数一次。</li>
       </ol>
       <ol class="questions">
         <li>抑制对一条兴奋性轴突有什么作用？对两条呢？</li>
@@ -1046,7 +1046,7 @@
           <tbody>
             <tr>
               <th scope="row">高度</th>
-              <td>总是相同，全或无</td>
+              <td>与刺激强度无关，全或无</td>
               <td>分级，取决于信号</td>
             </tr>
             <tr><th scope="row">持续时间</th><td>约 2&nbsp;ms</td><td>几十毫秒</td></tr>
@@ -1294,7 +1294,7 @@
         <tr>
           <th scope="row">例子</th>
           <td>鼻中的嗅细胞，皮肤的触觉感受器</td>
-          <td>舌上的味觉细胞，内耳的毛细胞</td>
+          <td>内耳的毛细胞（听觉、平衡觉）</td>
         </tr>
       </tbody>
     </table>
@@ -1302,13 +1302,13 @@
       <h4>练习 12：给实验 18 归类</h4>
       <ol class="questions">
         <li>实验 18 模仿的是哪类感觉细胞？从哪里可以看出？</li>
-        <li>品尝味道时，第一个动作电位在哪里产生？</li>
+        <li>听到声音时，第一个动作电位在哪里产生？</li>
       </ol>
       <details>
         <summary>答案</summary>
         <ol class="questions">
           <li>初级感觉细胞：同一个细胞接收刺激，并在自己的轴突中产生动作电位。</li>
-          <li>在突触后的神经元中。味觉细胞本身只释放神经递质。</li>
+          <li>在突触后的神经元中。毛细胞本身只释放神经递质。</li>
         </ol>
       </details>
     </section>
@@ -1363,7 +1363,7 @@
           <li>在肾上腺髓质：神经元释放的乙酰胆碱在那里引起肾上腺素的释放，这又是一个像第 3 部分那样的突触。下丘脑也是这样的地方，它释放 CRH。</li>
           <li>肾上腺素随血液到达各处，许多器官都有相应的受体。神经递质只穿过狭窄的突触间隙到达相邻细胞。</li>
           <li>它与膜上的受体结合。受体在细胞内引起第二信使（如 cAMP）的形成，第二信使再激活酶。</li>
-          <li>它会不断升高，因为尽管皮质醇很多，CRH 和 ACTH 也不会受到抑制。</li>
+          <li>它会升得更高，并更长时间保持在高水平，因为尽管皮质醇很多，CRH 和 ACTH 也不会受到抑制。</li>
         </ol>
       </details>
     </section>
@@ -1451,10 +1451,13 @@
         J. H. Byrne：Neuroscience Online，UTHealth Houston（英文）。<a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter01.html">第 1 章</a> 用微电极测量，<a href="https://nba.uth.tmc.edu/neuroscience/s1/chapter04.html">第 4 章</a> 终板电位、箭毒和新斯的明
       </li>
       <li>
+        C. Lubetzki、B. Stankoff（2014）：Demyelination in multiple sclerosis. Handbook of Clinical Neurology 122，89–99（英文）。<a href="https://doi.org/10.1016/B978-0-444-52001-2.00004-2">doi:10.1016/B978-0-444-52001-2.00004-2</a> 失去髓鞘后的传导
+      </li>
+      <li>
         维基百科（英文）：<a href="https://en.wikipedia.org/wiki/Resting_potential">Resting potential</a>，<a href="https://en.wikipedia.org/wiki/Chemical_synapse">Chemical synapse</a>，<a href="https://en.wikipedia.org/wiki/Acetylcholine">Acetylcholine</a>，<a href="https://en.wikipedia.org/wiki/Nicotinic_acetylcholine_receptor">Nicotinic acetylcholine receptor</a>，<a href="https://en.wikipedia.org/wiki/Curare">Curare</a>，<a href="https://en.wikipedia.org/wiki/Acetylcholinesterase_inhibitor">Acetylcholinesterase inhibitor</a>，<a href="https://en.wikipedia.org/wiki/Botulinum_toxin">Botulinum toxin</a>，<a href="https://en.wikipedia.org/wiki/Sarin">Sarin</a>，<a href="https://en.wikipedia.org/wiki/Chromaffin_cell">Chromaffin cell</a>
       </li>
       <li>
-        维基百科（德文）：<a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische Endplatte</a>，也包括 ACh 的分解和胆碱的摄取；<a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>，初级和次级感觉细胞
+        维基百科（德文）：<a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische Endplatte</a>，也包括 ACh 的分解和胆碱的摄取；<a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>，初级和次级感觉细胞；<a href="https://de.wikipedia.org/wiki/Refrakt%C3%A4rzeit">Refraktärzeit</a>，较小的动作电位
       </li>
     </ul>
 

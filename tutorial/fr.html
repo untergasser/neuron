@@ -28,7 +28,8 @@
     <ul>
       <li>
         Ouvrir la <a href="../index.html" target="_blank">simulation</a> dans sa propre fenêtre et
-        la placer à côté du tutoriel.
+        la placer à côté du tutoriel. Si le boîtier de commande à droite n’est alors plus visible,
+        mieux vaut passer d’un onglet à l’autre.
       </li>
       <li>
         Chaque expérience commence par <strong>Réinitialiser</strong>, le bouton à la flèche
@@ -847,8 +848,9 @@
           2&nbsp;ms après un potentiel d’action, même le stimulus fort n’y fait rien&nbsp;: les
           canaux Na⁺ sont encore inactivés. C’est la <strong>période réfractaire absolue</strong>.
           Après 4&nbsp;ms, seul le stimulus fort y parvient, car le K⁺ sort encore et s’oppose à la
-          dépolarisation. C’est la <strong>période réfractaire relative</strong>. Après 6&nbsp;ms,
-          le stimulus plus faible suffit de nouveau.
+          dépolarisation. C’est la <strong>période réfractaire relative</strong>. Les potentiels
+          d’action sont alors aussi plus petits, car une partie des canaux Na⁺ est en outre encore
+          inactivée. Après 6&nbsp;ms, le stimulus plus faible suffit de nouveau.
         </p>
       </details>
     </section>
@@ -856,8 +858,9 @@
     <section class="task" id="task-5">
       <h4>Exercice 5&nbsp;: stimulus forts et faibles</h4>
       <p>
-        Tous les potentiels d’action ont la même hauteur. Comment un neurone peut-il quand même
-        signaler qu’un stimulus est fort&nbsp;? Pourquoi y a-t-il une limite supérieure&nbsp;?
+        Un stimulus plus fort n’augmente pas la hauteur du potentiel d’action. Comment un neurone
+        peut-il quand même signaler qu’un stimulus est fort&nbsp;? Pourquoi y a-t-il une limite
+        supérieure&nbsp;?
       </p>
       <details>
         <summary>Solution</summary>
@@ -990,9 +993,9 @@
         <summary>Solution</summary>
         <p>
           Les potentiels d’action sont conduits plus lentement, car du courant se perd à travers la
-          membrane qui n’est plus isolée. Les signaux arrivent en retard. La simulation ne le montre
-          qu’approximativement&nbsp;: sans gaine de myéline, son axone a des canaux Na⁺ partout,
-          alors qu’une fibre nerveuse endommagée n’en a qu’aux nœuds.
+          membrane qui n’est plus isolée. Les signaux arrivent en retard ou pas du tout. La
+          simulation ne montre pas cette interruption&nbsp;: sans gaine de myéline, son axone a des
+          canaux Na⁺ partout, alors qu’une fibre nerveuse endommagée n’en a d’abord qu’aux nœuds.
         </p>
       </details>
     </section>
@@ -1016,8 +1019,8 @@
       </p>
       <ol>
         <li>
-          Appuyer sur l’impulsion unique du stimulateur 2, puis sur «&nbsp;Démarrer&nbsp;». Après
-          une largeur d’écran, appuyer sur «&nbsp;Pause&nbsp;».
+          Appuyer sur l’impulsion unique du stimulateur 2, puis sur «&nbsp;Démarrer&nbsp;». Juste
+          avant que l’impulsion ne disparaisse au bord gauche, appuyer sur «&nbsp;Pause&nbsp;».
         </li>
         <li>
           Pour lire précisément, régler sur l’oscilloscope 2 le centre sur −60&nbsp;mV et la tension
@@ -1113,8 +1116,8 @@
       </p>
       <ol>
         <li>
-          Appuyer sur l’impulsion unique du stimulateur 1, puis sur «&nbsp;Démarrer&nbsp;». Après
-          une largeur d’écran, appuyer sur «&nbsp;Pause&nbsp;».
+          Appuyer sur l’impulsion unique du stimulateur 1, puis sur «&nbsp;Démarrer&nbsp;». Juste
+          avant que l’impulsion ne disparaisse au bord gauche, appuyer sur «&nbsp;Pause&nbsp;».
         </li>
       </ol>
       <ol class="questions">
@@ -1380,17 +1383,20 @@
     <section class="experiment" id="experiment-15">
       <h4>Expérience 15&nbsp;: un axone, beaucoup d’impulsions</h4>
       <p>
-        <strong>Montage&nbsp;:</strong> Réinitialiser. Ralenti 100×, puis temps 10&nbsp;ms/Div. Seul
+        <strong>Montage&nbsp;:</strong> Réinitialiser. Sur l’oscilloscope 1, régler le centre sur
+        −60&nbsp;mV et la tension sur 2&nbsp;mV/Div. Ralenti 100×, puis temps 10&nbsp;ms/Div. Seul
         l’axone vert est stimulé.
       </p>
       <ol>
         <li>
           Régler la pause entre impulsions du stimulateur 2 sur 50&nbsp;ms, le mettre en marche et
-          appuyer sur «&nbsp;Démarrer&nbsp;». Après une largeur d’écran, appuyer sur
-          «&nbsp;Pause&nbsp;» et noter la valeur la plus haute sur l’oscilloscope 1.
+          appuyer sur «&nbsp;Démarrer&nbsp;». Juste avant que la première impulsion ne disparaisse
+          au bord gauche, appuyer sur «&nbsp;Pause&nbsp;» et noter la valeur la plus haute sur
+          l’oscilloscope 1.
         </li>
         <li>
           Appuyer sur «&nbsp;Arrêter&nbsp;» et répéter avec des pauses de 20, 10 et 5&nbsp;ms.
+          L’oscilloscope 2 montre si la cellule jaune décharge.
         </li>
       </ol>
       <ol class="questions">
@@ -1415,7 +1421,9 @@
             <tr><td>10&nbsp;ms</td><td>−57&nbsp;mV</td></tr>
             <tr>
               <td>5&nbsp;ms</td>
-              <td>potentiels d’action, le premier après la troisième impulsion</td>
+              <td>
+                potentiels d’action sur l’oscilloscope 2, le premier après la troisième impulsion
+              </td>
             </tr>
           </tbody>
         </table>
@@ -1493,13 +1501,18 @@
           «&nbsp;Pause&nbsp;». Compter les potentiels d’action sur l’écran de l’oscilloscope 2.
         </li>
         <li>
-          Placer une deuxième aiguille du stimulateur 2 dans l’axone rouge, laisser tourner
-          l’horloge et compter.
+          Placer une deuxième aiguille du stimulateur 2 dans l’axone rouge, appuyer sur
+          «&nbsp;Démarrer&nbsp;» et, après deux largeurs d’écran, sur «&nbsp;Pause&nbsp;». Il ne
+          reste alors plus rien d’avant sur l’écran. Compter de nouveau.
         </li>
         <li>
-          Placer la troisième aiguille du stimulateur 2 dans l’axone saumon et compter de nouveau.
+          Placer la troisième aiguille du stimulateur 2 dans l’axone saumon, laisser tourner
+          l’horloge pendant encore deux largeurs d’écran et compter.
         </li>
-        <li>Tirer l’aiguille de l’axone rouge dans le milieu et compter une dernière fois.</li>
+        <li>
+          Tirer l’aiguille de l’axone rouge dans le milieu, laisser de nouveau tourner l’horloge
+          pendant deux largeurs d’écran et compter une dernière fois.
+        </li>
       </ol>
       <ol class="questions">
         <li>Comment l’inhibition agit-elle sur un axone excitateur, et comment sur deux&nbsp;?</li>
@@ -1588,7 +1601,7 @@
           <tbody>
             <tr>
               <th scope="row">Hauteur</th>
-              <td>toujours la même, tout ou rien</td>
+              <td>ne dépend pas de la force du stimulus, tout ou rien</td>
               <td>graduée, selon le signal</td>
             </tr>
             <tr>
@@ -1908,7 +1921,7 @@
         <tr>
           <th scope="row">Exemples</th>
           <td>cellules olfactives du nez, récepteurs du toucher de la peau</td>
-          <td>cellules gustatives de la langue, cellules ciliées de l’oreille interne</td>
+          <td>cellules ciliées de l’oreille interne (audition, équilibre)</td>
         </tr>
       </tbody>
     </table>
@@ -1919,7 +1932,7 @@
           Quel type de cellule sensorielle l’expérience 18 imite-t-elle&nbsp;? À quoi le
           reconnaît-on&nbsp;?
         </li>
-        <li>Où naît le premier potentiel d’action quand on goûte quelque chose&nbsp;?</li>
+        <li>Où naît le premier potentiel d’action quand on entend quelque chose&nbsp;?</li>
       </ol>
       <details>
         <summary>Solution</summary>
@@ -1929,8 +1942,8 @@
             d’action dans son propre axone.
           </li>
           <li>
-            Dans le neurone derrière la synapse. La cellule gustative elle-même ne fait que libérer
-            du neurotransmetteur.
+            Dans le neurone derrière la synapse. La cellule ciliée elle-même ne fait que libérer du
+            neurotransmetteur.
           </li>
         </ol>
       </details>
@@ -2027,8 +2040,8 @@
             formation d’un second messager comme l’AMPc, qui active des enzymes.
           </li>
           <li>
-            Il continuerait d’augmenter, car la CRH et l’ACTH ne seraient pas freinées malgré
-            beaucoup de cortisol.
+            Il monterait plus haut et resterait élevé plus longtemps, car la CRH et l’ACTH ne
+            seraient pas freinées malgré beaucoup de cortisol.
           </li>
         </ol>
       </details>
@@ -2207,6 +2220,12 @@
         plaque motrice, curare et néostigmine
       </li>
       <li>
+        C. Lubetzki, B. Stankoff (2014)&nbsp;: Demyelination in multiple sclerosis. Handbook of
+        Clinical Neurology 122, 89–99 (en anglais).
+        <a href="https://doi.org/10.1016/B978-0-444-52001-2.00004-2">doi:10.1016/B978-0-444-52001-2.00004-2</a>
+        conduction après la perte de la gaine de myéline
+      </li>
+      <li>
         Wikipédia (en anglais)&nbsp;:
         <a href="https://en.wikipedia.org/wiki/Resting_potential">Resting potential</a>,
         <a href="https://en.wikipedia.org/wiki/Chemical_synapse">Chemical synapse</a>,
@@ -2223,7 +2242,9 @@
         <a href="https://de.wikipedia.org/wiki/Motorische_Endplatte">Motorische Endplatte</a>, aussi
         dégradation de l’ACh et recapture de la choline&nbsp;;
         <a href="https://de.wikipedia.org/wiki/Sinneszelle">Sinneszelle</a>, cellules sensorielles
-        primaires et secondaires
+        primaires et secondaires&nbsp;;
+        <a href="https://de.wikipedia.org/wiki/Refrakt%C3%A4rzeit">Refraktärzeit</a>, potentiels
+        d’action plus petits
       </li>
     </ul>
 
