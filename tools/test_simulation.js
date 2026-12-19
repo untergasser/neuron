@@ -67,8 +67,8 @@ function loadEngine() {
     functionSource(text, 'pointsAlong'),
     functionSource(text, 'buildModel'),
     text.slice(engineStart, engineEnd),
-    'return { buildModel, createCell, stepCell, restCell, needleCurrent, applyMyelin,',
-    '  REST, STEP };',
+    'return { buildModel, createNeurons, calculateStep, putToRest, needleCurrent, applyMyelin,',
+    '  RESTING_POTENTIAL, TIME_STEP };',
   ].join('\n');
   return new Function('document', 'byId', source)(document, byId);
 }
@@ -78,8 +78,8 @@ function loadEngine() {
 
 const engine = loadEngine();
 const model = engine.buildModel();
-const cell = engine.createCell(model);
-const { STEP, REST } = engine;
+const neurons = engine.createNeurons(model);
+const { TIME_STEP, RESTING_POTENTIAL } = engine;
 const soma = model.points.findIndex((point) => point.kind === 'soma');
 
 /** The point of a shape nearest to x, y; the cell body counts from its edge. */
@@ -100,17 +100,17 @@ function nearest(shape, x, y) {
 
 /** From rest: the pulses ({ point, start, voltage, duration }), onStep after every step. */
 function runPulses(pulses, total, onStep) {
-  engine.restCell(cell);
-  const steps = Math.round(total / STEP);
+  engine.putToRest(neurons);
+  const steps = Math.round(total / TIME_STEP);
   for (let s = 0; s < steps; s++) {
-    const t = cell.time;
-    cell.current.fill(0);
+    const t = neurons.time;
+    neurons.current.fill(0);
     pulses.forEach(({ point, start, voltage, duration }) => {
-      const inside = Math.min(t + STEP, start + duration) - Math.max(t, start);
-      const share = Math.max(inside, 0) / STEP;
-      cell.current[point] += engine.needleCurrent(cell, point, voltage) * share;
+      const inside = Math.min(t + TIME_STEP, start + duration) - Math.max(t, start);
+      const share = Math.max(inside, 0) / TIME_STEP;
+      neurons.current[point] += engine.needleCurrent(neurons, point, voltage) * share;
     });
-    engine.stepCell(cell);
+    engine.calculateStep(neurons);
     if (onStep) onStep();
   }
 }
@@ -130,9 +130,9 @@ function watch(watched, options) {
     ...options,
     onStep: () => {
       watched.forEach((point) => {
-        const voltage = cell.voltage[point];
+        const voltage = neurons.voltage[point];
         if (voltage > peak.get(point)) peak.set(point, voltage);
-        if (!firstAbove.has(point) && voltage >= 0) firstAbove.set(point, cell.time);
+        if (!firstAbove.has(point) && voltage >= 0) firstAbove.set(point, neurons.time);
       });
     },
   });
@@ -162,9 +162,9 @@ function threshold(target, duration, probe) {
 /** The chain of points from one end of an unbranched fiber to the other. */
 function chainFrom(start) {
   const neighbors = model.points.map(() => []);
-  model.links.forEach(({ a, b }) => {
-    neighbors[a].push(b);
-    neighbors[b].push(a);
+  model.links.forEach(({ start: first, end: second }) => {
+    neighbors[first].push(second);
+    neighbors[second].push(first);
   });
   const chain = [start];
   let previous = -1;
@@ -190,8 +190,8 @@ let drift = 0;
 run({
   targets: [], voltage: 0, duration: 0, total: 50,
   onStep: () => {
-    for (let i = 0; i < cell.count; i++) {
-      drift = Math.max(drift, Math.abs(cell.voltage[i] - REST));
+    for (let i = 0; i < neurons.count; i++) {
+      drift = Math.max(drift, Math.abs(neurons.voltage[i] - RESTING_POTENTIAL));
     }
   },
 });
@@ -212,11 +212,11 @@ let below = Infinity;
 run({
   targets: [greenNeedle], voltage: 70, duration: 1, total: 20,
   onStep: () => {
-    below = Math.min(below, cell.voltage[greenEnd]);
+    below = Math.min(below, neurons.voltage[greenEnd]);
   },
 });
 check('green axon: lowest voltage after the action potential', below,
-  below < REST - 5 && below > REST - 20, 'mV');
+  below < RESTING_POTENTIAL - 5 && below > RESTING_POTENTIAL - 20, 'mV');
 
 // Speed between two points far apart on the green axon
 const a = green[green.indexOf(greenNeedle) + 3];
@@ -273,7 +273,7 @@ const needles = {
 const hillock = nearest('cell', 795, 505);            // its first point beside the body
 const START_LEVEL = -20;        // mV: an action potential has started when it passes this
 const oscilloscope4 = nearest('dendrite_top', 1880, 290);
-const greenSynapse = cell.synapses.find((synapse) => {
+const greenSynapse = neurons.synapses.find((synapse) => {
   return model.points[synapse.from].shape === 'axon_top';
 });
 
@@ -289,25 +289,25 @@ function synaptic(starts, total = 40) {
     somaHigh: -Infinity, somaLow: Infinity, localHigh: -Infinity, postHigh: -Infinity,
     fired: false, hillockFirst: null, somaFirst: null,
   };
-  let hillockBefore = REST;
-  let somaBefore = REST;
+  let hillockBefore = RESTING_POTENTIAL;
+  let somaBefore = RESTING_POTENTIAL;
   // Time at which the voltage passed START_LEVEL, between the last two steps
   const passed = (before, now) => {
     if (before >= START_LEVEL || now < START_LEVEL) return null;
-    return cell.time - STEP + (START_LEVEL - before) / (now - before) * STEP;
+    return neurons.time - TIME_STEP + (START_LEVEL - before) / (now - before) * TIME_STEP;
   };
   runPulses(pulses, total, () => {
-    const voltage = cell.voltage[soma];
+    const voltage = neurons.voltage[soma];
     result.somaHigh = Math.max(result.somaHigh, voltage);
     result.somaLow = Math.min(result.somaLow, voltage);
-    result.localHigh = Math.max(result.localHigh, cell.voltage[greenSynapse.to]);
-    result.postHigh = Math.max(result.postHigh, cell.voltage[oscilloscope4]);
-    if (cell.voltage[terminal1] >= 0) result.fired = true;
+    result.localHigh = Math.max(result.localHigh, neurons.voltage[greenSynapse.to]);
+    result.postHigh = Math.max(result.postHigh, neurons.voltage[oscilloscope4]);
+    if (neurons.voltage[terminal1] >= 0) result.fired = true;
     if (result.hillockFirst === null) {
-      result.hillockFirst = passed(hillockBefore, cell.voltage[hillock]);
+      result.hillockFirst = passed(hillockBefore, neurons.voltage[hillock]);
     }
     if (result.somaFirst === null) result.somaFirst = passed(somaBefore, voltage);
-    hillockBefore = cell.voltage[hillock];
+    hillockBefore = neurons.voltage[hillock];
     somaBefore = voltage;
   });
   return result;
@@ -330,37 +330,41 @@ function spikes(starts, total) {
     });
   });
   let count = 0;
-  let before = REST;
+  let before = RESTING_POTENTIAL;
   runPulses(pulses, total, () => {
-    const voltage = cell.voltage[terminal1];
+    const voltage = neurons.voltage[terminal1];
     if (before < 0 && voltage >= 0) count += 1;
     before = voltage;
   });
   return count;
 }
 
-const kinds = cell.synapses.map((synapse) => synapse.kind);
+const kinds = neurons.synapses.map((synapse) => synapse.kind);
 const inhibitory = kinds.filter((kind) => kind === 'inhibitory').length;
 check('synapses found (excitatory + inhibitory)', (kinds.length - inhibitory) + ' + '
   + inhibitory, kinds.length === 11 && inhibitory === 1);
+
+/** How far a voltage lies above the resting potential; negative: below it. */
+const aboveRest = (voltage) => voltage - RESTING_POTENTIAL;
 
 /** The experiments with the synapses; prefix goes before the name of each check. */
 function synapseExperiments(prefix) {
   const oneSynapse = synaptic({ green: [0.5] });
   check(prefix + 'generator 2 (green, 1 synapse): EPSP at the cell body',
-    oneSynapse.somaHigh - REST,
-    !oneSynapse.fired && oneSynapse.somaHigh - REST >= 6 && oneSynapse.somaHigh - REST <= 12,
+    aboveRest(oneSynapse.somaHigh),
+    !oneSynapse.fired && aboveRest(oneSynapse.somaHigh) >= 6
+      && aboveRest(oneSynapse.somaHigh) <= 12,
     'mV');
   check(prefix + 'the same EPSP at the synapse: at least 1.5 times stronger',
-    oneSynapse.localHigh - REST,
-    oneSynapse.localHigh - REST >= 1.5 * (oneSynapse.somaHigh - REST), 'mV');
+    aboveRest(oneSynapse.localHigh),
+    aboveRest(oneSynapse.localHigh) >= 1.5 * (aboveRest(oneSynapse.somaHigh)), 'mV');
 
   const salmon = synaptic({ salmon: [0.5] });
   check(prefix + 'salmon axon (1 synapse): below threshold',
-    salmon.somaHigh - REST, !salmon.fired && salmon.somaHigh - REST >= 6, 'mV');
+    aboveRest(salmon.somaHigh), !salmon.fired && aboveRest(salmon.somaHigh) >= 6, 'mV');
   const turquoise = synaptic({ turquoise: [0.5] });
   check(prefix + 'generator 1 (turquoise, 3 synapses): below threshold',
-    turquoise.somaHigh - REST, !turquoise.fired && turquoise.somaHigh - REST >= 10, 'mV');
+    aboveRest(turquoise.somaHigh), !turquoise.fired && aboveRest(turquoise.somaHigh) >= 10, 'mV');
 
   // Spatial summation: any two of the three axons reach the threshold together
   [['turquoise', 'salmon'], ['green', 'salmon']].forEach(([a, b]) => {
@@ -377,8 +381,8 @@ function synapseExperiments(prefix) {
     shownTime(both.hillockFirst) + ', ' + shownTime(both.somaFirst),
     both.hillockFirst !== null
       && (both.somaFirst === null || both.hillockFirst < both.somaFirst));
-  check(prefix + 'the postsynaptic dendrite at oscilloscope 4: EPSP', both.postHigh - REST,
-    both.postHigh - REST >= 5 && both.postHigh - REST <= 40, 'mV');
+  check(prefix + 'the postsynaptic dendrite at oscilloscope 4: EPSP', aboveRest(both.postHigh),
+    aboveRest(both.postHigh) >= 5 && aboveRest(both.postHigh) <= 40, 'mV');
 
   // Temporal summation on every axon: a train with 5 ms gap fires within 40 ms (seven
   // pulses), one with 20 ms gap does not
@@ -392,11 +396,11 @@ function synapseExperiments(prefix) {
 
   // Inhibition: an IPSP makes an EPSP smaller
   const ipsp = synaptic({ inhibitory: [0.5] });
-  check(prefix + 'inhibitory synapse alone: IPSP at the cell body', ipsp.somaLow - REST,
-    ipsp.somaLow - REST <= -1.5, 'mV');
+  check(prefix + 'inhibitory synapse alone: IPSP at the cell body', aboveRest(ipsp.somaLow),
+    aboveRest(ipsp.somaLow) <= -1.5, 'mV');
   const lessened = synaptic({ green: [0.5], inhibitory: [0.5] });
   check(prefix + 'green with the inhibitory axon: EPSP at least 1 mV smaller',
-    lessened.somaHigh - REST, lessened.somaHigh < oneSynapse.somaHigh - 1, 'mV');
+    aboveRest(lessened.somaHigh), lessened.somaHigh < oneSynapse.somaHigh - 1, 'mV');
 
   // Pulse trains on two axons, the inhibitory axon in the same train: fewer action
   // potentials, but at least a third of them
@@ -434,19 +438,19 @@ function nodeToNode() {
 }
 
 const withoutSheath = nodeToNode();
-engine.applyMyelin(cell, true);
+engine.applyMyelin(neurons, true);
 const withSheath = nodeToNode();
 check('myelin: node 1 to 3 at least 4x faster (ms: without, with)',
   withoutSheath.toFixed(2) + ', ' + withSheath.toFixed(2), withoutSheath >= 4 * withSheath);
 synapseExperiments('myelin: ');
-engine.applyMyelin(cell, false);
+engine.applyMyelin(neurons, false);
 
 // Speed of the calculation (only reported)
 const steps = 20000;
 const started = process.hrtime.bigint();
-for (let s = 0; s < steps; s++) engine.stepCell(cell);
+for (let s = 0; s < steps; s++) engine.calculateStep(neurons);
 const perStep = Number(process.hrtime.bigint() - started) / steps / 1000;
-check('calculation: time per step (1x needs ' + (1000 / 60 / STEP).toFixed(0)
+check('calculation: time per step (1x needs ' + (1000 / 60 / TIME_STEP).toFixed(0)
   + ' steps per frame)', perStep, true, 'µs');
 
 

@@ -42,6 +42,8 @@ Planned address: https://untergasser.github.io/neuron/
 - `tutorial/de.html`, `en`, `es`, `fr`, `zh`: learning unit with 19 experiments and 15 tasks
   (solutions fold out), follows topic Q2.3 of the Hessian curriculum, figures as SVG in the
   page; linked as "Tutorial" in the footer, opens in a new tab
+- `code_introduction.md`: explains the script for upper secondary students, with changes to
+  try out
 - `tools/build_model.py`: calculates the group `model` in `neuron.svg` from the drawn
   shapes (Python 3 with numpy and scipy)
 - `tools/test_simulation.js`: tests the calculation without a browser
@@ -81,6 +83,9 @@ There is no build step. The SVG is edited directly; only the group `model` is ge
     measured in the simulation. When the model, the controls or the initial state change,
     repeat the experiments and update all five files in `tutorial/` together. Numbers and
     ids (`experiment-5`, `task-3`) are the same in every language. Facts need a source too.
+11. **The script is also for upper secondary students to read:** meaningful names, short
+    comments in simple English. `code_introduction.md` must match it: when names or values
+    change, update it and measure its numbers and "Try it yourself" again.
 
 ## Design, as decided by the user
 
@@ -192,37 +197,37 @@ ID patterns (n = device number, k = generator 1 or 2):
   `data-value`). Steps and units: constant `CONTROLS` (`offAtZero`: 0 shows as "0 (off)";
   `secondsUnit`: from 1000 ms on in seconds).
 - `drawFrame(now)` runs on every frame while play is active: `simulate()` calculates up
-  to the new time, `drawVoltages()` shows the colors, `drawScopes()` the screens. `time`
-  is the clock in ms,
-  `cell.time` the time the calculation reached (up to one `STEP` ahead), `slowMotion`
-  the factor.
+  to the new time, `drawVoltages()` shows the colors, `drawOscilloscopes()` the screens.
+  `clockTime` is the clock in ms, `neurons.time` the time the calculation reached (up to one
+  `TIME_STEP` ahead), `slowMotion` the factor.
 - Per frame, the real time advances by at most 100 ms (protection for background tabs),
   and the calculation takes at most `COMPUTE_BUDGET` ms; on a slow computer the clock lags.
-- `playback('stop')` sets `time` to 0 and calls `restartSimulation()`: cell at rest,
+- `setPlayState('stop')` sets `clockTime` to 0 and calls `restartSimulation()`: cell at rest,
   single pulses forgotten, pulse trains that are on begin again at 0.
 - `resetAll()` uses the initial state from the SVG (`initial`). Add new controls there.
 - The dialog `confirm` asks the questions in `QUESTIONS` (reset, park) and sets its texts
   when it opens; `parkNeedles()` puts the needles to `needle.park`.
 - On/off of the generators is the `aria-pressed` of `generator_n_power`.
 - Oscilloscopes: `recordStep()` writes the voltage at each oscilloscope needle and the
-  pulses into two rings: every step for the last 240 ms (`steps`), and blocks of 20 steps
-  (1 ms) with first, lowest, highest and last value for the longest sweep, 24 s
-  (`blocks`). `drawScope()` draws from them (columns of 1 ms or more from the blocks), so
-  a change of ms/Div while paused redraws at once. `clearScreens()` sets `clearedAt`: the
-  screens show nothing from before; `restartSimulation()` sets it back to `-Infinity`.
-  Each time control remembers its real time per division (`realTime`);
+  pulses into two rings: every step for the last 240 ms (`stepRecord`), and blocks of 20
+  steps (1 ms) with first, lowest, highest and last value for the longest sweep, 24 s
+  (`blockRecord`). `drawOscilloscope()` draws from them (columns of 1 ms or more from the
+  blocks), so a change of ms/Div while paused redraws at once. `clearScreens()` sets
+  `clearedAt`: the screens show nothing from before; `restartSimulation()` sets it back to
+  `-Infinity`.
+  Each time control remembers its real time per division (`realTimePerDivision`);
   `followSlowMotion()` sets the steps after a change of the slow motion.
 - `needles`: all needles with `x`, `y` (tip) and `angle`, always up to date.
   `touchedPoint(needle)` gives the model point it touches, -1 in the medium.
 - `buildModel()` returns the points (`x`, `y`, `kind`, `shape`; the cell body also
-  `radius`) and the links (`a`, `b`, `diameter`, `kind`). `POINT_DISTANCE` sets the
+  `radius`) and the links (`start`, `end`, `diameter`, `kind`). `POINT_DISTANCE` sets the
   spacing.
-- `createCell(model)` prepares the calculation (membrane per kind: `MEMBRANE`; synapses:
-  `findSynapses()`), `stepCell(cell)` calculates one `STEP` (0.05 ms) with the currents in
-  `cell.current`; `needleCurrent()` gives the current of a needle; `applyMyelin()` switches
-  the kinds in `MYELIN` (called by `showLayers()`, which also calls
-  `showVoltageColors()`). The section "Simulation: the membrane
-  voltage" uses no DOM: `tools/test_simulation.js` runs it.
+- `createNeurons(model)` prepares the calculation (membrane per kind: `MEMBRANE`; synapses:
+  `findSynapses()`), `calculateStep(neurons)` calculates one `TIME_STEP` (0.05 ms) with the
+  currents in `neurons.current`: synapses, gates, voltages; `needleCurrent()` gives the
+  current of a needle; `applyMyelin()` switches the kinds in `MEMBRANE_WITH_MYELIN` (called
+  by `showLayers()`, which also calls `showVoltageColors()`). The section "Simulation: the
+  membrane voltage" uses no DOM: `tools/test_simulation.js` runs it.
 - Output texts that the script creates via `translate('English text')`.
 
 ## Geometry for the animation
@@ -290,9 +295,9 @@ cable shape from it and keeps it in the same proportion when the needle is moved
   effects show.
 - Fibers are chains of points, the cell body is a single point (same voltage everywhere).
   Dendrites are passive; an EPSP becomes weaker with distance.
-- A needle acts if its tip lies in a drawn neuron or at most 3 units from it (`TOUCH`),
-  then on the nearest point of that shape. In the medium a generator has no effect and an
-  oscilloscope shows 0 mV.
+- A needle acts if its tip lies in a drawn neuron or at most 3 units from it
+  (`TOUCH_DISTANCE`), then on the nearest point of that shape. In the medium a generator has
+  no effect and an oscilloscope shows 0 mV.
 - Synapses form where an axon ends close to another cell; `axon_inhibitory` inhibits.
 - Summation: each axon alone stays below the threshold, any two together reach it
   (spatial); each axon as a pulse train with a short gap fires after about 4 to 5 pulses
@@ -314,11 +319,11 @@ cable shape from it and keeps it in the same proportion when the needle is moved
 
 - Membrane after HH with resting potential −70 mV, rates for 12 °C. `GATE_OFFSET`: the
   channels open higher than in the paper, potassium 5 mV later than sodium; only then do
-  EPSPs add up instead of being pulled back. Sodium inactivation (h) 8 mV: with 4 mV a
-  cell that EPSPs held a little above rest (about −61 mV) stopped firing for good, and one
-  IPSP at the start of two pulse trains silenced it. Action potential about +39 mV, 1 ms
-  wide; about 150 units/ms. Soma 105, hillock 150 mS/cm² sodium: the action potential
-  starts at the axon hillock.
+  EPSPs add up instead of being pulled back. Sodium inactivation (`sodiumReadiness`, h) 8 mV:
+  with 4 mV a cell that EPSPs held a little above rest (about −61 mV) stopped firing for
+  good, and one IPSP at the start of two pulse trains silenced it. Action potential about
+  +39 mV, 1 ms wide; about 150 units/ms. Soma 105, hillock 150 mS/cm² sodium: the action
+  potential starts at the axon hillock.
 - Needle current scaled with the input conductance of the touched point (pulses of 1 ms),
   so that one setting acts alike everywhere: threshold for 1 ms about 23 to 29 mV.
 - Cell body: a cylinder of the drawn diameter, 48 units long. Dendrites: half the drawn
@@ -337,10 +342,10 @@ cable shape from it and keeps it in the same proportion when the needle is moved
   with 10 % more.
 - The turquoise axon follows a second pulse only 5 ms or more after the first
   (refractory period); pulses closer than that are lost.
-- Myelin sheath (`MYELIN`): internodes 2 % of the membrane without channels, nodes short
-  with dense channels. From the 1st to the 3rd node: about 2.05 ms without, 0.3 ms with
-  it; from the axon hillock (oscilloscope 2) to the 3rd node (oscilloscope 3): 3.45 ms
-  without, 0.75 ms with it.
+- Myelin sheath (`MEMBRANE_WITH_MYELIN`): internodes 2 % of the membrane without channels,
+  nodes short with dense channels. From the 1st to the 3rd node: about 2.05 ms without,
+  0.3 ms with it; from the axon hillock (oscilloscope 2) to the 3rd node (oscilloscope 3):
+  3.45 ms without, 0.75 ms with it.
 - Action potential at the cell body: about +36 mV after a needle pulse there, about
   +28 mV when synapses trigger it (axon +39.5 mV): the EPSPs depolarize the cell body for
   milliseconds before, part of its Na⁺ channels are then inactivated. The background page
